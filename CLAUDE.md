@@ -5,7 +5,7 @@
 Setiap judul sesi wajib memakai format:
 
 ```
-<tanda status> <judul tugas> (<label>)
+<tanda status> (<label>) <judul tugas>
 ```
 
 **Tanda status** (di kiri judul):
@@ -15,7 +15,7 @@ Setiap judul sesi wajib memakai format:
 | 🟡 | Masih proses |
 | ✅ | Sudah selesai |
 
-**Label** (di kanan judul, pilih yang paling sesuai):
+**Label** (tepat di sebelah tanda status, sebelum judul; pilih yang paling sesuai):
 
 | Label | Dipakai untuk |
 |-------|---------------|
@@ -29,8 +29,8 @@ Setiap judul sesi wajib memakai format:
 
 Contoh:
 
-- `🟡 Halaman materi Excel level 1 (fitur)`
-- `✅ Tombol navigasi tidak bisa diklik (bug)`
+- `🟡 (fitur) Halaman materi Excel level 1`
+- `✅ (bug) Tombol navigasi tidak bisa diklik`
 
 Aturan:
 
