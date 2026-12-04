@@ -1,0 +1,1647 @@
+<title>Latihan Excel Dasar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sidebar daftar modul + kolom pelajaran; lembar praktik bergaya spreadsheet jadi pusat tiap modul.
+   Warna: kertas berpetak kehijauan, tinta hijau pinus, stabilo kuning untuk sel target. */
+:root{
+  --bg:#F2F4EF; --surface:#FFFFFF; --sunk:#E9EDE6; --ink:#16211B; --muted:#56655D;
+  --line:#D3DBD3; --grid:#E0E5DE;
+  --accent:#16684E; --accent-ink:#FFFFFF; --accent-soft:#D9EEE4;
+  --ed:#FFFCEB; --hl:#FFEE9C; --hl-line:#D9AE00; --ref:#2F62C9; --ref-soft:#E3ECFC;
+  --good:#1B7745; --good-soft:#E0F2E6; --bad:#B42318; --bad-soft:#FCE5E1;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1512; --surface:#161E1A; --sunk:#1C2621; --ink:#E3EBE6; --muted:#98A8A0;
+    --line:#2A3630; --grid:#24302A;
+    --accent:#5CC6A0; --accent-ink:#0C1912; --accent-soft:#1B3A2F;
+    --ed:#232617; --hl:#4A3E0B; --hl-line:#E9C440; --ref:#86A9F2; --ref-soft:#1D2A44;
+    --good:#62CC8E; --good-soft:#163524; --bad:#FF8B7B; --bad-soft:#3D1C17;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1512; --surface:#161E1A; --sunk:#1C2621; --ink:#E3EBE6; --muted:#98A8A0;
+  --line:#2A3630; --grid:#24302A;
+  --accent:#5CC6A0; --accent-ink:#0C1912; --accent-soft:#1B3A2F;
+  --ed:#232617; --hl:#4A3E0B; --hl-line:#E9C440; --ref:#86A9F2; --ref-soft:#1D2A44;
+  --good:#62CC8E; --good-soft:#163524; --bad:#FF8B7B; --bad-soft:#3D1C17;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code,kbd{font-family:var(--mono);font-size:.88em}
+code{background:var(--sunk);padding:.1em .4em;border-radius:5px;white-space:nowrap}
+kbd{display:inline-block;padding:.05em .45em;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--surface);font-weight:600}
+h1,h2,h3{text-wrap:balance;margin:0}
+h1{font:800 clamp(2rem,4.2vw,2.9rem)/1.08 var(--display);letter-spacing:-.02em}
+h2{font:700 1.45rem/1.2 var(--display);letter-spacing:-.01em}
+h3{font:600 1.05rem/1.3 var(--body)}
+p{margin:0}
+.lbl{font:600 .72rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- kerangka ---------- */
+.app{display:grid;grid-template-columns:276px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:env(safe-area-inset-top,0px);height:calc(100vh - env(safe-area-inset-top,0px));overflow:auto;background:var(--surface);border-right:1px solid var(--line);padding:24px 18px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink)}
+.logo{display:grid;grid-template-columns:repeat(3,9px);grid-auto-rows:9px;gap:2px;flex:none}
+.logo i{background:var(--line);border-radius:2px}
+.logo i:nth-child(5){background:var(--accent)}
+.logo i:nth-child(6),.logo i:nth-child(8){background:var(--hl-line)}
+.brand b{font:800 1.08rem/1.1 var(--display)}
+.brand small{display:block;font:.78rem var(--body);color:var(--muted)}
+.prog{display:flex;flex-direction:column;gap:8px}
+.prog-top{display:flex;justify-content:space-between;align-items:baseline;font-size:.86rem}
+.prog-top b{font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:99px;background:var(--sunk);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.nav{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.nav a{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:.92rem;line-height:1.3}
+.nav a:hover{background:var(--sunk)}
+.nav a[aria-current="page"]{background:var(--accent-soft)}
+.nav .t small{display:block;color:var(--muted);font-size:.78rem}
+.nav .c{font:.75rem var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 .75rem var(--mono);border:1.5px solid var(--line);color:var(--muted);background:var(--surface)}
+.dot.part{border-color:var(--hl-line);color:var(--ink)}
+.dot.done{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.home-link{font-weight:600}
+.settings{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--sunk);border-radius:9px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;border-radius:7px;padding:6px 4px;font-size:.8rem;cursor:pointer;line-height:1.25}
+.seg button code{background:transparent;padding:0}
+.seg button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.12);font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:.82rem;line-height:1.45}
+.linkbtn{border:0;background:none;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:.82rem;align-self:flex-start}
+.confirm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.82rem}
+
+main{padding-block:40px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-width:0}
+@media (min-width:900px){main{padding-left:max(44px,env(safe-area-inset-left,0px));padding-right:max(44px,env(safe-area-inset-right,0px))}}
+.wrap{max-width:1060px;margin:0 auto;display:flex;flex-direction:column;gap:48px}
+.prose{max-width:70ch;display:flex;flex-direction:column;gap:16px}
+.wrap>*,.prose>*{min-width:0;max-width:100%}
+.prose h2{margin-top:12px}
+.prose ul,.prose ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+
+@media (max-width:899px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));gap:14px}
+  .nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px;scroll-snap-type:x proximity}
+  .nav li{flex:none;scroll-snap-align:start}
+  .nav a{grid-template-columns:24px auto;padding:6px 10px 6px 6px;border:1px solid var(--line)}
+  .nav .t small,.nav .c{display:none}
+  .settings{margin-top:0}
+  .side-foot{display:none}
+}
+
+/* ---------- elemen umum ---------- */
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 12px;font:600 .85rem/1.2 var(--body);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--muted)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.sm{padding:5px 10px;font-size:.8rem}
+.btn.ghost{background:transparent}
+.btn kbd{font-size:.72rem;padding:0 .35em;border-bottom-width:1px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font:600 .74rem/1.5 var(--body);background:var(--sunk);color:var(--muted)}
+.pill.ok{background:var(--good-soft);color:var(--good)}
+.pill.go{background:var(--hl);color:var(--ink)}
+.callout{background:var(--sunk);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.callout.warn{background:var(--bad-soft)}
+.callout.warn .lbl{color:var(--bad)}
+.tbl-wrap{overflow-x:auto;max-width:100%}
+.tbl{border-collapse:collapse;font-size:.92rem;min-width:100%}
+.tbl th,.tbl td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font:600 .74rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tbl td code{white-space:nowrap}
+.ok-t{color:var(--good);font-weight:600}
+.bad-t{color:var(--bad);font-weight:600}
+dl.terms{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 18px;margin:0}
+dl.terms dt{font-weight:600}
+dl.terms dd{margin:0;color:var(--ink)}
+@media (max-width:520px){dl.terms{grid-template-columns:minmax(0,1fr)}dl.terms dd{margin-bottom:8px}}
+
+/* ---------- beranda ---------- */
+.hero{display:flex;flex-direction:column;gap:16px;max-width:66ch}
+.hero .lede{font-size:1.12rem;color:var(--muted)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:2px solid var(--ink)}
+.steps li::before{content:"Langkah " counter(s);font:600 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mod{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--ink);transition:border-color .15s, transform .15s}
+.mod:hover{border-color:var(--accent);transform:translateY(-2px)}
+.mod-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mod-no{font:600 .8rem var(--mono);color:var(--muted)}
+.mod h3{font:700 1.12rem/1.25 var(--display)}
+.mod p{font-size:.88rem;color:var(--muted);line-height:1.5}
+.mod .bar{height:5px;margin-top:auto}
+.road{display:flex;flex-wrap:wrap;gap:8px;align-items:center;list-style:none;padding:0;margin:0}
+.road li{display:flex;align-items:center;gap:8px}
+.road li:not(:last-child)::after{content:"→";color:var(--muted)}
+.road .pill{font-size:.82rem;padding:4px 12px}
+
+/* ---------- modul ---------- */
+.lhead{display:flex;flex-direction:column;gap:12px;max-width:70ch}
+.eyebrow{font:500 .85rem var(--body);color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lede{font-size:1.08rem;color:var(--muted)}
+.goal{display:flex;gap:10px;align-items:baseline;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font-size:.95rem}
+.goal .lbl{flex:none;color:var(--accent)}
+.sec-head{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;max-width:70ch}
+.sec-head p{color:var(--muted)}
+
+/* mini grid ilustrasi */
+.mini{border-collapse:collapse;font:.8rem var(--mono)}
+.mini th{background:var(--sunk);color:var(--muted);font-weight:500;width:44px;height:26px;border:1px solid var(--grid)}
+.mini td{width:56px;height:26px;border:1px solid var(--grid);background:var(--surface);text-align:center;color:var(--accent);font-weight:600}
+.mini td.r{background:var(--accent-soft)}
+.mini td.c{background:var(--hl);color:var(--ink)}
+.figure{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.figure figcaption{font-size:.88rem;color:var(--muted);max-width:34ch;display:flex;flex-direction:column;gap:6px}
+
+/* peta IF */
+.ifmap{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px;font:600 1.05rem var(--mono);padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+.ifmap span{display:inline-flex;flex-direction:column;gap:4px;align-items:flex-start}
+.ifmap small{font:500 .68rem var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.ifmap .k{background:var(--ref-soft);color:var(--ref);padding:2px 6px;border-radius:5px}
+.ifmap .y{background:var(--good-soft);color:var(--good);padding:2px 6px;border-radius:5px}
+.ifmap .n{background:var(--bad-soft);color:var(--bad);padding:2px 6px;border-radius:5px}
+
+/* ---------- lembar praktik ---------- */
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media (min-width:1280px){.lab-grid{grid-template-columns:minmax(0,1fr) 320px}}
+.xl{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden;min-width:0;box-shadow:0 1px 0 var(--line)}
+.xl-bar{display:flex;gap:8px;align-items:center;padding:8px;background:var(--sunk);border-bottom:1px solid var(--line)}
+.nb{width:6.8rem;flex:none;font:600 .88rem var(--mono);padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);text-transform:uppercase}
+.fxl{font:italic 600 .9rem var(--mono);color:var(--muted);flex:none}
+.fb{flex:1;min-width:0;font:.95rem var(--mono);padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.fb[readonly]{color:var(--muted)}
+.nb:focus,.fb:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.xl-tools{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border-bottom:1px solid var(--line)}
+.xl-msg{padding:10px 12px;font-size:.88rem;border-bottom:1px solid var(--line);background:var(--bad-soft);display:flex;gap:8px;align-items:baseline;line-height:1.45}
+.xl-msg.info{background:var(--ref-soft)}
+.xl-msg b{font-family:var(--mono)}
+.xl-grid{overflow:auto;max-height:470px;outline:none;-webkit-overflow-scrolling:touch}
+.xl-grid:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.xl table{border-collapse:separate;border-spacing:0;font:.9rem var(--body);font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none}
+.xl th{position:sticky;background:var(--sunk);color:var(--muted);font:500 .74rem var(--mono);border-right:1px solid var(--grid);border-bottom:1px solid var(--grid);padding:0 4px}
+.xl thead th{top:0;z-index:3;height:26px;text-align:center}
+.xl th.rh{left:0;z-index:2;min-width:38px;text-align:center}
+.xl th.corner{left:0;z-index:4}
+.xl th.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.xl td{height:34px;padding:0 9px;border-right:1px solid var(--grid);border-bottom:1px solid var(--grid);white-space:nowrap;cursor:cell;position:relative;overflow:hidden;text-overflow:ellipsis;background:var(--surface)}
+.xl td.n{text-align:right}
+.xl td.b{font-weight:600}
+.xl td.ed{background:var(--ed)}
+.xl td.tgt{background:var(--hl);box-shadow:inset 0 0 0 1.5px var(--hl-line)}
+.xl td.sel{background:var(--accent-soft)}
+.xl td.rf{box-shadow:inset 0 0 0 2px var(--ref);background:var(--ref-soft)}
+.xl td.act{box-shadow:inset 0 0 0 2px var(--accent)}
+.xl td.err{color:var(--bad);font-weight:600}
+.xl td.fx::before{content:"";position:absolute;top:0;left:0;border-style:solid;border-width:6px 6px 0 0;border-color:var(--accent) transparent transparent transparent}
+.xl td.flash{animation:flash 1s ease-out}
+@keyframes flash{0%{background:var(--hl)}100%{}}
+.xl-status{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:0 10px 0 0;border-top:1px solid var(--line);background:var(--sunk);font-size:.8rem;color:var(--muted)}
+.sheet-tab{padding:6px 14px;background:var(--surface);color:var(--accent);font-weight:600;border-right:1px solid var(--line);border-bottom:2px solid var(--accent)}
+.stats{font-variant-numeric:tabular-nums;display:flex;gap:14px;flex-wrap:wrap;padding:6px 0}
+.stats b{color:var(--ink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:14px;padding:8px 12px;font-size:.78rem;color:var(--muted);border-top:1px solid var(--line)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;border:1px solid var(--line);display:inline-block;position:relative;overflow:hidden}
+.sw.ed{background:var(--ed)}
+.sw.tg{background:var(--hl);border-color:var(--hl-line)}
+.sw.fx{background:var(--surface)}
+.sw.fx::before{content:"";position:absolute;top:0;left:0;border-style:solid;border-width:6px 6px 0 0;border-color:var(--accent) transparent transparent transparent}
+.sw.rf{background:var(--ref-soft);border-color:var(--ref)}
+
+/* daftar tugas */
+.tasks{display:flex;flex-direction:column;gap:12px}
+.tasks-head{display:flex;justify-content:space-between;align-items:baseline}
+.tasks ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.task{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:border-color .15s}
+.task:hover{border-color:var(--muted)}
+.task.cur{border-color:var(--hl-line);box-shadow:0 0 0 1px var(--hl-line)}
+.task.done{background:var(--good-soft);border-color:transparent}
+.task-top{display:flex;gap:10px;align-items:flex-start}
+.tick{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;margin-top:2px;background:var(--surface)}
+.task.done .tick{background:var(--good);border-color:var(--good)}
+.task.done .tick::after{content:"";width:5px;height:9px;border:solid var(--surface);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.task-t{font-size:.92rem;line-height:1.45;flex:1;min-width:0}
+.task-t code{white-space:normal}
+.task-cell{font:600 .74rem var(--mono);color:var(--muted);flex:none;margin-top:3px}
+.task-acts{display:flex;flex-wrap:wrap;gap:6px}
+.task-fb{font-size:.85rem;line-height:1.45;padding:8px 10px;border-radius:8px}
+.task-fb.bad{background:var(--bad-soft);color:var(--ink)}
+.task-fb.ok{background:var(--good-soft);color:var(--good);font-weight:600}
+.task-fb.hint{background:var(--sunk)}
+
+/* kuis */
+.quiz{display:flex;flex-direction:column;gap:18px;max-width:72ch}
+.q{display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.q-t{font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 12px;cursor:pointer;font-size:.94rem;line-height:1.4}
+.opt:hover{border-color:var(--muted)}
+.opt.right{background:var(--good-soft);border-color:var(--good)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.q-fb{font-size:.9rem;line-height:1.5}
+
+/* latihan di Excel asli */
+.real{display:flex;flex-direction:column;gap:12px;max-width:70ch;padding:20px;border:1.5px dashed var(--line);border-radius:12px}
+.real ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+
+/* flashcard */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.fc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.fc.known{border-color:var(--good)}
+.fc-flip{border:0;background:transparent;min-height:116px;padding:16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.fc-front{font-weight:600;line-height:1.35}
+.fc-back{display:none;font-size:1.05rem}
+.fc.flipped .fc-front{display:none}
+.fc.flipped .fc-back{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.fc .lbl{font-size:.66rem}
+.fc-know{display:flex;gap:8px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;cursor:pointer;background:var(--bg)}
+.fc.known .fc-know{background:var(--good-soft);color:var(--good);font-weight:600}
+.fc-know input{accent-color:var(--good)}
+
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);max-width:48%}
+.pager a:hover{border-color:var(--accent)}
+.pager a.next{margin-left:auto;text-align:right}
+.pager small{color:var(--muted);font-size:.78rem}
+
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:.9rem;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:50;max-width:calc(100% - 32px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <main id="main"><div class="wrap"><p class="muted">Memuat materi…</p></div></main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   Penyimpanan progres (hanya di browser ini)
+   ========================================================= */
+const KEY = 'latihan-excel-dasar-v1';
+let store = {mode:'id', ex:{}, quiz:{}, cards:{}, sheets:{}};
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s === 'object') store = Object.assign(store, s); } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+/* =========================================================
+   Alamat sel
+   ========================================================= */
+function colName(n){ let s=''; n++; while(n>0){ const m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26); } return s; }
+function colIndex(s){ let n=0; for (const ch of s.toUpperCase()) n=n*26+(ch.charCodeAt(0)-64); return n-1; }
+function parseAddr(a){ const m=/^\$?([A-Za-z]{1,3})\$?(\d+)$/.exec(String(a).trim()); if(!m) return null; return {c:colIndex(m[1]), r:parseInt(m[2],10)-1}; }
+function addr(r,c){ return colName(c)+(r+1); }
+function parseRange(s){
+  s=String(s).trim().toUpperCase().replace(/\$/g,''); const p=s.split(':'); if(p.length>2) return null;
+  const a=parseAddr(p[0]), b=p[1]?parseAddr(p[1]):a; if(!a||!b) return null;
+  return {r1:Math.min(a.r,b.r), r2:Math.max(a.r,b.r), c1:Math.min(a.c,b.c), c2:Math.max(a.c,b.c)};
+}
+function rangeCells(rg){ const o=[]; for(let r=rg.r1;r<=rg.r2;r++) for(let c=rg.c1;c<=rg.c2;c++) o.push(addr(r,c)); return o; }
+function rangeStr(rg){ return (rg.r1===rg.r2&&rg.c1===rg.c2) ? addr(rg.r1,rg.c1) : addr(rg.r1,rg.c1)+':'+addr(rg.r2,rg.c2); }
+function spanRange(p,q){ return {r1:Math.min(p.r,q.r), r2:Math.max(p.r,q.r), c1:Math.min(p.c,q.c), c2:Math.max(p.c,q.c)}; }
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+
+/* =========================================================
+   Mesin rumus mini (format kanonik: pemisah "," dan desimal ".")
+   ========================================================= */
+class XErr { constructor(code,msg){ this.code=code; this.msg=msg; } }
+const isErr = v => v instanceof XErr;
+
+function tokenize(src){
+  const t=[]; let i=0; const n=src.length;
+  while(i<n){
+    const c=src[i];
+    if(c===' '||c==='\t'||c==='\n'){ i++; continue; }
+    if(c==='"'){
+      let j=i+1, s='';
+      for(;;){
+        if(j>=n) throw new XErr('#ERROR','Tanda kutip " belum ditutup. Teks harus diapit dua tanda kutip, contoh "Layak".');
+        if(src[j]==='"'){ if(src[j+1]==='"'){ s+='"'; j+=2; continue; } break; }
+        s+=src[j++];
+      }
+      t.push({k:'str',v:s}); i=j+1; continue;
+    }
+    const rest=src.slice(i);
+    let m=/^(\d+(\.\d+)?|\.\d+)/.exec(rest);
+    if(m){ t.push({k:'num',v:parseFloat(m[0])}); i+=m[0].length; continue; }
+    m=/^\$?[A-Za-z]{1,3}\$?\d+/.exec(rest);
+    if(m){ const nx=rest[m[0].length]||''; if(!/[A-Za-z0-9_(.]/.test(nx)){ t.push({k:'ref',v:m[0].toUpperCase()}); i+=m[0].length; continue; } }
+    m=/^[A-Za-z_][A-Za-z0-9_.]*/.exec(rest);
+    if(m){
+      const w=m[0].toUpperCase(); let j=i+m[0].length; while(src[j]===' ') j++;
+      if(src[j]==='('){ t.push({k:'fn',v:w}); i=j; continue; }
+      if(w==='TRUE'||w==='FALSE'){ t.push({k:'bool',v:w==='TRUE'}); i+=m[0].length; continue; }
+      throw new XErr('#NAME?','Excel tidak mengenali kata ' + m[0] + '. Kalau maksudnya teks, apit dengan tanda kutip: "' + m[0] + '".');
+    }
+    const two=src.substr(i,2);
+    if(two==='<>'||two==='<='||two==='>='){ t.push({k:'op',v:two}); i+=2; continue; }
+    if('+-*/^&=<>%():'.includes(c)){ t.push({k:'op',v:c}); i++; continue; }
+    if(c===','){ t.push({k:'sep'}); i++; continue; }
+    throw new XErr('#ERROR','Karakter "' + c + '" tidak dikenali di dalam rumus.');
+  }
+  return t;
+}
+
+function parse(src){
+  const t=tokenize(src); let p=0;
+  const isOp = v => t[p] && t[p].k==='op' && t[p].v===v;
+  const expectClose = () => { if(!isOp(')')) throw new XErr('#ERROR', t[p] ? 'Ada yang janggal sebelum "' + (t[p].v ?? ',') + '". Cek pemisah argumen dan tanda kurung.' : 'Kurung tutup ")" masih kurang.'); p++; };
+  const CMP=['=','<>','<','>','<=','>='];
+  function expr(){ let l=concat(); while(t[p]&&t[p].k==='op'&&CMP.includes(t[p].v)){ const o=t[p++].v; l={k:'bin',o,l,r:concat()}; } return l; }
+  function concat(){ let l=add(); while(isOp('&')){ p++; l={k:'bin',o:'&',l,r:add()}; } return l; }
+  function add(){ let l=mul(); while(isOp('+')||isOp('-')){ const o=t[p++].v; l={k:'bin',o,l,r:mul()}; } return l; }
+  function mul(){ let l=pow(); while(isOp('*')||isOp('/')){ const o=t[p++].v; l={k:'bin',o,l,r:pow()}; } return l; }
+  function pow(){ let l=unary(); while(isOp('^')){ p++; l={k:'bin',o:'^',l,r:unary()}; } return l; }
+  function unary(){ if(isOp('-')){ p++; return {k:'neg',e:unary()}; } if(isOp('+')){ p++; return unary(); } return post(); }
+  function post(){ let e=prim(); while(isOp('%')){ p++; e={k:'pct',e}; } return e; }
+  function prim(){
+    const tk=t[p];
+    if(!tk) throw new XErr('#ERROR','Rumus berhenti di tengah jalan. Ada yang kurang di bagian akhir.');
+    if(tk.k==='num'||tk.k==='str'||tk.k==='bool'){ p++; return {k:'lit',v:tk.v}; }
+    if(tk.k==='ref'){
+      p++;
+      if(isOp(':')){ p++; const b=t[p]; if(!b||b.k!=='ref') throw new XErr('#ERROR','Setelah titik dua harus ada alamat sel, contoh B2:B9.'); p++; return {k:'range',a:tk.v,b:b.v}; }
+      return {k:'ref',a:tk.v};
+    }
+    if(tk.k==='fn'){
+      p++; p++; /* lewati "(" */
+      const args=[];
+      if(isOp(')')){ p++; return {k:'fn',n:tk.v,args}; }
+      for(;;){ args.push(expr()); if(t[p]&&t[p].k==='sep'){ p++; continue; } expectClose(); break; }
+      return {k:'fn',n:tk.v,args};
+    }
+    if(isOp('(')){ p++; const e=expr(); expectClose(); return e; }
+    throw new XErr('#ERROR','Tanda "' + (tk.v ?? ',') + '" ada di tempat yang tidak tepat.');
+  }
+  if(!t.length) throw new XErr('#ERROR','Rumusnya masih kosong. Tulis sesuatu setelah tanda =.');
+  const e=expr();
+  if(p<t.length){
+    const tk=t[p];
+    if(tk.k==='op'&&tk.v===')') throw new XErr('#ERROR','Kurung tutup ")" kelebihan.');
+    throw new XErr('#ERROR','Bagian "' + (tk.v ?? ',') + '" tidak nyambung dengan sebelumnya. Mungkin kurang operator (+ - * /) atau salah pemisah.');
+  }
+  return e;
+}
+
+function blank(v){ return v===null || v===undefined || v===''; }
+function toNum(v){
+  if(isErr(v)) return v; if(blank(v)) return 0; if(typeof v==='number') return v; if(typeof v==='boolean') return v?1:0;
+  const s=String(v).trim(); if(s!==''&&!isNaN(Number(s))) return Number(s);
+  return new XErr('#VALUE!','Ada teks ("' + v + '") yang ikut dihitung seperti angka. Cek alamat selnya.');
+}
+function toStr(v){ if(blank(v)) return ''; if(typeof v==='boolean') return v?'TRUE':'FALSE'; return String(v); }
+function toBool(v){
+  if(isErr(v)) return v; if(typeof v==='boolean') return v; if(blank(v)) return false; if(typeof v==='number') return v!==0;
+  const s=String(v).toUpperCase(); if(s==='TRUE') return true; if(s==='FALSE') return false;
+  return new XErr('#VALUE!','Kondisi harus menghasilkan TRUE atau FALSE, misalnya C2<1500000.');
+}
+function cmp(a,b){
+  if(blank(a)) a = typeof b==='string' ? '' : typeof b==='boolean' ? false : 0;
+  if(blank(b)) b = typeof a==='string' ? '' : typeof a==='boolean' ? false : 0;
+  const rank = x => typeof x==='number' ? 0 : typeof x==='string' ? 1 : 2;
+  if(rank(a)!==rank(b)) return rank(a)<rank(b) ? -1 : 1;
+  if(typeof a==='string'){ a=a.toLowerCase(); b=b.toLowerCase(); }
+  return a<b ? -1 : a>b ? 1 : 0;
+}
+function opTest(op,c){ return {'=':c===0,'<>':c!==0,'<':c<0,'>':c>0,'<=':c<=0,'>=':c>=0}[op]; }
+function scalar(v){ if(v && v.k==='rv') return new XErr('#VALUE!','Range seperti B2:B9 hanya bisa dipakai di dalam fungsi, misalnya SUM(B2:B9).'); return v; }
+
+function evalNode(n,ctx){
+  switch(n.k){
+    case 'lit': return n.v;
+    case 'ref': { const a=parseAddr(n.a); if(!ctx.inBounds(a)) return new XErr('#REF!','Sel ' + n.a.replace(/\$/g,'') + ' ada di luar lembar ini.'); return ctx.get(addr(a.r,a.c)); }
+    case 'range': {
+      const rg=parseRange(n.a+':'+n.b);
+      if(!ctx.inBounds({r:rg.r1,c:rg.c1})||!ctx.inBounds({r:rg.r2,c:rg.c2})) return new XErr('#REF!','Range ' + rangeStr(rg) + ' keluar dari lembar ini.');
+      return {k:'rv', rg, vals: rangeCells(rg).map(a=>ctx.get(a))};
+    }
+    case 'neg': { const v=toNum(scalar(evalNode(n.e,ctx))); return isErr(v)?v:-v; }
+    case 'pct': { const v=toNum(scalar(evalNode(n.e,ctx))); return isErr(v)?v:v/100; }
+    case 'bin': {
+      const l=scalar(evalNode(n.l,ctx)), r=scalar(evalNode(n.r,ctx));
+      if(isErr(l)) return l; if(isErr(r)) return r;
+      if(n.o==='&') return toStr(l)+toStr(r);
+      if(['=','<>','<','>','<=','>='].includes(n.o)) return opTest(n.o, cmp(l,r));
+      const a=toNum(l), b=toNum(r); if(isErr(a)) return a; if(isErr(b)) return b;
+      if(n.o==='+') return a+b; if(n.o==='-') return a-b; if(n.o==='*') return a*b;
+      if(n.o==='/') return b===0 ? new XErr('#DIV/0!','Pembagian dengan nol atau dengan sel kosong.') : a/b;
+      if(n.o==='^') return Math.pow(a,b);
+      return new XErr('#ERROR','Operator tidak dikenal.');
+    }
+    case 'fn': return callFn(n,ctx);
+  }
+  return new XErr('#ERROR','Rumus tidak bisa dibaca.');
+}
+
+function makeCrit(c){
+  if(isErr(c)) return c;
+  if(typeof c==='number') return x => typeof x==='number' && x===c;
+  if(typeof c==='boolean') return x => x===c;
+  let s=toStr(c), op='=';
+  const m=/^(<>|<=|>=|=|<|>)/.exec(s); if(m){ op=m[1]; s=s.slice(op.length); }
+  if(s.trim()!=='' && !isNaN(Number(s))){
+    const v=Number(s);
+    return x => typeof x==='number' ? opTest(op, x<v?-1:x>v?1:0) : op==='<>';
+  }
+  if(s===''){ return op==='<>' ? x=>!blank(x) : x=>blank(x); }
+  const re=new RegExp('^' + s.split('').map(ch => ch==='*' ? '.*' : ch==='?' ? '.' : ch.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('') + '$','i');
+  if(op==='='||op==='<>') return x => { const hit = typeof x==='string' && re.test(x); return op==='=' ? hit : !hit; };
+  return x => typeof x==='string' && opTest(op, cmp(x,s));
+}
+
+function callFn(n,ctx){
+  const name=n.n, A=n.args;
+  const ev = () => A.map(x=>evalNode(x,ctx));
+  const argErr = usage => new XErr('#ERROR','Jumlah argumen ' + name + ' tidak pas. Bentuknya: ' + usage + '.');
+  switch(name){
+    case 'SUM': case 'AVERAGE': case 'MIN': case 'MAX': case 'COUNT': {
+      if(!A.length) return argErr(name+'(B2:B7)');
+      const nums=[];
+      for(const v of ev()){
+        if(v && v.k==='rv'){ for(const x of v.vals){ if(isErr(x)){ if(name==='COUNT') continue; return x; } if(typeof x==='number') nums.push(x); } }
+        else {
+          if(isErr(v)){ if(name==='COUNT') continue; return v; }
+          if(name==='COUNT'){ if(typeof v==='number') nums.push(v); continue; }
+          if(blank(v)) continue;
+          const x=toNum(v); if(isErr(x)) return x; nums.push(x);
+        }
+      }
+      if(name==='COUNT') return nums.length;
+      const sum=nums.reduce((s,x)=>s+x,0);
+      if(name==='SUM') return sum;
+      if(name==='AVERAGE') return nums.length ? sum/nums.length : new XErr('#DIV/0!','Tidak ada angka yang bisa dirata-rata di range itu.');
+      if(name==='MIN') return nums.length ? Math.min(...nums) : 0;
+      return nums.length ? Math.max(...nums) : 0;
+    }
+    case 'COUNTA': case 'COUNTBLANK': {
+      if(!A.length) return argErr(name+'(D2:D7)');
+      let c=0;
+      for(const v of ev()){
+        if(v && v.k==='rv'){ for(const x of v.vals){ if(name==='COUNTA' ? !blank(x) : blank(x)) c++; } }
+        else if(name==='COUNTA') c++;
+      }
+      return c;
+    }
+    case 'IF': {
+      if(A.length<2||A.length>3) return argErr('IF(kondisi, jika_benar, jika_salah)');
+      const c=toBool(scalar(evalNode(A[0],ctx))); if(isErr(c)) return c;
+      if(c) return scalar(evalNode(A[1],ctx));
+      return A.length>2 ? scalar(evalNode(A[2],ctx)) : false;
+    }
+    case 'AND': case 'OR': {
+      if(!A.length) return argErr(name+'(syarat1, syarat2)');
+      const bs=[];
+      for(const v of ev()){
+        if(v && v.k==='rv'){ for(const x of v.vals) if(typeof x==='boolean') bs.push(x); }
+        else { const b=toBool(v); if(isErr(b)) return b; bs.push(b); }
+      }
+      return name==='AND' ? bs.every(Boolean) : bs.some(Boolean);
+    }
+    case 'NOT': { if(A.length!==1) return argErr('NOT(kondisi)'); const b=toBool(scalar(evalNode(A[0],ctx))); return isErr(b)?b:!b; }
+    case 'ROUND': {
+      if(A.length!==2) return argErr('ROUND(angka, jumlah_desimal)');
+      const [x,d]=ev().map(v=>toNum(scalar(v))); if(isErr(x)) return x; if(isErr(d)) return d;
+      const f=Math.pow(10,Math.trunc(d)); return Math.sign(x)*Math.round(Math.abs(x)*f)/f;
+    }
+    case 'COUNTIF': case 'SUMIF': case 'AVERAGEIF': {
+      if(name==='COUNTIF' ? A.length!==2 : (A.length<2||A.length>3)) return argErr(name==='COUNTIF' ? 'COUNTIF(range, kriteria)' : name+'(range_kriteria, kriteria, range_dijumlah)');
+      const vals=ev(); const rg=vals[0];
+      if(!rg || rg.k!=='rv') return new XErr('#VALUE!','Argumen pertama ' + name + ' harus berupa range, contoh B2:B9.');
+      const test=makeCrit(scalar(vals[1])); if(isErr(test)) return test;
+      const sr = vals[2] || rg;
+      if(sr.k!=='rv') return new XErr('#VALUE!','Argumen ketiga ' + name + ' harus berupa range, contoh C2:C9.');
+      let c=0, s=0, k=0;
+      for(let r=rg.rg.r1;r<=rg.rg.r2;r++) for(let cc=rg.rg.c1;cc<=rg.rg.c2;cc++){
+        const x=rg.vals[k++];
+        if(test(x)){
+          c++;
+          const p={r:sr.rg.r1+(r-rg.rg.r1), c:sr.rg.c1+(cc-rg.rg.c1)};
+          if(ctx.inBounds(p)){ const y=ctx.get(addr(p.r,p.c)); if(typeof y==='number') s+=y; }
+        }
+      }
+      if(name==='COUNTIF') return c;
+      if(name==='SUMIF') return s;
+      return c ? s/c : new XErr('#DIV/0!','Tidak ada data yang cocok dengan kriteria.');
+    }
+    default:
+      return new XErr('#NAME?','Fungsi ' + name + ' tidak dikenal. Cek ejaannya (contoh: SUM, AVERAGE, IF, COUNTIF).');
+  }
+}
+
+/* --- olah teks rumus: cari alamat sel di luar teks berkutip --- */
+function mapRefs(src, fn){
+  let out='', i=0;
+  while(i<src.length){
+    if(src[i]==='"'){ let j=src.indexOf('"',i+1); if(j<0) j=src.length-1; out+=src.slice(i,j+1); i=j+1; continue; }
+    const rest=src.slice(i);
+    const m=/^\$?[A-Za-z]{1,3}\$?\d+/.exec(rest);
+    const prev=src[i-1]||'';
+    if(m && !/[A-Za-z0-9_.]/.test(prev) && !/[A-Za-z0-9_(.]/.test(rest[m[0].length]||'')){ out+=fn(m[0],i); i+=m[0].length; continue; }
+    const w=/^[A-Za-z_][A-Za-z0-9_.]*/.exec(rest);
+    if(w){ out+=w[0]; i+=w[0].length; continue; }
+    out+=src[i]; i++;
+  }
+  return out;
+}
+function listRefs(src){ const o=[]; mapRefs(src,(m,i)=>{ o.push({ref:m,start:i,end:i+m.length}); return m; }); return o; }
+function shiftRef(ref,dr,dc){
+  const m=/^(\$?)([A-Za-z]{1,3})(\$?)(\d+)$/.exec(ref);
+  const c = m[1] ? colIndex(m[2]) : colIndex(m[2])+dc;
+  const r = m[3] ? parseInt(m[4],10) : parseInt(m[4],10)+dr;
+  if(c<0||r<1) return '#REF!';
+  return m[1]+colName(c)+m[3]+r;
+}
+function shiftFormula(f,dr,dc){
+  if(typeof f!=='string'||!f.startsWith('=')) return f;
+  return '='+mapRefs(f.slice(1), ref=>shiftRef(ref,dr,dc));
+}
+function nextAbs(ref, from){
+  const m=/^(\$?)([A-Za-z]+)(\$?)(\d+)$/.exec(ref), s=/^(\$?)([A-Za-z]+)(\$?)(\d+)$/.exec(from||ref);
+  const c=!!s[1], r=!!s[3]; let nc, nr;
+  if(!c&&!r){ nc=1; nr=1; } else if(c&&r){ nc=0; nr=1; } else if(!c&&r){ nc=1; nr=0; } else { nc=0; nr=0; }
+  return (nc?'$':'')+m[2].toUpperCase()+(nr?'$':'')+m[4];
+}
+
+/* --- gaya penulisan: Indonesia (; dan desimal koma) vs internasional (, dan desimal titik) --- */
+function isNumStart(src,i){ return /\d/.test(src[i]) && !/[A-Za-z0-9_$.,]/.test(src[i-1]||''); }
+function toMode(canon){
+  if(store.mode==='en') return canon;
+  let out='', i=0, inNum=false;
+  while(i<canon.length){
+    const c=canon[i];
+    if(c==='"'){ let j=canon.indexOf('"',i+1); if(j<0) j=canon.length-1; out+=canon.slice(i,j+1); i=j+1; inNum=false; continue; }
+    if(!inNum && isNumStart(canon,i)) inNum=true;
+    if(inNum){
+      if(/\d/.test(c)){ out+=c; i++; continue; }
+      if(c==='.' && /\d/.test(canon[i+1]||'')){ out+=','; i++; continue; }
+      inNum=false;
+    }
+    out += c===',' ? ';' : c; i++;
+  }
+  return out;
+}
+function fromMode(src){
+  let out='', i=0, inNum=false;
+  while(i<src.length){
+    const c=src[i];
+    if(c==='"'){ let j=src.indexOf('"',i+1); if(j<0) j=src.length-1; out+=src.slice(i,j+1); i=j+1; inNum=false; continue; }
+    if(store.mode==='en'){
+      if(c===';') throw new XErr('#ERROR','Mode Internasional memakai koma (,) sebagai pemisah argumen. Ganti ";" dengan ",", atau ubah mode penulisan ke Indonesia.');
+      out+=c; i++; continue;
+    }
+    if(!inNum && isNumStart(src,i)) inNum=true;
+    if(inNum){
+      if(/\d/.test(c)){ out+=c; i++; continue; }
+      if((c===','||c==='.') && /\d/.test(src[i+1]||'')){ out+='.'; i++; continue; }
+      inNum=false;
+    }
+    if(c===',') throw new XErr('#ERROR','Mode Indonesia memakai titik koma (;) sebagai pemisah argumen. Ganti "," dengan ";", atau ubah mode penulisan ke Internasional.');
+    out += c===';' ? ',' : c; i++;
+  }
+  return out;
+}
+function fmtFormula(canon){ return canon.startsWith('=') ? '='+toMode(canon.slice(1)) : toMode(canon); }
+
+/* --- tampilan angka --- */
+function nf(){ return new Intl.NumberFormat(store.mode==='id'?'id-ID':'en-US',{maximumFractionDigits:2}); }
+function display(v,fmt){
+  if(blank(v)) return '';
+  if(isErr(v)) return v.code;
+  if(typeof v==='boolean') return v?'TRUE':'FALSE';
+  if(typeof v==='number'){
+    if(fmt==='pct') return nf().format(v*100)+'%';
+    if(fmt==='rp') return (v<0?'-Rp':'Rp')+nf().format(Math.abs(v));
+    return nf().format(v);
+  }
+  return String(v);
+}
+function plainNum(v,fmt){
+  if(fmt==='pct') return String(+(v*100).toFixed(10)).replace('.', store.mode==='id'?',':'.')+'%';
+  return String(v).replace('.', store.mode==='id'?',':'.');
+}
+function parseEntry(s){
+  s=String(s).replace(/[“”„«»]/g,'"').replace(/[‘’]/g,"'");
+  const t=s.trim(); if(t==='') return null;
+  if(t.startsWith('=')){
+    const body=fromMode(t.slice(1));
+    try { parse(body); } catch(er){ if(!(isErr(er) && er.code==='#NAME?')) throw er; }
+    return '='+body;
+  }
+  let m=t, pct=false; if(m.endsWith('%')){ pct=true; m=m.slice(0,-1).trim(); }
+  if(store.mode==='id'){ if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(m)) m=m.replace(/\./g,''); m=m.replace(',','.'); }
+  else if(/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(m)) m=m.replace(/,/g,'');
+  if(/^-?\d+(\.\d+)?$/.test(m)){ const x=Number(m); return pct ? x/100 : x; }
+  return t;
+}
+
+/* =========================================================
+   Model lembar kerja
+   ========================================================= */
+const PENDING={};
+class Sheet{
+  constructor(def,saved){
+    this.def=def; this.rows=def.rows; this.cols=def.cols;
+    this.base={}; this.user=Object.assign({}, saved||{});
+    def.data.forEach((row,r)=>row.forEach((v,c)=>{ if(!blank(v)) this.base[addr(r,c)]=v; }));
+    this.editable=new Set(); (def.editable||[]).forEach(s=>rangeCells(parseRange(s)).forEach(a=>this.editable.add(a)));
+    this.bold=new Set(); (def.bold||[]).forEach(s=>rangeCells(parseRange(s)).forEach(a=>this.bold.add(a)));
+    this.cache=null;
+  }
+  raw(a){ const v = (this.editable.has(a) && a in this.user) ? this.user[a] : this.base[a]; return blank(v) ? null : v; }
+  set(a,v){
+    if(blank(v)){ if(a in this.base) this.user[a]=''; else delete this.user[a]; }
+    else if(a in this.base && this.base[a]===v) delete this.user[a];
+    else this.user[a]=v;
+    this.cache=null;
+  }
+  isFormula(a){ const r=this.raw(a); return typeof r==='string' && r.startsWith('='); }
+  inBounds(p){ return !!p && p.r>=0 && p.c>=0 && p.r<this.rows && p.c<this.cols; }
+  fmt(a){ const d=this.def; return (d.cellFmt&&d.cellFmt[a]) || (d.colFmt&&d.colFmt[a.replace(/\d+/,'')]) || null; }
+  get(a){ return this.value(a); }
+  value(a){
+    if(!this.cache) this.cache={};
+    if(a in this.cache){ const v=this.cache[a]; return v===PENDING ? new XErr('#REF!','Rumus ini merujuk ke dirinya sendiri (circular reference). Jangan masukkan alamat sel ini di rumusnya sendiri.') : v; }
+    const raw=this.raw(a); let v;
+    if(typeof raw==='string' && raw.startsWith('=')){
+      this.cache[a]=PENDING;
+      v=this.evalFormula(raw);
+    } else v=raw;
+    this.cache[a]=v; return v;
+  }
+  evalFormula(f){
+    let v;
+    try { v=scalar(evalNode(parse(f.slice(1)),this)); }
+    catch(er){ v = isErr(er) ? er : new XErr('#ERROR','Rumus tidak bisa dibaca.'); }
+    if(typeof v==='number' && !isFinite(v)) v=new XErr('#NUM!','Hasilnya bukan angka yang valid.');
+    return v;
+  }
+}
+
+/* =========================================================
+   Data contoh
+   ========================================================= */
+const PEOPLE=[
+  ['Siti Aminah','Sukamaju',42,1200000,3],
+  ['Budi Santoso','Cibodas',35,2100000,2],
+  ['Rina Marlina','Sukamaju',51,900000,4],
+  ['Joko Prasetyo','Mekarsari',29,1750000,1],
+  ['Dewi Lestari','Cibodas',47,1400000,5],
+  ['Agus Wijaya','Mekarsari',38,2500000,2],
+  ['Lina Hartati','Sukamaju',56,800000,3],
+  ['Hendra Gunawan','Cibodas',44,1600000,4]
+];
+
+const f = s => '<code class="f" data-src="' + esc(s) + '">' + esc(s) + '</code>';
+
+const MODS=[
+/* ---------------- MODUL 1 ---------------- */
+{ id:'m1', no:1, min:10, title:'Kenalan dengan lembar kerja', short:'Sel, alamat, range, Name Box, status bar',
+  lede:'Sebelum menulis rumus, kamu perlu lancar "membaca peta" Excel: di mana sebuah data berada dan bagaimana menunjuknya.',
+  goal:'Bisa menyebut alamat sel, memblok range, dan memakai Name Box serta status bar.',
+  concepts:()=>`
+    <h2>Tiga istilah yang dipakai terus</h2>
+    <dl class="terms">
+      <dt>Workbook</dt><dd>Satu file Excel (.xlsx).</dd>
+      <dt>Worksheet</dt><dd>Satu lembar atau tab di dalam file. Satu workbook bisa punya banyak sheet, misalnya "Data" dan "Rekap".</dd>
+      <dt>Sel</dt><dd>Satu kotak. Isinya satu hal saja: angka, teks, atau rumus.</dd>
+    </dl>
+    <h2>Alamat sel dan range</h2>
+    <figure class="figure">
+      ${miniGrid()}
+      <figcaption>
+        <span>Kolom diberi huruf (A, B, C…), baris diberi nomor (1, 2, 3…).</span>
+        <span>Sel kuning ada di kolom C baris 5, jadi alamatnya ${f('C5')}.</span>
+        <span>Sel hijau adalah range ${f('B2:B4')}: tiga sel dari B2 sampai B4.</span>
+      </figcaption>
+    </figure>
+    <p>Range ditulis <i>sel kiri atas</i> : <i>sel kanan bawah</i>. Contoh: ${f('B2:B9')} berarti 8 sel dalam satu kolom. ${f('B2:D4')} berarti 3 kolom × 3 baris = 9 sel.</p>
+    <h2>Tiga bagian layar yang sering dipakai</h2>
+    <dl class="terms">
+      <dt>Name Box</dt><dd>Kotak di kiri atas. Menunjukkan alamat sel yang sedang dipilih. Kamu juga bisa mengetik alamat di situ (misal <code>E2:E9</code>) lalu Enter untuk langsung memblok.</dd>
+      <dt>Formula bar (fx)</dt><dd>Menunjukkan isi asli sel. Sel bisa tampil Rp1.200.000, padahal isinya angka 1200000. Format hanya mengubah tampilan, bukan nilainya.</dd>
+      <dt>Status bar</dt><dd>Baris di bawah lembar. Saat kamu memblok angka, Excel langsung menampilkan Rata-rata, Hitungan, dan Jumlah (versi Inggris: Average, Count, Sum). Cocok untuk cek cepat tanpa rumus.</dd>
+    </dl>
+    <div class="callout">
+      <span class="lbl">Kebiasaan di kantor</span>
+      <p>Angka otomatis rata kanan, teks rata kiri. Kalau ada angka yang tampil rata kiri (sering terjadi pada data hasil download atau copy dari web), biasanya angka itu tersimpan sebagai teks dan tidak ikut dihitung SUM. Ini salah satu penyebab total yang "tidak cocok".</p>
+    </div>`,
+  sheet:{ id:'m1', name:'PenerimaManfaat', rows:9, cols:7,
+    widths:[44,150,110,64,120,104,130],
+    data:[['No','Nama','Desa','Usia','Pendapatan','Tanggungan','Coba ketik'], ...PEOPLE.map((p,i)=>[i+1,...p])],
+    bold:['A1:G1'], editable:['G2:G9'], colFmt:{E:'rp'} },
+  ex:[
+    {id:'m1-1', type:'select', target:'D4', task:'Klik sel yang berisi usia Rina Marlina.', hint:'Rina ada di baris 4. Usia ada di kolom D.'},
+    {id:'m1-2', type:'select', target:'E2:E9', task:'Blok semua data pendapatan, tanpa judul kolomnya. Lalu lihat status bar di bawah lembar.', hint:'Seret mouse dari E2 sampai E9. Di HP, ketik E2:E9 di Name Box lalu tekan Enter.'},
+    {id:'m1-3', type:'select', target:'B2:F4', task:'Pakai Name Box untuk memblok data Nama sampai Tanggungan milik 3 orang pertama.', hint:'Kolom Nama = B, kolom Tanggungan = F. Tiga orang pertama ada di baris 2 sampai 4.'},
+    {id:'m1-4', type:'fill', cells:'G2', task:'Klik G2, ketik nama panggilanmu, lalu tekan Enter.', hint:'Setelah klik G2, langsung ketik saja (atau ketuk formula bar di HP), lalu Enter.'}
+  ],
+  quiz:[
+    {id:'m1q1', q:'Sel di kolom ke-4 dan baris ke-7 alamatnya…', opts:['7D','D7','G4','D-7'], a:1, why:'Huruf kolom dulu, baru nomor baris. Kolom ke-4 adalah D.'},
+    {id:'m1q2', q:'Range B2:D5 berisi berapa sel?', opts:['8','9','12','15'], a:2, why:'Kolom B, C, D (3 kolom) × baris 2 sampai 5 (4 baris) = 12 sel.'},
+    {id:'m1q3', q:'Kolom angka penjualan tampil rata kiri, dan SUM-nya menghasilkan 0. Penyebab paling mungkin?', opts:['Rumus SUM rusak','Angkanya tersimpan sebagai teks','Kolomnya terlalu sempit','Excel perlu di-restart'], a:1, why:'Angka yang tersimpan sebagai teks tidak ikut dihitung. Biasanya ada tanda segitiga hijau di pojok sel; pilih "Convert to Number".'}
+  ],
+  real:['Buka Excel, ketik ulang tabel 5 orang pertama dari lembar praktik ini (kolom Nama sampai Pendapatan).','Blok kolom Pendapatan, lalu lihat Rata-rata, Hitungan, dan Jumlah di status bar kanan bawah.','Klik kanan status bar untuk menambah Minimum dan Maximum.','Ketik E4 di Name Box, tekan Enter, dan lihat Excel langsung lompat ke sel itu.']
+},
+/* ---------------- MODUL 2 ---------------- */
+{ id:'m2', no:2, min:15, title:'Rumus dan operator', short:'Tanda =, + − × ÷, urutan hitung',
+  lede:'Rumus membuat Excel menghitung untukmu. Kuncinya: selalu mulai dengan tanda sama dengan, dan pakai alamat sel, bukan angka yang diketik ulang.',
+  goal:'Bisa menulis rumus hitungan sederhana dan paham urutan hitungnya.',
+  concepts:()=>`
+    <h2>Semua rumus diawali tanda =</h2>
+    <p>Tanpa tanda =, Excel menganggap ketikanmu sebagai teks biasa. Ketik <code>B2*C2</code> dan yang muncul ya tulisan itu. Ketik ${f('=B2*C2')} dan Excel menghitung harga × jumlah terjual.</p>
+    <h2>Operator hitung</h2>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Tanda</th><th>Arti</th><th>Contoh</th></tr></thead>
+      <tbody>
+        <tr><td><code>+</code></td><td>Tambah</td><td>${f('=B2+C2')}</td></tr>
+        <tr><td><code>-</code></td><td>Kurang</td><td>${f('=D4-E4')}</td></tr>
+        <tr><td><code>*</code></td><td>Kali (bukan huruf x)</td><td>${f('=B2*C2')}</td></tr>
+        <tr><td><code>/</code></td><td>Bagi (bukan tanda :)</td><td>${f('=D2/C2')}</td></tr>
+        <tr><td><code>%</code></td><td>Persen</td><td>${f('=D4*10%')} sama dengan ${f('=D4*0.1')}</td></tr>
+        <tr><td><code>^</code></td><td>Pangkat</td><td>${f('=2^3')} hasilnya 8</td></tr>
+        <tr><td><code>&amp;</code></td><td>Gabung teks</td><td>${f('=A2&" - "&C2')}</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Urutan hitung</h2>
+    <p>Sama seperti matematika sekolah: <b>kurung</b> dulu, lalu <b>pangkat</b>, lalu <b>kali dan bagi</b>, terakhir <b>tambah dan kurang</b>.</p>
+    <ul>
+      <li>${f('=2+3*4')} hasilnya <b>14</b>, karena 3×4 dihitung dulu.</li>
+      <li>${f('=(2+3)*4')} hasilnya <b>20</b>, karena isi kurung dihitung dulu.</li>
+    </ul>
+    <h2>Pakai alamat sel, jangan angka</h2>
+    <p>${f('=750000*12')} dan ${f('=B2*C2')} hasilnya sama. Bedanya, kalau harga di B2 berubah, rumus kedua ikut menghitung ulang. Rumus pertama tetap angka lama, dan inilah sumber banyak laporan yang salah.</p>
+    <h2>Cara cepat: klik sel saat menulis rumus</h2>
+    <p>Ketik <code>=</code>, lalu <b>klik</b> sel B2, ketik <code>*</code>, klik C2, tekan Enter. Excel mengisi alamatnya sendiri. Cara ini juga bisa dipakai di lembar praktik di bawah.</p>
+    <h2>Koma atau titik koma?</h2>
+    <p>Ini sering bikin bingung. Laptop dengan pengaturan wilayah Indonesia memakai <b>titik koma</b> untuk memisahkan bagian rumus dan <b>koma</b> untuk desimal: <code>=ROUND(B2;2)</code>, <code>0,1</code>. Pengaturan Inggris/AS memakai <b>koma</b> dan <b>titik</b>: <code>=ROUND(B2,2)</code>, <code>0.1</code>. Kalau rumus dari internet error di laptopmu, cek ini dulu.</p>
+    <div class="seg" style="max-width:380px" role="group" aria-label="Gaya penulisan rumus">${modeButtons()}</div>
+    <p class="small muted">Pilih gaya yang sama dengan Excel di laptopmu. Semua contoh rumus di halaman ini ikut berubah.</p>`,
+  sheet:{ id:'m2', name:'PenjualanKelas', rows:6, cols:6,
+    widths:[170,110,80,130,120,130],
+    data:[
+      ['Program','Harga','Terjual','Total','Diskon 10%','Setelah diskon'],
+      ['Kelas Bahasa Inggris',750000,12,null,null,null],
+      ['Persiapan UTBK',1200000,8,'=B3*C3',null,null],
+      ['Kursus Komputer',500000,15,'=B4*C4',null,null],
+      ['Bimbel SD',350000,20,'=B5*C5',null,null],
+      ['Public Speaking',900000,6,'=B6*C6',null,null]
+    ],
+    bold:['A1:F1'], editable:['D2:F6'], colFmt:{B:'rp',D:'rp',E:'rp',F:'rp'} },
+  ex:[
+    {id:'m2-1', cells:'D2', sol:'=B2*C2', task:'Hitung total penjualan Kelas Bahasa Inggris: harga × jumlah terjual. (D3 sampai D6 sudah berisi contoh rumus, klik untuk melihatnya.)', hint:'Ketik =, klik B2, ketik *, klik C2, lalu Enter.'},
+    {id:'m2-2', cells:'E4', sol:'=D4*10%', task:'Hitung diskon 10% untuk Kursus Komputer, dari total di D4.', hint:'Kalikan D4 dengan 10%.'},
+    {id:'m2-3', cells:'F4', sol:'=D4-E4', task:'Hitung pendapatan Kursus Komputer setelah dipotong diskon.', hint:'Total dikurangi diskon.'},
+    {id:'m2-4', cells:'F6', sol:'=D6*(1-10%)', task:'Langsung hitung pendapatan Public Speaking setelah diskon 10%, dalam satu rumus tanpa memakai kolom E.', hint:'Setelah diskon 10% berarti tersisa 90%. Bisa ditulis D6*90% atau D6*(1-10%). Perhatikan kurungnya.'}
+  ],
+  quiz:[
+    {id:'m2q1', q:'Hasil dari =10+20/2 adalah…', opts:['15','20','25','30'], a:1, why:'Bagi dihitung dulu: 20/2 = 10, lalu 10+10 = 20.'},
+    {id:'m2q2', q:'Kamu mengetik B2*C2 (tanpa tanda =) di sebuah sel. Apa yang muncul?', opts:['Hasil perkaliannya','Pesan error','Tulisan B2*C2','Sel menjadi kosong'], a:2, why:'Tanpa tanda =, Excel menganggapnya teks biasa.'},
+    {id:'m2q3', q:'Excel di laptopmu memakai pengaturan wilayah Indonesia. Penulisan mana yang benar?', opts:['=ROUND(B10,2)','=ROUND(B10;2)','=ROUND(B10.2)','=ROUND(B10:2)'], a:1, why:'Pengaturan Indonesia memakai titik koma sebagai pemisah argumen.'}
+  ],
+  real:['Buat tabel penjualan 5 produk: Nama, Harga, Terjual.','Isi kolom Total dengan rumus harga × terjual di baris pertama.','Ubah salah satu harga dan pastikan totalnya ikut berubah.','Coba ketik rumus dengan koma lalu titik koma. Catat mana yang diterima Excel di laptopmu.']
+},
+/* ---------------- MODUL 3 ---------------- */
+{ id:'m3', no:3, min:12, review:true, title:'Fungsi dasar', short:'SUM, AVERAGE, MAX, MIN, COUNT, COUNTA',
+  lede:'Kamu sudah kenal SUM, MAX, dan COUNT. Modul ini merapikan pemahamannya, terutama beda COUNT dan COUNTA yang sering tertukar.',
+  goal:'Bisa memilih fungsi ringkasan yang tepat dan tahu cara fungsi itu memperlakukan sel kosong dan teks.',
+  concepts:()=>`
+    <h2>Bentuk umum fungsi</h2>
+    <p>Fungsi adalah rumus siap pakai. Bentuknya ${f('=NAMA(argumen)')}. Argumen biasanya range, contohnya ${f('=SUM(B2:B7)')}.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Fungsi</th><th>Gunanya</th><th>Contoh</th></tr></thead>
+      <tbody>
+        <tr><td><b>SUM</b></td><td>Menjumlahkan angka</td><td>${f('=SUM(B2:B7)')}</td></tr>
+        <tr><td><b>AVERAGE</b></td><td>Rata-rata angka</td><td>${f('=AVERAGE(B2:B7)')}</td></tr>
+        <tr><td><b>MAX</b> / <b>MIN</b></td><td>Angka terbesar / terkecil</td><td>${f('=MAX(B2:B7)')}</td></tr>
+        <tr><td><b>COUNT</b></td><td>Menghitung sel yang berisi <b>angka</b></td><td>${f('=COUNT(C2:C7)')}</td></tr>
+        <tr><td><b>COUNTA</b></td><td>Menghitung sel yang <b>tidak kosong</b> (angka maupun teks)</td><td>${f('=COUNTA(D2:D7)')}</td></tr>
+      </tbody>
+    </table></div>
+    <h2>COUNT atau COUNTA?</h2>
+    <p>Pakai <b>COUNT</b> untuk menghitung berapa data angka yang sudah masuk, misalnya berapa bulan yang angka closing-nya sudah dicatat. Pakai <b>COUNTA</b> untuk menghitung berapa baris yang terisi apa pun, misalnya berapa responden yang mengisi kolom nama.</p>
+    <h2>Sel kosong tidak sama dengan nol</h2>
+    <p>AVERAGE mengabaikan sel kosong, tetapi menghitung sel berisi 0. Data closing April di lembar praktik kosong, jadi rata-rata closing dihitung dari 5 bulan. Kalau April diisi 0, rata-ratanya turun karena dihitung dari 6 bulan. Di laporan, bedakan "belum ada data" dan "nilainya nol".</p>
+    <div class="callout warn">
+      <span class="lbl">Kesalahan umum</span>
+      <p>${f('=SUM(B2+B3+B4+B5)')} memang jalan, tapi SUM-nya jadi tidak berguna dan mudah ada sel yang terlewat. Tulis ${f('=SUM(B2:B5)')}.</p>
+    </div>
+    <p class="small muted">Pintasan: pilih sel di bawah kolom angka, tekan <kbd>Alt</kbd> + <kbd>=</kbd>, Excel langsung menulis SUM untukmu.</p>`,
+  sheet:{ id:'m3', name:'LeadsBulanan', rows:14, cols:4,
+    widths:[200,96,90,190],
+    data:[
+      ['Bulan','Leads','Closing','Catatan'],
+      ['Jan',120,18,null],['Feb',95,12,'Libur panjang'],['Mar',140,25,null],
+      ['Apr',110,null,'Data closing hilang'],['Mei',160,30,null],['Jun',130,21,'Promo akhir semester'],
+      [],
+      ['Total leads'],['Rata-rata leads'],['Leads tertinggi'],['Leads terendah'],['Bulan dgn closing tercatat'],['Bulan dgn catatan']
+    ],
+    bold:['A1:D1','A9:A14'], editable:['B9:B14'] },
+  ex:[
+    {id:'m3-1', cells:'B9', sol:'=SUM(B2:B7)', must:['SUM('], task:'Total leads Januari sampai Juni.', hint:'SUM untuk range B2:B7.'},
+    {id:'m3-2', cells:'B10', sol:'=AVERAGE(B2:B7)', must:['AVERAGE('], task:'Rata-rata leads per bulan.', hint:'AVERAGE untuk range yang sama.'},
+    {id:'m3-3', cells:'B11', sol:'=MAX(B2:B7)', must:['MAX('], task:'Jumlah leads tertinggi dalam satu bulan.', hint:'MAX.'},
+    {id:'m3-4', cells:'B12', sol:'=MIN(B2:B7)', must:['MIN('], task:'Jumlah leads terendah dalam satu bulan.', hint:'MIN.'},
+    {id:'m3-5', cells:'B13', sol:'=COUNT(C2:C7)', must:['COUNT('], task:'Berapa bulan yang angka closing-nya sudah tercatat?', hint:'COUNT hanya menghitung sel berisi angka. Pakai di kolom Closing, C2:C7.'},
+    {id:'m3-6', cells:'B14', sol:'=COUNTA(D2:D7)', must:['COUNTA('], task:'Berapa bulan yang punya catatan?', hint:'COUNTA menghitung sel yang tidak kosong, termasuk teks. Kolom Catatan ada di D2:D7.'}
+  ],
+  quiz:[
+    {id:'m3q1', q:'Range A1:A6 berisi: 10, 25, "batal", (kosong), 40, 0. Berapa hasil =COUNT(A1:A6)?', opts:['3','4','5','6'], a:1, why:'COUNT menghitung sel berisi angka: 10, 25, 40, dan 0. Teks dan sel kosong tidak dihitung.'},
+    {id:'m3q2', q:'Untuk data yang sama, berapa hasil =COUNTA(A1:A6)?', opts:['4','5','6','3'], a:1, why:'COUNTA menghitung semua sel yang tidak kosong: 4 angka + 1 teks = 5.'},
+    {id:'m3q3', q:'=AVERAGE(A1:A3) dengan A1 = 10, A2 kosong, A3 = 20 hasilnya…', opts:['10','15','30','Error'], a:1, why:'Sel kosong diabaikan, jadi (10+20)/2 = 15.'}
+  ],
+  real:['Buat daftar leads 6 bulan, sengaja kosongkan satu bulan.','Hitung total, rata-rata, tertinggi, dan terendah.','Isi bulan yang kosong dengan 0 dan lihat rata-ratanya berubah.','Coba Alt + = di bawah kolom angka.']
+},
+/* ---------------- MODUL 4 ---------------- */
+{ id:'m4', no:4, min:15, title:'Referensi relatif dan absolut', short:'Tanda $, F4, salin rumus ke bawah',
+  lede:'Rumus jarang ditulis satu per satu. Kamu menulis sekali lalu menyalinnya ke bawah. Supaya hasilnya benar, kamu perlu tahu kapan alamat sel boleh bergeser dan kapan harus dikunci.',
+  goal:'Bisa memakai tanda $ untuk mengunci sel acuan dan menyalin rumus ke banyak baris.',
+  concepts:()=>`
+    <h2>Saat disalin, alamat sel ikut bergeser</h2>
+    <p>Tulis ${f('=B4*B1')} di C4 lalu salin ke bawah. Excel menggeser semua alamat satu baris: C5 menjadi ${f('=B5*B2')}, C6 menjadi ${f('=B6*B3')}, dan seterusnya. Ini disebut <b>referensi relatif</b>. Untuk B4 itu benar (setiap baris pakai penjualannya sendiri). Untuk B1 itu salah, karena tarif komisi hanya ada di B1.</p>
+    ${absDemo()}
+    <h2>Kunci dengan tanda $</h2>
+    <p>Tanda <code>$</code> mengunci bagian alamat yang ada di belakangnya. ${f('=B4*$B$1')} disalin ke bawah menjadi ${f('=B5*$B$1')}, ${f('=B6*$B$1')}, dan seterusnya. B1 tetap.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Tulisan</th><th>Nama</th><th>Saat disalin</th></tr></thead>
+      <tbody>
+        <tr><td><code>B1</code></td><td>Relatif</td><td>Kolom dan baris bergeser</td></tr>
+        <tr><td><code>$B$1</code></td><td>Absolut</td><td>Tidak bergeser sama sekali</td></tr>
+        <tr><td><code>B$1</code></td><td>Campuran</td><td>Baris dikunci, kolom bergeser</td></tr>
+        <tr><td><code>$B1</code></td><td>Campuran</td><td>Kolom dikunci, baris bergeser</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Tidak perlu mengetik $ satu per satu</h2>
+    <p>Saat mengetik rumus, taruh kursor di alamat sel lalu tekan <kbd>F4</kbd>. Setiap tekan berganti: <code>B1</code> → <code>$B$1</code> → <code>B$1</code> → <code>$B1</code> → kembali <code>B1</code>. Di laptop tertentu tekan <kbd>Fn</kbd> + <kbd>F4</kbd>.</p>
+    <h2>Cara menyalin rumus ke bawah</h2>
+    <ul>
+      <li><b>Fill handle</b>: kotak kecil di pojok kanan bawah sel. Tarik ke bawah, atau klik dua kali untuk mengisi sampai baris data terakhir.</li>
+      <li><b>Ctrl + D</b>: blok sel berumus beserta sel-sel di bawahnya, lalu tekan Ctrl + D.</li>
+    </ul>
+    <p>Di lembar praktik, pakai tombol <b>Isi ke bawah</b> atau Ctrl + D.</p>`,
+  sheet:{ id:'m4', name:'KomisiSales', rows:9, cols:4,
+    widths:[130,140,120,96],
+    data:[
+      ['Tarif komisi',0.05],[],
+      ['Nama sales','Penjualan','Komisi','Porsi'],
+      ['Andi',25000000],['Bela',18000000],['Citra',32000000],['Dimas',12000000],['Eka',27500000],
+      ['Total','=SUM(B4:B8)']
+    ],
+    bold:['A1','A3:D3','A9:B9'], editable:['C4:D8'], cellFmt:{B1:'pct'}, colFmt:{B:'rp',C:'rp',D:'pct'} },
+  ex:[
+    {id:'m4-1', cells:'C4:C8', sol:'=B4*$B$1', must:['$'], mustMsg:'Hasilnya sudah benar, tapi rumus di C4 belum memakai $. Tulis sekali dengan $B$1, lalu salin ke bawah.', task:'Hitung komisi semua sales: penjualan × tarif komisi di B1. Tulis rumus sekali di C4, lalu salin ke C8.', hint:'Tulis =B4*B1, taruh kursor di B1 lalu tekan F4 (atau tombol $ F4) supaya jadi $B$1. Enter, pilih C4, lalu klik "Isi ke bawah".'},
+    {id:'m4-2', cells:'D4:D8', sol:'=B4/$B$9', must:['$'], mustMsg:'Hasilnya sudah benar, tapi rumus di D4 belum memakai $. Kunci sel total supaya bisa disalin.', task:'Hitung porsi penjualan tiap sales terhadap total (B9). Tulis di D4, salin ke D8.', hint:'Penjualan dibagi total. Total di B9 harus dikunci: $B$9.'}
+  ],
+  quiz:[
+    {id:'m4q1', q:'Rumus =A1+$B$1 di sel C1 disalin ke D2 (satu kolom ke kanan, satu baris ke bawah). Rumusnya menjadi…', opts:['=A1+$B$1','=B2+$B$1','=B2+$C$2','=A2+$B$1'], a:1, why:'A1 relatif, jadi bergeser satu kolom dan satu baris menjadi B2. $B$1 terkunci.'},
+    {id:'m4q2', q:'=A$1 disalin 3 baris ke bawah menjadi…', opts:['=A$4','=A$1','=$A$1','=D$1'], a:1, why:'Tanda $ sebelum angka 1 mengunci baris. Kolom tidak berubah karena disalin lurus ke bawah.'},
+    {id:'m4q3', q:'Kamu menyalin rumus komisi ke bawah dan hasilnya 0 semua kecuali baris pertama. Penyebab paling mungkin?', opts:['Data penjualan kosong','Sel tarif komisi tidak dikunci dengan $','Format sel salah','Harus pakai SUM'], a:1, why:'Tanpa $, acuan ke sel tarif ikut bergeser ke sel kosong di bawahnya, jadi hasil kali 0.'}
+  ],
+  real:['Buat tabel 5 sales dan penjualannya, lalu tulis tarif komisi di satu sel terpisah.','Tulis rumus komisi tanpa $ dan salin ke bawah. Perhatikan hasilnya salah.','Perbaiki dengan F4, salin ulang dengan klik dua kali fill handle.','Ubah tarif komisi dan lihat semua komisi ikut berubah.']
+},
+/* ---------------- MODUL 5 ---------------- */
+{ id:'m5', no:5, min:20, title:'Logika IF', short:'IF, operator perbandingan, AND, OR',
+  lede:'IF membuat Excel mengambil keputusan: kalau syaratnya terpenuhi tulis ini, kalau tidak tulis itu. Ini fungsi yang paling sering dipakai untuk seleksi data penerima manfaat, status target, dan kategori.',
+  goal:'Bisa menulis IF dengan syarat angka dan teks, lalu menggabungkan dua syarat dengan AND.',
+  concepts:()=>`
+    <h2>Bentuk IF</h2>
+    <div class="ifmap" aria-label="Struktur rumus IF">
+      <span><small>&nbsp;</small>=IF(</span>
+      <span><small>Kondisi</small><b class="k">C2&lt;1500000</b></span><span><small>&nbsp;</small><b class="sepch">,</b></span>
+      <span><small>Jika benar</small><b class="y">"Layak"</b></span><span><small>&nbsp;</small><b class="sepch">,</b></span>
+      <span><small>Jika salah</small><b class="n">"Tidak"</b></span><span><small>&nbsp;</small>)</span>
+    </div>
+    <p>Bacanya: "Kalau pendapatan di C2 kurang dari 1.500.000, tulis Layak. Kalau tidak, tulis Tidak."</p>
+    <h2>Operator perbandingan</h2>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Tanda</th><th>Arti</th><th>Contoh</th></tr></thead>
+      <tbody>
+        <tr><td><code>=</code></td><td>Sama dengan</td><td>${f('=B2="Cibodas"')}</td></tr>
+        <tr><td><code>&lt;&gt;</code></td><td>Tidak sama dengan</td><td>${f('=B2<>"Cibodas"')}</td></tr>
+        <tr><td><code>&gt;</code> / <code>&lt;</code></td><td>Lebih dari / kurang dari</td><td>${f('=C2<1500000')}</td></tr>
+        <tr><td><code>&gt;=</code> / <code>&lt;=</code></td><td>Paling sedikit / paling banyak</td><td>${f('=D2>=4')}</td></tr>
+      </tbody>
+    </table></div>
+    <p>Kondisi sendiri menghasilkan TRUE atau FALSE. Coba ketik ${f('=C2<1500000')} di sel kosong lembar praktik.</p>
+    <h2>Tiga aturan penulisan</h2>
+    <ul>
+      <li><b>Teks diapit tanda kutip</b>: <code>"Layak"</code>. Tanpa kutip, Excel mengira Layak adalah nama sesuatu dan muncul error <b>#NAME?</b>.</li>
+      <li><b>Angka ditulis polos</b>: <code>1500000</code>, tanpa titik ribuan dan tanpa "Rp".</li>
+      <li><b>Hasil boleh angka</b>: ${f('=IF(E2="Layak",500000,0)')} memberi nilai bantuan Rp500.000 untuk yang layak.</li>
+    </ul>
+    <h2>Dua syarat sekaligus: AND dan OR</h2>
+    <p><b>AND</b> bernilai TRUE kalau <i>semua</i> syarat terpenuhi. <b>OR</b> bernilai TRUE kalau <i>salah satu</i> terpenuhi. Taruh di bagian kondisi IF:</p>
+    <p>${f('=IF(AND(C2<1500000,D2>=4),"Prioritas","-")')}</p>
+    <p>Artinya prioritas hanya untuk keluarga berpendapatan di bawah 1,5 juta <i>dan</i> punya minimal 4 tanggungan.</p>
+    <div class="callout">
+      <span class="lbl">Sesudah ini</span>
+      <p>IF juga bisa bertingkat untuk lebih dari dua kategori, misalnya Rendah, Sedang, dan Tinggi. Kuasai IF tunggal dan AND dulu.</p>
+    </div>`,
+  sheet:{ id:'m5', name:'SeleksiBantuan', rows:9, cols:7,
+    widths:[150,110,124,104,96,124,104],
+    data:[['Nama','Desa','Pendapatan','Tanggungan','Status','Bantuan','Prioritas'], ...PEOPLE.map(p=>[p[0],p[1],p[3],p[4]])],
+    bold:['A1:G1'], editable:['E2:G9'], colFmt:{C:'rp',F:'rp'} },
+  ex:[
+    {id:'m5-1', cells:'E2:E9', sol:'=IF(C2<1500000,"Layak","Tidak")', must:['IF('], task:'Isi Status: tulis "Layak" kalau pendapatan di bawah 1.500.000, selain itu "Tidak". Tulis di E2, salin sampai E9.', hint:'Kondisinya C2<1500000. Ingat tanda kutip untuk teks.'},
+    {id:'m5-2', cells:'F2:F9', sol:'=IF(E2="Layak",500000,0)', must:['IF('], task:'Isi Bantuan: 500.000 untuk yang statusnya Layak, 0 untuk yang lain. Isi F2 sampai F9.', hint:'Kondisinya membandingkan E2 dengan teks "Layak". Angka hasilnya ditulis tanpa kutip dan tanpa titik.'},
+    {id:'m5-3', cells:'G2:G9', sol:'=IF(AND(C2<1500000,D2>=4),"Prioritas","-")', must:['IF(','AND('], task:'Isi Prioritas: tulis "Prioritas" kalau pendapatan di bawah 1.500.000 DAN tanggungan minimal 4. Selain itu tulis "-".', hint:'Bentuknya IF(AND(syarat1, syarat2), "Prioritas", "-").'}
+  ],
+  quiz:[
+    {id:'m5q1', q:'A1 berisi 75. Apa hasil =IF(A1>=75,"Lulus","Remedial")?', opts:['Lulus','Remedial','TRUE','Error'], a:0, why:'75 >= 75 itu benar, jadi yang keluar bagian "jika benar".'},
+    {id:'m5q2', q:'Rumus =IF(E2=Layak,500000,0) menghasilkan #NAME?. Kenapa?', opts:['Angka 500000 kebanyakan','Layak tidak diapit tanda kutip','E2 kosong','IF tidak boleh menghasilkan angka'], a:1, why:'Teks di dalam rumus harus ditulis "Layak". Tanpa kutip, Excel mencari sesuatu bernama Layak dan tidak menemukannya.'},
+    {id:'m5q3', q:'Syarat "pendapatan paling banyak 1,5 juta" ditulis…', opts:['C2<1500000','C2<=1500000','C2>=1500000','C2=1500000'], a:1, why:'"Paling banyak" berarti boleh sama dengan, jadi pakai <=.'}
+  ],
+  real:['Ambil data apa saja yang kamu punya (nilai, target, atau data dummy 10 baris).','Buat kolom status dengan IF dan satu batas angka.','Tambah kolom kedua dengan IF dan AND untuk dua syarat.','Ubah satu angka batas dan perhatikan status yang berubah.']
+},
+/* ---------------- MODUL 6 ---------------- */
+{ id:'m6', no:6, min:15, title:'COUNTIF dan SUMIF', short:'Menghitung dan menjumlah per kategori',
+  lede:'Atasan jarang bertanya "berapa totalnya". Biasanya mereka bertanya "berapa per desa" atau "berapa yang layak". COUNTIF dan SUMIF menjawab pertanyaan seperti itu.',
+  goal:'Bisa membuat tabel rekap per kategori dengan COUNTIF dan SUMIF.',
+  concepts:()=>`
+    <h2>Dua fungsi, satu pola</h2>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Fungsi</th><th>Bentuk</th><th>Artinya</th></tr></thead>
+      <tbody>
+        <tr><td><b>COUNTIF</b></td><td>${f('=COUNTIF(range,kriteria)')}</td><td>Berapa sel di range yang cocok dengan kriteria</td></tr>
+        <tr><td><b>SUMIF</b></td><td>${f('=SUMIF(range_kriteria,kriteria,range_dijumlah)')}</td><td>Jumlahkan angka di baris yang kriterianya cocok</td></tr>
+      </tbody>
+    </table></div>
+    <p>Contoh: ${f('=SUMIF(B2:B9,"Cibodas",C2:C9)')} berarti "cari baris yang desanya Cibodas di B2:B9, lalu jumlahkan pendapatannya dari C2:C9".</p>
+    <h2>Bentuk-bentuk kriteria</h2>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Kriteria</th><th>Artinya</th></tr></thead>
+      <tbody>
+        <tr><td><code>"Layak"</code></td><td>Sama dengan teks Layak (huruf besar/kecil tidak berpengaruh)</td></tr>
+        <tr><td><code>"&lt;1000000"</code></td><td>Kurang dari 1 juta. Operator dan angkanya ditulis di dalam kutip.</td></tr>
+        <tr><td><code>"&lt;&gt;Layak"</code></td><td>Selain Layak</td></tr>
+        <tr><td><code>F2</code></td><td>Sama dengan isi sel F2. Cocok untuk tabel rekap.</td></tr>
+        <tr><td><code>"Suka*"</code></td><td>Diawali "Suka". Tanda * berarti huruf apa saja.</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Gabungkan dengan tanda $</h2>
+    <p>Di tabel rekap, rumus disalin ke bawah untuk setiap desa. Range datanya harus dikunci, sedangkan sel kriterianya dibiarkan bergeser:</p>
+    <p>${f('=COUNTIF($B$2:$B$9,F2)')}</p>
+    <div class="callout">
+      <span class="lbl">Kenapa ini penting</span>
+      <p>Tabel rekap per kategori ini adalah cikal bakal Pivot Table. Kalau logika COUNTIF dan SUMIF sudah paham, Pivot Table nanti terasa jauh lebih mudah.</p>
+    </div>`,
+  sheet:{ id:'m6', name:'RekapDesa', rows:9, cols:8,
+    widths:[150,110,124,84,24,170,104,150],
+    data:[
+      ['Nama','Desa','Pendapatan','Status',null,'Desa','Jumlah KK','Total pendapatan'],
+      ...PEOPLE.map((p,i)=>[p[0],p[1],p[3],p[3]<1500000?'Layak':'Tidak',null,...(i<3?[['Sukamaju','Cibodas','Mekarsari'][i]]:i===4?['KK berstatus Layak']:i===5?['Pendapatan < 1 juta']:[])])
+    ],
+    bold:['A1:D1','F1:H1','F6:F7'], editable:['G2:H4','G6:G7'], colFmt:{C:'rp',H:'rp'} },
+  ex:[
+    {id:'m6-1', cells:'G6', sol:'=COUNTIF(D2:D9,"Layak")', must:['COUNTIF('], task:'Berapa KK yang statusnya Layak?', hint:'COUNTIF di kolom Status (D2:D9) dengan kriteria "Layak".'},
+    {id:'m6-2', cells:'G7', sol:'=COUNTIF(C2:C9,"<1000000")', must:['COUNTIF('], task:'Berapa KK yang pendapatannya di bawah 1 juta?', hint:'Kriterianya "<1000000", operator dan angka di dalam satu tanda kutip.'},
+    {id:'m6-3', cells:'G2:G4', sol:'=COUNTIF($B$2:$B$9,F2)', must:['COUNTIF(','$'], mustMsg:'Hasilnya sudah benar, tapi range datanya belum dikunci dengan $. Tulis sekali di G2 dengan $B$2:$B$9, lalu salin ke bawah.', task:'Isi Jumlah KK per desa. Tulis sekali di G2 dengan kriteria dari F2, lalu salin ke G4.', hint:'=COUNTIF($B$2:$B$9,F2). Range dikunci, F2 dibiarkan bergeser.'},
+    {id:'m6-4', cells:'H2:H4', sol:'=SUMIF($B$2:$B$9,F2,$C$2:$C$9)', must:['SUMIF(','$'], mustMsg:'Hasilnya sudah benar, tapi range-nya belum dikunci dengan $. Tulis sekali di H2, lalu salin ke bawah.', task:'Isi Total pendapatan per desa dengan SUMIF. Tulis di H2, salin ke H4.', hint:'Range kriteria: desa ($B$2:$B$9). Kriteria: F2. Range dijumlah: pendapatan ($C$2:$C$9).'}
+  ],
+  quiz:[
+    {id:'m6q1', q:'Urutan argumen SUMIF yang benar adalah…', opts:['range_dijumlah, kriteria, range_kriteria','range_kriteria, kriteria, range_dijumlah','kriteria, range_kriteria, range_dijumlah','range_kriteria, range_dijumlah, kriteria'], a:1, why:'Cari dulu di mana kriterianya (range dan kriteria), baru tentukan apa yang dijumlah.'},
+    {id:'m6q2', q:'Berdasarkan data lembar praktik, berapa hasil =COUNTIF(B2:B9,"Cibodas")?', opts:['2','3','4','8'], a:1, why:'Budi, Dewi, dan Hendra tinggal di Cibodas.'},
+    {id:'m6q3', q:'Penulisan kriteria "lebih dari 2 juta" yang benar untuk COUNTIF adalah…', opts:['>2000000','">2000000"','">"2000000','"2.000.000>"'], a:1, why:'Operator dan angka ditulis bersama di dalam tanda kutip.'}
+  ],
+  real:['Pakai data penerima manfaat (atau data dummy) minimal 15 baris dengan kolom kategori.','Buat tabel rekap di samping: daftar kategori unik di satu kolom.','Isi jumlah per kategori dengan COUNTIF dan total nilai dengan SUMIF.','Cek: total dari tabel rekap harus sama dengan SUM seluruh data.']
+},
+/* ---------------- MODUL 7 ---------------- */
+{ id:'m7', no:7, min:10, title:'Shortcut yang wajib hafal', short:'16 pintasan keyboard paling berguna',
+  lede:'Orang yang terlihat jago Excel biasanya cuma hafal pintasan keyboard. Balik kartunya, coba di Excel, lalu tandai yang sudah hafal.',
+  goal:'Hafal pintasan yang paling sering dipakai untuk bergerak, memblok, dan mengisi data.',
+  concepts:()=>`
+    <p>Tombol di bawah untuk Windows. Di Mac, ganti <kbd>Ctrl</kbd> dengan <kbd>Cmd</kbd> untuk salin, tempel, urungkan, dan simpan.</p>
+    <p>Beberapa pintasan juga jalan di lembar praktik modul lain: <kbd>Ctrl</kbd> + panah, <kbd>Shift</kbd> + panah, <kbd>F2</kbd>, <kbd>F4</kbd>, <kbd>Ctrl</kbd> + <kbd>D</kbd>, dan <kbd>Ctrl</kbd> + <kbd>Z</kbd>.</p>`,
+  cards:[
+    {id:'k1', a:'Salin dan tempel', k:['Ctrl','C','/','Ctrl','V']},
+    {id:'k2', a:'Urungkan langkah terakhir', k:['Ctrl','Z']},
+    {id:'k3', a:'Simpan file', k:['Ctrl','S']},
+    {id:'k4', a:'Lompat ke ujung data (atas, bawah, kiri, kanan)', k:['Ctrl','Panah']},
+    {id:'k5', a:'Blok dari sel aktif sampai ujung data', k:['Ctrl','Shift','Panah']},
+    {id:'k6', a:'Pilih satu kolom penuh', k:['Ctrl','Spasi']},
+    {id:'k7', a:'Pilih satu baris penuh', k:['Shift','Spasi']},
+    {id:'k8', a:'Edit isi sel tanpa menghapusnya', k:['F2']},
+    {id:'k9', a:'Kunci alamat sel ($) saat menulis rumus', k:['F4']},
+    {id:'k10', a:'Salin rumus dari sel atas ke sel yang diblok di bawahnya', k:['Ctrl','D']},
+    {id:'k11', a:'AutoSum (SUM otomatis)', k:['Alt','=']},
+    {id:'k12', a:'Buka Format Cells (Rupiah, persen, tanggal)', k:['Ctrl','1']},
+    {id:'k13', a:'Pasang atau lepas filter', k:['Ctrl','Shift','L']},
+    {id:'k14', a:'Ubah data menjadi Table', k:['Ctrl','T']},
+    {id:'k15', a:'Isi tanggal hari ini', k:['Ctrl',';']},
+    {id:'k16', a:'Pindah ke sheet sebelah', k:['Ctrl','PgUp','/','Ctrl','PgDn']}
+  ],
+  real:['Buka file Excel apa saja yang berisi tabel.','Latih Ctrl + panah dan Ctrl + Shift + panah sampai tidak perlu melihat keyboard.','Pakai Ctrl + T untuk mengubah tabel menjadi Table, lalu Ctrl + Shift + L untuk filter.','Usahakan seminggu ke depan tidak memakai mouse untuk memblok data.']
+}
+];
+
+/* --- ilustrasi kecil --- */
+function miniGrid(){
+  let h='<table class="mini" aria-label="Contoh alamat sel C5 dan range B2:B4"><thead><tr><th></th>';
+  for(let c=0;c<5;c++) h+='<th>'+colName(c)+'</th>';
+  h+='</tr></thead><tbody>';
+  for(let r=0;r<6;r++){
+    h+='<tr><th>'+(r+1)+'</th>';
+    for(let c=0;c<5;c++){
+      const isC = r===4&&c===2, isR = c===1&&r>=1&&r<=3;
+      h+='<td class="'+(isC?'c':isR?'r':'')+'">'+(isC?'C5':'')+'</td>';
+    }
+    h+='</tr>';
+  }
+  return h+'</tbody></table>';
+}
+function absDemo(){
+  const def=MODS[3].sheet; const sh=new Sheet(def);
+  let rows='';
+  for(let k=0;k<5;k++){
+    const a='C'+(4+k), f1=shiftFormula('=B4*B1',k,0), f2=shiftFormula('=B4*$B$1',k,0);
+    const v1=sh.evalFormula(f1), v2=sh.evalFormula(f2);
+    const ok1 = !isErr(v1) && Math.abs(v1-v2)<1e-9;
+    rows+='<tr><td><code>'+a+'</code></td><td>'+f(f1)+' <span class="'+(ok1?'ok-t':'bad-t')+'">'+esc(display(v1,'rp'))+'</span></td><td>'+f(f2)+' <span class="ok-t">'+esc(display(v2,'rp'))+'</span></td></tr>';
+  }
+  return '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Sel</th><th>Tanpa $ (salah)</th><th>Dengan $ (benar)</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="small muted">Tanpa $, acuan tarif ikut turun: B2 kosong (dianggap 0), B3 berisi teks "Penjualan" (#VALUE!), lalu B4 dan B5 berisi penjualan sehingga hasilnya penjualan × penjualan.</p>';
+}
+function modeButtons(){
+  return '<button type="button" data-mode="id" aria-pressed="'+(store.mode==='id')+'">Indonesia <code>;</code> <code>0,1</code></button>'+
+         '<button type="button" data-mode="en" aria-pressed="'+(store.mode==='en')+'">Internasional <code>,</code> <code>0.1</code></button>';
+}
+
+/* =========================================================
+   Progres
+   ========================================================= */
+function modItems(m){
+  if(m.cards) return m.cards.map(c=>'c:'+c.id);
+  return [...(m.ex||[]).map(e=>'e:'+e.id), ...(m.quiz||[]).map(q=>'q:'+q.id)];
+}
+function itemDone(k){ const i=k.indexOf(':'), t=k.slice(0,i), id=k.slice(i+1); return t==='e' ? !!store.ex[id] : t==='q' ? !!store.quiz[id] : !!store.cards[id]; }
+function modProgress(m){ const it=modItems(m); const d=it.filter(itemDone).length; return {d, n:it.length, done:d===it.length, started:d>0}; }
+
+/* =========================================================
+   Toast
+   ========================================================= */
+let toastT;
+function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),2600); }
+
+/* =========================================================
+   Sidebar
+   ========================================================= */
+let confirmReset=false;
+function renderSide(){
+  const side=document.getElementById('side');
+  const cur=location.hash.replace('#','');
+  const doneMods=MODS.filter(m=>modProgress(m).done).length;
+  let items=0, done=0; MODS.forEach(m=>{ const p=modProgress(m); items+=p.n; done+=p.d; });
+  const pct=items?Math.round(done/items*100):0;
+  side.innerHTML=`
+    <a class="brand" href="#beranda">
+      <span class="logo" aria-hidden="true">${'<i></i>'.repeat(9)}</span>
+      <span><b>Latihan Excel Dasar</b><small>Catatan belajar pribadi</small></span>
+    </a>
+    <div class="prog">
+      <div class="prog-top"><span>${doneMods} dari ${MODS.length} modul selesai</span><b>${pct}%</b></div>
+      <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progres keseluruhan"><span style="width:${pct}%"></span></div>
+    </div>
+    <ol class="nav">
+      ${MODS.map(m=>{ const p=modProgress(m); return `<li><a href="#modul-${m.no}" ${cur==='modul-'+m.no?'aria-current="page"':''}>
+        <span class="dot ${p.done?'done':p.started?'part':''}">${p.done?'✓':m.no}</span>
+        <span class="t">${m.title}<small>${m.short}</small></span>
+        <span class="c">${p.d}/${p.n}</span></a></li>`; }).join('')}
+    </ol>
+    <div class="settings">
+      <span class="lbl">Penulisan rumus</span>
+      <div class="seg" role="group" aria-label="Gaya penulisan rumus">${modeButtons()}</div>
+      <div class="side-foot">
+        <p class="small muted">Progres dan isian lembar praktik tersimpan di browser ini saja.</p>
+        ${confirmReset
+          ? '<div class="confirm"><span>Hapus semua progres?</span><button class="btn sm" data-act="reset-yes">Ya, hapus</button><button class="btn sm ghost" data-act="reset-no">Batal</button></div>'
+          : '<button class="linkbtn" data-act="reset">Mulai ulang dari nol</button>'}
+      </div>
+    </div>`;
+}
+document.addEventListener('click', e=>{
+  const mb=e.target.closest('[data-mode]');
+  if(mb){ if(store.mode!==mb.dataset.mode){ store.mode=mb.dataset.mode; save(); route(true); toast(store.mode==='id'?'Rumus memakai titik koma (;) dan desimal koma':'Rumus memakai koma (,) dan desimal titik'); } return; }
+  const act=e.target.closest('[data-act]'); if(!act) return;
+  const a=act.dataset.act;
+  if(a==='reset'){ confirmReset=true; renderSide(); }
+  else if(a==='reset-no'){ confirmReset=false; renderSide(); }
+  else if(a==='reset-yes'){ confirmReset=false; const mode=store.mode; store={mode, ex:{}, quiz:{}, cards:{}, sheets:{}}; save(); route(); toast('Progres dihapus. Selamat mulai lagi.'); }
+});
+
+/* =========================================================
+   Beranda
+   ========================================================= */
+function renderHome(){
+  const next=MODS.find(m=>!modProgress(m).done);
+  const main=document.getElementById('main');
+  main.innerHTML=`<div class="wrap">
+    <header class="hero">
+      <p class="lbl">Level 0 · Fondasi</p>
+      <h1>Excel dasar, dipelajari sambil praktik</h1>
+      <p class="lede">Tujuh modul pendek. Setiap modul berisi penjelasan singkat, lembar praktik yang bisa kamu isi rumus sungguhan, tugas yang dicek otomatis, dan kuis kecil. Datanya diambil dari pekerjaan nyata: penerima manfaat program CSR, penjualan kelas, dan leads.</p>
+      <div class="hero-actions">
+        ${next?`<a class="btn pri" href="#modul-${next.no}">${modProgress(next).started?'Lanjutkan':'Mulai'} Modul ${next.no}: ${next.title}</a>`:'<span class="pill ok">Semua modul selesai</span>'}
+      </div>
+    </header>
+    <section>
+      <div class="sec-head"><h2>Cara belajarnya</h2></div>
+      <ol class="steps">
+        <li><h3>Baca konsepnya</h3><p class="muted">Lima sampai sepuluh menit. Contoh rumus di halaman mengikuti gaya penulisan yang kamu pilih.</p></li>
+        <li><h3>Kerjakan di lembar praktik</h3><p class="muted">Klik sel, ketik rumus di formula bar, tekan Enter. Tugas langsung tercentang kalau hasilnya benar.</p></li>
+        <li><h3>Ulangi di Excel asli</h3><p class="muted">Setiap modul ditutup dengan latihan singkat untuk dikerjakan di laptopmu sendiri.</p></li>
+      </ol>
+    </section>
+    <section>
+      <div class="sec-head"><h2>Modul</h2><p>Modul 3 bertanda Review karena kamu sudah bisa SUM, MAX, dan COUNT. Kerjakan cepat saja.</p></div>
+      <div class="mods">
+        ${MODS.map(m=>{ const p=modProgress(m); const pct=Math.round(p.d/p.n*100);
+          return `<a class="mod" href="#modul-${m.no}">
+            <div class="mod-top"><span class="mod-no">Modul ${m.no} · ${m.min} mnt</span>
+            ${p.done?'<span class="pill ok">Selesai</span>':p.started?'<span class="pill go">Sedang</span>':m.review?'<span class="pill">Review</span>':''}</div>
+            <h3>${m.title}</h3><p>${m.short}</p>
+            <div class="bar"><span style="width:${pct}%"></span></div></a>`; }).join('')}
+      </div>
+    </section>
+    <section>
+      <div class="sec-head"><h2>Setelah fondasi ini</h2><p>Urutan prioritas belajarmu berikutnya. IF sudah tercakup di Modul 5.</p></div>
+      <ol class="road">
+        <li><span class="pill ok">Excel Dasar + IF</span></li>
+        <li><span class="pill">VLOOKUP / XLOOKUP</span></li>
+        <li><span class="pill">Pivot Table</span></li>
+        <li><span class="pill">Merapikan data</span></li>
+        <li><span class="pill">Analisis data</span></li>
+      </ol>
+    </section>
+  </div>`;
+}
+
+/* =========================================================
+   Halaman modul
+   ========================================================= */
+function renderModule(m){
+  const main=document.getElementById('main');
+  const prev=MODS[m.no-2], next=MODS[m.no];
+  main.innerHTML=`<div class="wrap"><article class="wrap">
+    <header class="lhead">
+      <p class="eyebrow"><span>Modul ${m.no} dari ${MODS.length}</span><span>·</span><span>sekitar ${m.min} menit</span>${m.review?'<span class="pill">Review</span>':''}</p>
+      <h1>${m.title}</h1>
+      <p class="lede">${m.lede}</p>
+      <p class="goal"><span class="lbl">Target</span><span>${m.goal}</span></p>
+    </header>
+    <section class="prose">${m.concepts()}</section>
+    ${m.sheet?`<section id="lab">
+      <div class="sec-head"><h2>Lembar praktik</h2><p>Klik sel, lalu ketik. Rumus diawali tanda =. Tekan Enter untuk menyimpan. Sel berwarna krem bisa diisi, sel kuning adalah target tugas yang sedang dipilih.</p></div>
+      <div class="lab-grid"><div class="xl" id="xl"></div><aside class="tasks" id="tasks"></aside></div>
+    </section>`:''}
+    ${m.cards?`<section><div class="sec-head"><h2>Kartu pintasan</h2><p id="cardcount"></p></div><div class="cards" id="cards"></div></section>`:''}
+    ${m.quiz?`<section class="quiz" id="quiz"><div class="sec-head"><h2>Cek pemahaman</h2><p>Jawab sampai benar. Penjelasannya muncul setelah kamu memilih.</p></div></section>`:''}
+    <section class="real"><span class="lbl">Praktik di Excel asli</span><ol>${m.real.map(r=>'<li>'+r+'</li>').join('')}</ol></section>
+    <nav class="pager" aria-label="Navigasi modul">
+      ${prev?`<a href="#modul-${prev.no}"><small>Sebelumnya</small>${prev.title}</a>`:'<a href="#beranda"><small>Kembali</small>Beranda</a>'}
+      ${next?`<a class="next" href="#modul-${next.no}"><small>Berikutnya</small>${next.title}</a>`:'<a class="next" href="#beranda"><small>Selesai</small>Kembali ke beranda</a>'}
+    </nav>
+  </article></div>`;
+  convertCodes(main);
+  if(m.sheet) mountSheet(m);
+  if(m.quiz) mountQuiz(m);
+  if(m.cards) mountCards(m);
+}
+function convertCodes(root){
+  root.querySelectorAll('code.f').forEach(el=>{ el.textContent=fmtFormula(el.dataset.src); });
+  root.querySelectorAll('.sepch').forEach(el=>{ el.textContent = store.mode==='id' ? ';' : ','; });
+}
+function afterProgress(m, wasDone){
+  renderSide();
+  if(!wasDone && modProgress(m).done) setTimeout(()=>toast('Modul ' + m.no + ' selesai. Mantap!'),900);
+}
+
+/* --- kuis --- */
+function mountQuiz(m){
+  const box=document.getElementById('quiz');
+  m.quiz.forEach((q,qi)=>{
+    const el=document.createElement('div'); el.className='q';
+    el.innerHTML=`<p class="q-t">${qi+1}. ${esc(q.q)}</p><div class="opts">${q.opts.map((o,i)=>`<button type="button" class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div><p class="q-fb" aria-live="polite"></p>`;
+    const fb=el.querySelector('.q-fb');
+    const showRight=()=>{ el.querySelectorAll('.opt')[q.a].classList.add('right'); fb.innerHTML='<b class="ok-t">Benar.</b> '+esc(q.why); };
+    if(store.quiz[q.id]) showRight();
+    el.addEventListener('click',e=>{
+      const b=e.target.closest('.opt'); if(!b) return;
+      const i=+b.dataset.i;
+      if(i===q.a){
+        const was=modProgress(m).done;
+        el.querySelectorAll('.opt.wrong').forEach(x=>x.classList.remove('wrong'));
+        showRight(); if(!store.quiz[q.id]){ store.quiz[q.id]=true; save(); afterProgress(m,was); }
+      } else { b.classList.add('wrong'); fb.innerHTML='<b class="bad-t">Belum tepat.</b> Coba pilihan lain.'; }
+    });
+    box.appendChild(el);
+  });
+}
+
+/* --- kartu pintasan --- */
+function mountCards(m){
+  const box=document.getElementById('cards'), cnt=document.getElementById('cardcount');
+  const upd=()=>{ const k=m.cards.filter(c=>store.cards[c.id]).length; cnt.textContent='Ketuk kartu untuk melihat tombolnya. Sudah hafal: '+k+' dari '+m.cards.length+'.'; };
+  m.cards.forEach(c=>{
+    const el=document.createElement('div'); el.className='fc'+(store.cards[c.id]?' known':'');
+    const keys=c.k.map(k=>k==='/'?'<span class="muted">lalu</span>':'<kbd>'+esc(k)+'</kbd>').join(' <span class="muted">+</span> ').replace(/<span class="muted">\+<\/span> <span class="muted">lalu<\/span> <span class="muted">\+<\/span>/g,'<span class="muted">lalu</span>');
+    el.innerHTML=`<button type="button" class="fc-flip" aria-pressed="false"><span class="lbl">Ketuk untuk membalik</span><span class="fc-front">${esc(c.a)}</span><span class="fc-back">${keys}</span></button>
+      <label class="fc-know"><input type="checkbox" id="card-${c.id}" ${store.cards[c.id]?'checked':''}> Sudah hafal</label>`;
+    const btn=el.querySelector('.fc-flip');
+    btn.addEventListener('click',()=>{ const on=el.classList.toggle('flipped'); btn.setAttribute('aria-pressed',on); btn.querySelector('.lbl').textContent=on?c.a:'Ketuk untuk membalik'; });
+    el.querySelector('input').addEventListener('change',e=>{
+      const was=modProgress(m).done;
+      if(e.target.checked) store.cards[c.id]=true; else delete store.cards[c.id];
+      el.classList.toggle('known',e.target.checked); save(); upd(); afterProgress(m,was);
+    });
+    box.appendChild(el);
+  });
+  upd();
+}
+
+/* =========================================================
+   Lembar praktik interaktif
+   ========================================================= */
+let CUR=null;
+function mountSheet(m){
+  const def=m.sheet;
+  const sh=new Sheet(def, store.sheets[def.id]);
+  const xl=document.getElementById('xl'), tasksEl=document.getElementById('tasks');
+  xl.innerHTML=`
+    <div class="xl-bar">
+      <input class="nb" id="nb-${def.id}" aria-label="Name Box: alamat sel atau range" spellcheck="false" autocomplete="off" autocapitalize="characters">
+      <span class="fxl" aria-hidden="true">fx</span>
+      <input class="fb" id="fb-${def.id}" aria-label="Formula bar: isi sel" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" inputmode="text">
+    </div>
+    <div class="xl-tools">
+      <button type="button" class="btn sm" data-t="fill">Isi ke bawah <kbd>Ctrl D</kbd></button>
+      <button type="button" class="btn sm" data-t="f4">$ Kunci <kbd>F4</kbd></button>
+      <button type="button" class="btn sm" data-t="undo">Urungkan <kbd>Ctrl Z</kbd></button>
+      <button type="button" class="btn sm" data-t="clear">Hapus isi</button>
+      <button type="button" class="btn sm ghost" data-t="reset">Reset lembar</button>
+    </div>
+    <div class="xl-msg" hidden></div>
+    <div class="xl-grid" tabindex="0" aria-label="Lembar praktik. Pakai tombol panah untuk pindah sel, langsung ketik untuk mengisi."></div>
+    <div class="xl-status"><span class="sheet-tab">${def.name}</span><span class="stats" aria-live="polite"></span></div>
+    <div class="legend"><span><i class="sw ed"></i>Bisa diisi</span><span><i class="sw tg"></i>Target tugas</span><span><i class="sw fx"></i>Berisi rumus</span><span><i class="sw rf"></i>Dipakai rumus yang sedang diketik</span></div>`;
+  const nb=xl.querySelector('.nb'), fb=xl.querySelector('.fb'), gridEl=xl.querySelector('.xl-grid'), msgEl=xl.querySelector('.xl-msg'), statsEl=xl.querySelector('.stats');
+
+  const firstEx=m.ex.find(e=>!store.ex[e.id]) || m.ex[0];
+  let curEx=firstEx;
+  const startCell = curEx.cells ? parseAddr(curEx.cells.split(':')[0]) : {r:1,c:1};
+  let sel={a:startCell, f:{...startCell}};
+  let dirty=false, lastPoint=null, pointAnchor=null, drag=null, undoStack=[], resetArmed=false, tds={};
+
+  const range = () => spanRange(sel.a, sel.f);
+  const active = () => addr(sel.a.r, sel.a.c);
+  const persist = () => { store.sheets[def.id]=sh.user; save(); };
+
+  function render(flash){
+    let h='<table><thead><tr><th class="corner"></th>';
+    for(let c=0;c<sh.cols;c++) h+='<th data-c="'+c+'" style="min-width:'+(def.widths[c]||90)+'px">'+colName(c)+'</th>';
+    h+='</tr></thead><tbody>';
+    for(let r=0;r<sh.rows;r++){
+      h+='<tr><th class="rh" data-r="'+r+'">'+(r+1)+'</th>';
+      for(let c=0;c<sh.cols;c++){
+        const a=addr(r,c), v=sh.value(a), cls=[];
+        if(typeof v==='number') cls.push('n');
+        if(isErr(v)) cls.push('err');
+        if(sh.bold.has(a)) cls.push('b');
+        if(sh.editable.has(a)) cls.push('ed');
+        if(sh.isFormula(a)) cls.push('fx');
+        if(flash && flash.has(a)) cls.push('flash');
+        h+='<td data-a="'+a+'" class="'+cls.join(' ')+'"'+(isErr(v)?' title="'+esc(v.msg)+'"':'')+'>'+esc(display(v,sh.fmt(a)))+'</td>';
+      }
+      h+='</tr>';
+    }
+    gridEl.innerHTML=h+'</tbody></table>';
+    tds={}; gridEl.querySelectorAll('td[data-a]').forEach(td=>tds[td.dataset.a]=td);
+    paint();
+  }
+  function targets(){ if(!curEx||curEx.type==='select') return new Set(); return new Set(rangeCells(parseRange(curEx.cells))); }
+  function paint(){
+    const rg=range(), tg=targets(), act=active();
+    for(const a in tds){
+      const p=parseAddr(a), td=tds[a];
+      td.classList.toggle('sel', p.r>=rg.r1&&p.r<=rg.r2&&p.c>=rg.c1&&p.c<=rg.c2 && !(rg.r1===rg.r2&&rg.c1===rg.c2));
+      td.classList.toggle('act', a===act);
+      td.classList.toggle('tgt', tg.has(a) && a!==act);
+    }
+    gridEl.querySelectorAll('thead th[data-c]').forEach(th=>{ const c=+th.dataset.c; th.classList.toggle('on', c>=rg.c1&&c<=rg.c2); });
+    gridEl.querySelectorAll('th.rh').forEach(th=>{ const r=+th.dataset.r; th.classList.toggle('on', r>=rg.r1&&r<=rg.r2); });
+    highlightRefs();
+  }
+  function highlightRefs(){
+    for(const a in tds) tds[a].classList.remove('rf');
+    if(document.activeElement!==fb || !fb.value.startsWith('=')) return;
+    const src=fb.value.slice(1), refs=listRefs(src);
+    refs.forEach((x,i)=>{
+      const nx=refs[i+1];
+      if(nx && src[x.end]===':' && nx.start===x.end+1){
+        const rg=parseRange(x.ref+':'+nx.ref); rangeCells(rg).forEach(a=>tds[a]&&tds[a].classList.add('rf')); x.skip=nx;
+      } else if(!refs.some(y=>y.skip===x)){ const a=x.ref.replace(/\$/g,''); if(tds[a]) tds[a].classList.add('rf'); }
+    });
+  }
+  function scrollIntoCell(){ const td=tds[addr(sel.f.r,sel.f.c)]; if(td) td.scrollIntoView({block:'nearest',inline:'nearest'}); }
+  function rawForBar(a){
+    const raw=sh.raw(a); if(raw===null) return '';
+    if(typeof raw==='number') return plainNum(raw, sh.fmt(a));
+    if(typeof raw==='string' && raw.startsWith('=')) return fmtFormula(raw);
+    return String(raw);
+  }
+  function setMsg(html, info){ if(!html){ msgEl.hidden=true; msgEl.innerHTML=''; return; } msgEl.hidden=false; msgEl.classList.toggle('info',!!info); msgEl.innerHTML=html; }
+  function updateBar(){
+    const a=active(), rg=range();
+    nb.value=rangeStr(rg);
+    fb.value=rawForBar(a);
+    fb.readOnly=!sh.editable.has(a);
+    fb.placeholder = sh.editable.has(a) ? 'Ketik angka, teks, atau rumus yang diawali =' : 'Sel ini data contoh (terkunci)';
+    dirty=false; lastPoint=null;
+    const v=sh.value(a);
+    if(isErr(v)) setMsg('<b>'+esc(v.code)+'</b><span>'+esc(v.msg)+'</span>'); else setMsg('');
+    updateStats();
+  }
+  function updateStats(mode){
+    const rg=range(), cells=rangeCells(rg);
+    if(mode){ statsEl.innerHTML='<span>'+mode+'</span>'; return; }
+    if(cells.length<2){ statsEl.innerHTML='<span>Siap</span>'; return; }
+    const vals=cells.map(a=>sh.value(a)); const nums=vals.filter(v=>typeof v==='number'); const cnt=vals.filter(v=>!blank(v)).length;
+    const fm=sh.fmt(cells.find(a=>typeof sh.value(a)==='number')||cells[0]);
+    let h='';
+    if(nums.length){ const s=nums.reduce((x,y)=>x+y,0); h+='<span>Rata-rata: <b>'+esc(display(s/nums.length,fm))+'</b></span>'; }
+    h+='<span>Hitungan: <b>'+cnt+'</b></span>';
+    if(nums.length){ h+='<span>Jumlah: <b>'+esc(display(nums.reduce((x,y)=>x+y,0),fm))+'</b></span>'; }
+    statsEl.innerHTML=h;
+  }
+  function selChanged(scroll){ paint(); updateBar(); if(scroll!==false) scrollIntoCell(); }
+
+  /* --- simpan isi sel --- */
+  function commit(){
+    if(!dirty) return true;
+    const a=active(); let v;
+    try { v=parseEntry(fb.value); }
+    catch(er){ setMsg('<b>Rumus ditolak</b><span>'+esc(isErr(er)?er.msg:'Rumus tidak bisa dibaca.')+'</span>'); fb.focus(); return false; }
+    undoStack.push([[a, a in sh.user ? sh.user[a] : undefined]]);
+    sh.set(a,v); dirty=false; lastPoint=null; persist(); render(); updateBar(); autoCheck();
+    return true;
+  }
+  function revert(){ fb.value=rawForBar(active()); dirty=false; lastPoint=null; setMsg(''); highlightRefs(); updateStats(); }
+  function applyBatch(list, flashSet){
+    undoStack.push(list.map(([a])=>[a, a in sh.user ? sh.user[a] : undefined]));
+    list.forEach(([a,v])=>sh.set(a,v)); persist(); render(flashSet); updateBar(); autoCheck();
+  }
+  function undo(){
+    const last=undoStack.pop(); if(!last){ toast('Belum ada yang bisa diurungkan.'); return; }
+    last.forEach(([a,prev])=>{ if(prev===undefined) delete sh.user[a]; else sh.user[a]=prev; }); sh.cache=null;
+    persist(); render(); updateBar(); toast('Langkah terakhir diurungkan.');
+  }
+  function fillDown(){
+    if(dirty && !commit()) return;
+    const rg=range(); const list=[]; const fl=new Set();
+    if(rg.r2>rg.r1){
+      for(let c=rg.c1;c<=rg.c2;c++){ const src=addr(rg.r1,c), raw=sh.raw(src);
+        for(let r=rg.r1+1;r<=rg.r2;r++){ const a=addr(r,c); if(!sh.editable.has(a)) continue; list.push([a, shiftFormula(raw, r-rg.r1, 0)]); fl.add(a); } }
+    } else {
+      const c=sel.a.c, src=active(), raw=sh.raw(src);
+      if(raw===null){ toast('Sel '+src+' masih kosong. Tulis rumusnya dulu, baru isi ke bawah.'); return; }
+      let r=sel.a.r+1; while(r<sh.rows && sh.editable.has(addr(r,c))){ list.push([addr(r,c), shiftFormula(raw, r-sel.a.r, 0)]); fl.add(addr(r,c)); r++; }
+      if(list.length){ sel.f={r:r-1,c}; }
+    }
+    if(!list.length){ toast('Tidak ada sel kosong yang bisa diisi di bawahnya.'); return; }
+    applyBatch(list, fl); paint(); updateBar();
+    toast('Rumus disalin ke '+list.length+' sel. Klik salah satunya untuk melihat alamat yang bergeser.');
+  }
+  function clearSel(){
+    const list=rangeCells(range()).filter(a=>sh.editable.has(a) && sh.raw(a)!==null).map(a=>[a,null]);
+    if(!list.length){ if(!sh.editable.has(active())) lockedMsg(); return; }
+    applyBatch(list);
+  }
+  function lockedMsg(){ setMsg('<b>Terkunci</b><span>Sel ini berisi data contoh. Sel yang bisa diisi berwarna krem.</span>', true); }
+  function beginEdit(initial){
+    const a=active();
+    if(!sh.editable.has(a)){ lockedMsg(); return; }
+    fb.focus();
+    if(initial!==undefined){ fb.value=initial; dirty=true; lastPoint=null; }
+    const n=fb.value.length; fb.setSelectionRange(n,n);
+    highlightRefs(); updateStats(mode());
+  }
+  function mode(){ return document.activeElement!==fb ? null : pointable() ? 'Tunjuk: klik sel untuk memasukkan alamatnya' : 'Edit'; }
+
+  /* --- mode tunjuk: klik sel saat mengetik rumus --- */
+  function pointable(){
+    if(document.activeElement!==fb || fb.readOnly) return false;
+    const v=fb.value; if(!v.startsWith('=')) return false;
+    const pos=fb.selectionStart; if(pos!==fb.selectionEnd) return false;
+    if(lastPoint && lastPoint.value===v && lastPoint.end===pos) return true;
+    const prev=v.slice(0,pos).replace(/\s+$/,'').slice(-1);
+    return prev!=='' && '=(+-*/^&<>:;,'.includes(prev);
+  }
+  function doPoint(p, isDrag){
+    const text = isDrag ? rangeStr(spanRange(pointAnchor,p)) : addr(p.r,p.c);
+    const v=fb.value, pos=fb.selectionStart; let s,e;
+    if(lastPoint && lastPoint.value===v && lastPoint.end===pos){ s=lastPoint.start; e=lastPoint.end; } else { s=pos; e=pos; }
+    fb.value=v.slice(0,s)+text+v.slice(e); const ne=s+text.length; fb.setSelectionRange(ne,ne);
+    lastPoint={start:s,end:ne,value:fb.value}; dirty=true; highlightRefs(); updateStats(mode());
+  }
+  function cycleAbs(){
+    if(document.activeElement!==fb || fb.readOnly){ toast('Klik dulu di formula bar dan taruh kursor di alamat sel, misalnya B1.'); return; }
+    const v=fb.value; if(!v.startsWith('=')) { toast('F4 dipakai saat menulis rumus yang diawali =.'); return; }
+    const body=v.slice(1), pos=fb.selectionStart-1, refs=listRefs(body);
+    let i=refs.findIndex(x=>pos>=x.start && pos<=x.end);
+    if(i<0){ toast('Taruh kursor tepat di alamat sel (misalnya B1), lalu tekan F4.'); return; }
+    let group=[refs[i]];
+    if(refs[i+1] && body[refs[i].end]===':' && refs[i+1].start===refs[i].end+1) group=[refs[i],refs[i+1]];
+    else if(refs[i-1] && body[refs[i].start-1]===':' && refs[i-1].end===refs[i].start-1) group=[refs[i-1],refs[i]];
+    const basis=group[0].ref; let out=body, shift=0, caret=0;
+    group.forEach(x=>{ const nr=nextAbs(x.ref, basis); out=out.slice(0,x.start+shift)+nr+out.slice(x.end+shift); shift+=nr.length-x.ref.length; caret=x.end+shift; });
+    fb.value='='+out; fb.setSelectionRange(caret+1,caret+1); dirty=true; lastPoint=null; highlightRefs();
+  }
+
+  /* --- gerak dengan keyboard --- */
+  function filled(r,c){ return !blank(sh.value(addr(r,c))); }
+  function jump(p,dr,dc){
+    const inb=(r,c)=>r>=0&&c>=0&&r<sh.rows&&c<sh.cols; let r=p.r, c=p.c;
+    if(!inb(r+dr,c+dc)) return p;
+    if(filled(r,c)&&filled(r+dr,c+dc)){ while(inb(r+dr,c+dc)&&filled(r+dr,c+dc)){ r+=dr; c+=dc; } }
+    else { r+=dr; c+=dc; while(inb(r+dr,c+dc)&&!filled(r,c)){ r+=dr; c+=dc; } }
+    return {r,c};
+  }
+  function move(dr,dc,extend,ctrl){
+    let p = extend ? {...sel.f} : {...sel.a};
+    p = ctrl ? jump(p,dr,dc) : {r:p.r+dr, c:p.c+dc};
+    p.r=Math.max(0,Math.min(sh.rows-1,p.r)); p.c=Math.max(0,Math.min(sh.cols-1,p.c));
+    if(extend) sel.f=p; else { sel.a=p; sel.f={...p}; }
+    selChanged(); checkSelects();
+  }
+
+  /* --- event --- */
+  gridEl.addEventListener('pointerdown', e=>{
+    const td=e.target.closest('td[data-a]'); if(!td) return;
+    const p=parseAddr(td.dataset.a);
+    if(pointable()){ e.preventDefault(); pointAnchor=p; doPoint(p,false); drag='point'; return; }
+    if(dirty && !commit()){ e.preventDefault(); return; }
+    e.preventDefault();
+    if(e.shiftKey) sel.f=p; else { sel.a=p; sel.f={...p}; }
+    drag = (e.pointerType==='mouse'||e.pointerType==='pen') ? 'sel' : null;
+    gridEl.focus({preventScroll:true});
+    selChanged(false);
+    if(!drag) checkSelects();
+  });
+  gridEl.addEventListener('dblclick', e=>{ if(e.target.closest('td[data-a]')) beginEdit(); });
+  gridEl.addEventListener('keydown', e=>{
+    const ctrl=e.ctrlKey||e.metaKey;
+    const arrows={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]};
+    if(arrows[e.key]){ e.preventDefault(); move(...arrows[e.key], e.shiftKey, ctrl); }
+    else if(e.key==='Enter'){ e.preventDefault(); move(e.shiftKey?-1:1,0,false,false); }
+    else if(e.key==='F2'){ e.preventDefault(); beginEdit(); }
+    else if(e.key==='Delete'||e.key==='Backspace'){ e.preventDefault(); clearSel(); }
+    else if(ctrl && (e.key==='d'||e.key==='D')){ e.preventDefault(); fillDown(); }
+    else if(ctrl && (e.key==='z'||e.key==='Z')){ e.preventDefault(); undo(); }
+    else if(!ctrl && !e.altKey && e.key.length===1){ e.preventDefault(); beginEdit(e.key); }
+  });
+  fb.addEventListener('focus', ()=>{ if(!fb.readOnly){ highlightRefs(); updateStats(mode()); } });
+  fb.addEventListener('input', ()=>{ dirty=true; if(lastPoint && lastPoint.value!==fb.value) lastPoint=null; highlightRefs(); updateStats(mode()); });
+  fb.addEventListener('click', ()=>updateStats(mode()));
+  fb.addEventListener('keyup', e=>{ if(e.key.startsWith('Arrow')) updateStats(mode()); });
+  fb.addEventListener('keydown', e=>{
+    if(e.key==='Enter'){ e.preventDefault(); const at=active(); if(commit()){ const v=sh.value(at); if(isErr(v)) toast(v.code+' di '+at+'. Klik sel itu untuk melihat penjelasannya.'); move(e.shiftKey?-1:1,0,false,false); gridEl.focus({preventScroll:true}); } }
+    else if(e.key==='Escape'){ e.preventDefault(); revert(); gridEl.focus({preventScroll:true}); }
+    else if(e.key==='F4'){ e.preventDefault(); cycleAbs(); }
+  });
+  fb.addEventListener('blur', ()=>{ setTimeout(()=>{ if(document.activeElement!==fb){ if(dirty) commit(); highlightRefs(); updateStats(); } },0); });
+  nb.addEventListener('focus', ()=>nb.select());
+  nb.addEventListener('keydown', e=>{
+    if(e.key==='Enter'){
+      e.preventDefault(); const rg=parseRange(nb.value);
+      if(!rg || rg.r2>=sh.rows || rg.c2>=sh.cols){ toast('Alamat "'+nb.value+'" tidak ada di lembar ini. Contoh yang benar: E2 atau E2:E9.'); nb.value=rangeStr(range()); return; }
+      if(dirty && !commit()) return;
+      sel.a={r:rg.r1,c:rg.c1}; sel.f={r:rg.r2,c:rg.c2};
+      gridEl.focus({preventScroll:true}); selChanged(); checkSelects();
+    } else if(e.key==='Escape'){ nb.value=rangeStr(range()); gridEl.focus({preventScroll:true}); }
+  });
+  xl.querySelector('.xl-tools').addEventListener('pointerdown', e=>{ if(e.target.closest('[data-t="f4"]')) e.preventDefault(); });
+  xl.querySelector('.xl-tools').addEventListener('click', e=>{
+    const b=e.target.closest('[data-t]'); if(!b) return; const t=b.dataset.t;
+    if(t==='fill') fillDown();
+    else if(t==='f4') cycleAbs();
+    else if(t==='undo') undo();
+    else if(t==='clear') clearSel();
+    else if(t==='reset'){
+      if(!resetArmed){ resetArmed=true; b.textContent='Yakin? Klik lagi'; setTimeout(()=>{ resetArmed=false; b.textContent='Reset lembar'; },3000); return; }
+      resetArmed=false; b.textContent='Reset lembar';
+      undoStack.push(Object.keys(sh.user).map(a=>[a,sh.user[a]]));
+      sh.user={}; sh.cache=null; persist(); render(); updateBar(); toast('Lembar kembali seperti awal. Tugas yang sudah selesai tetap tercatat.');
+    }
+  });
+
+  CUR={
+    move(e){
+      if(!drag) return;
+      const el=document.elementFromPoint(e.clientX,e.clientY), td=el&&el.closest&&el.closest('td[data-a]');
+      if(!td||!gridEl.contains(td)) return;
+      const p=parseAddr(td.dataset.a);
+      if(drag==='point') doPoint(p,true);
+      else if(p.r!==sel.f.r||p.c!==sel.f.c){ sel.f=p; paint(); nb.value=rangeStr(range()); updateStats(); }
+    },
+    up(){ if(drag==='sel'){ updateBar(); checkSelects(); } drag=null; }
+  };
+
+  /* --- tugas --- */
+  function same(a,b){
+    if(isErr(a)||isErr(b)) return false;
+    if(typeof a==='number' && typeof b==='number') return Math.abs(a-b) <= 1e-9*Math.max(1,Math.abs(b));
+    if(typeof a==='string' && typeof b==='string') return a.trim().toLowerCase()===b.trim().toLowerCase();
+    return a===b;
+  }
+  function evaluate(ex){
+    if(ex.type==='select'){
+      const got=rangeStr(range());
+      return got===ex.target ? {ok:true} : {ok:false, msg:'Yang terpilih sekarang '+got+'.'};
+    }
+    const cells=rangeCells(parseRange(ex.cells)), first=cells[0], f0=parseAddr(first);
+    if(ex.type==='fill'){ return sh.raw(first)!==null ? {ok:true} : {ok:false, msg:'Sel '+first+' masih kosong.'}; }
+    for(const a of cells){
+      const raw=sh.raw(a);
+      if(raw===null) return {ok:false, msg: a===first ? 'Sel '+a+' masih kosong.' : 'Sel '+a+' masih kosong. Sudah disalin ke bawah? Pilih '+first+', lalu klik "Isi ke bawah".'};
+      if(!(typeof raw==='string' && raw.startsWith('='))) return {ok:false, msg:'Sel '+a+' berisi nilai yang diketik langsung. Pakai rumus yang diawali tanda =, supaya hasilnya ikut berubah kalau datanya berubah.'};
+      const p=parseAddr(a), sol=shiftFormula(ex.sol, p.r-f0.r, p.c-f0.c);
+      const exp=sh.evalFormula(sol), got=sh.value(a);
+      if(!same(got,exp)){
+        let msg='Hasil di '+a+' adalah '+display(got,sh.fmt(a))+', seharusnya '+display(exp,sh.fmt(a))+'.';
+        if(isErr(got)) msg+=' '+got.msg;
+        else if(a!==first) msg+=' Rumus di '+a+' sekarang '+fmtFormula(raw)+'. Apakah ada sel acuan yang ikut bergeser padahal seharusnya dikunci dengan $?';
+        return {ok:false, msg};
+      }
+    }
+    if(ex.must){ const fx=String(sh.raw(first)).toUpperCase(); for(const k of ex.must){ if(!fx.includes(k)) return {ok:false, msg: ex.mustMsg || ('Hasilnya benar, tapi coba pakai '+k.replace('(','')+' sesuai materi modul ini.')}; } }
+    return {ok:true};
+  }
+  function markDone(ex){
+    if(store.ex[ex.id]) return;
+    const was=modProgress(m).done; store.ex[ex.id]=true; save();
+    if(curEx===ex){ const nx=m.ex.find(e=>!store.ex[e.id]); if(nx) curEx=nx; }
+    renderTasks(); paint(); toast('Tugas selesai. '+(m.ex.every(e=>store.ex[e.id])?'Semua tugas di lembar ini beres.':'Lanjut ke tugas berikutnya.'));
+    afterProgress(m,was);
+  }
+  function autoCheck(){ m.ex.forEach(ex=>{ if(!store.ex[ex.id] && ex.type!=='select' && evaluate(ex).ok) markDone(ex); }); }
+  function checkSelects(){ m.ex.forEach(ex=>{ if(ex.type==='select' && !store.ex[ex.id] && evaluate(ex).ok) markDone(ex); }); }
+  const fbState={};
+  function renderTasks(){
+    const d=m.ex.filter(e=>store.ex[e.id]).length;
+    tasksEl.innerHTML='<div class="tasks-head"><h3>Tugas</h3><span class="pill '+(d===m.ex.length?'ok':'')+'">'+d+' dari '+m.ex.length+'</span></div><ol>'+
+      m.ex.map((ex,i)=>{ const st=fbState[ex.id]; return `<li class="task${store.ex[ex.id]?' done':''}${curEx===ex?' cur':''}" data-i="${i}">
+        <div class="task-top"><span class="tick" aria-hidden="true"></span><p class="task-t">${esc(ex.task)}</p><span class="task-cell">${ex.type==='select'?'pilih':ex.cells}</span></div>
+        ${store.ex[ex.id] ? (ex.sol?'<p class="small muted">Contoh jawaban: '+f(ex.sol)+'</p>':'') : `<div class="task-acts">${ex.type==='select'?'':'<button type="button" class="btn sm pri" data-k="check">Cek jawaban</button>'}<button type="button" class="btn sm ghost" data-k="hint">Petunjuk</button>${ex.sol?'<button type="button" class="btn sm ghost" data-k="sol">Lihat jawaban</button>':''}</div>`}
+        ${st?`<p class="task-fb ${st.cls}" aria-live="polite">${st.html}</p>`:''}
+      </li>`; }).join('')+'</ol>';
+    convertCodes(tasksEl);
+  }
+  tasksEl.addEventListener('click', e=>{
+    const li=e.target.closest('.task'); if(!li) return;
+    const ex=m.ex[+li.dataset.i]; const k=e.target.closest('[data-k]')?.dataset.k;
+    if(k==='check'){ const r=evaluate(ex); if(r.ok){ fbState[ex.id]={cls:'ok',html:'Benar!'}; markDone(ex); } else fbState[ex.id]={cls:'bad',html:esc(r.msg)}; }
+    else if(k==='hint'){ fbState[ex.id]={cls:'hint',html:esc(fmtHint(ex.hint))}; }
+    else if(k==='sol'){ fbState[ex.id]={cls:'hint',html:'Jawaban untuk '+ex.cells.split(':')[0]+': '+f(ex.sol)+(ex.cells.includes(':')?' lalu salin ke bawah.':'')+' Coba ketik sendiri, jangan disalin dari sini.'}; }
+    if(curEx!==ex){
+      curEx=ex;
+      if(ex.cells && !k){ if(dirty && !commit()) return; const p=parseAddr(ex.cells.split(':')[0]); sel.a=p; sel.f={...p}; selChanged(); gridEl.focus({preventScroll:true}); }
+    }
+    renderTasks(); paint();
+  });
+  function fmtHint(h){ return h.replace(/=[A-Z(][^\s]*\)/g, s=>fmtFormula(s)); }
+
+  render(); updateBar(); renderTasks();
+}
+document.addEventListener('pointermove', e=>{ if(CUR) CUR.move(e); });
+document.addEventListener('pointerup', ()=>{ if(CUR) CUR.up(); });
+
+/* =========================================================
+   Rute
+   ========================================================= */
+function route(keepScroll){
+  const y=window.scrollY;
+  CUR=null;
+  const h=location.hash.replace('#','');
+  const m=MODS.find(x=>'modul-'+x.no===h);
+  if(m) renderModule(m); else renderHome();
+  renderSide();
+  if(keepScroll===true) window.scrollTo(0,y); else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', ()=>route());
+route();
+})();
+</script>
