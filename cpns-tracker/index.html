@@ -105,11 +105,12 @@ textarea{min-height:76px;resize:vertical}
 .empty{border:2px dashed var(--line);border-radius:16px;padding:20px;color:var(--mut)}
 .prog{height:10px;border-radius:6px;background:var(--soft);overflow:hidden;margin:8px 0}
 .prog i{display:block;height:100%;background:var(--btn);border-radius:6px}
-.ribbon{display:grid;gap:4px;margin:14px 0 6px;position:relative}
-.ribbon div{height:44px;border-radius:10px;background:var(--soft);display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--mut)}
-.ribbon div.done{background:color-mix(in srgb,var(--grn) 16%,transparent);color:var(--grn)}
-.ribbon div.now{background:var(--navy2);color:#fff}
-.ribbon .you{position:absolute;top:-8px;bottom:-8px;width:4px;background:var(--sun);border-radius:2px}
+.ribbon{display:grid;gap:4px;margin:38px 0 10px;position:relative}
+.ribbon div{height:14px;border-radius:7px;background:var(--soft)}
+.ribbon div.done{background:color-mix(in srgb,var(--grn) 45%,transparent)}
+.ribbon div.now{background:var(--navy2)}
+.ribbon .you{position:absolute;bottom:24px;transform:translateX(-50%);font:700 12.5px/1.6 var(--hf);background:var(--sun);color:#14256e;padding:1px 10px;border-radius:99px;white-space:nowrap}
+.ribbon .you::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--sun)}
 .next{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
 .next .d{flex:none;width:58px;text-align:center;border-radius:14px;background:var(--soft);padding:6px 0}
 .next .d b{display:block;font:800 22px/1.1 var(--hf)}
@@ -144,7 +145,7 @@ textarea{min-height:76px;resize:vertical}
 .gantt{font-size:14px}
 .gm{display:grid;grid-template-columns:15em minmax(0,1fr);border-bottom:1px solid var(--line)}
 .gm div{position:relative;height:28px}
-.gm span{position:absolute;bottom:4px;font-size:13px;color:var(--mut);transform:translateX(-50%);white-space:nowrap}
+.gm span{position:absolute;bottom:4px;font-size:13px;color:var(--mut);white-space:nowrap;padding-left:4px;border-left:1px solid var(--line)}
 .gr{display:grid;grid-template-columns:15em minmax(0,1fr);align-items:center;min-height:38px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
 .gr>span{padding-right:12px;line-height:1.25}
 .gr.key>span{font-weight:700}
@@ -248,7 +249,6 @@ details.ans .a{white-space:pre-wrap;background:var(--soft);border-radius:12px;pa
  .badge{display:none}
  .strip{gap:1px}
  .strip i{height:24px}
- .ribbon div{font-size:0;padding:0}
  .blk{grid-template-columns:4.2em minmax(0,1fr) 44px;gap:4px 10px}
  .blk time{font-size:18px}
  .gm,.gr{grid-template-columns:9.5em minmax(0,1fr)}
@@ -738,7 +738,7 @@ function rBeranda(){
  $('#ribbon').style.gridTemplateColumns=w.map(x=>'minmax(0,'+x+'fr)').join(' ');
  let acc=0,you=t<MACRO[0][1]?0:1;
  MACRO.forEach((m,i)=>{if(t>=m[1]&&t<=m[2])you=(acc+(diff(m[1],t)+.5)/(diff(m[1],m[2])+1)*w[i])/tw;acc+=w[i]});
- $('#ribbon').innerHTML=MACRO.map(m=>`<div class="${m[2]<t?'done':t>=m[1]&&t<=m[2]?'now':''}" title="${esc(m[0])}: ${esc(fmt(m[1]))} – ${esc(fmt(m[2]))}">${esc(m[0])}</div>`).join('')+`<span class="you" style="left:calc(${(you*100).toFixed(2)}% - 2px)" title="Hari ini"></span>`;
+ $('#ribbon').innerHTML=MACRO.map(m=>`<div class="${m[2]<t?'done':t>=m[1]&&t<=m[2]?'now':''}" title="${esc(m[0])}: ${esc(fmt(m[1]))} – ${esc(fmt(m[2]))}"></div>`).join('')+`<span class="you" style="left:clamp(40px,${(you*100).toFixed(2)}%,calc(100% - 40px))">Hari ini</span>`;
  $('#ribbonL').innerHTML=MACRO.map(m=>`<span style="--c:${m[2]<t?'color-mix(in srgb,var(--grn) 45%,transparent)':t>=m[1]&&t<=m[2]?'var(--navy2)':'var(--soft)'}">${esc(m[0])}: ${esc(fmt(m[1]))} – ${esc(fmt(m[2]))}</span>`).join('');
  const cs=TL.filter(x=>x[1]<=t&&x[2]>=t);
  $('#stageTxt').textContent=cs.length?'Sedang berjalan: '+cs.map(x=>x[0]+' (s.d. '+fmt(x[2])+')').join(', ')+'.':'Tidak ada tahap resmi yang berjalan hari ini.';
@@ -773,7 +773,7 @@ function rTimeline(){
  const t=today(),a=TL[0][1],z=TL[TL.length-1][2],span=diff(a,z)+1,x=d=>Math.max(0,Math.min(100,diff(a,d)/span*100));
  const months=[];let m=new Date(pd(a).getFullYear(),pd(a).getMonth()+1,1);while(ymd(m)<=z){months.push(ymd(m));m=new Date(m.getFullYear(),m.getMonth()+1,1)}
  const tl=t>=a&&t<=z?`<em style="left:${x(t)}%"></em>`:'';
- $('#gantt').innerHTML=`<div class="gm"><span></span><div>${months.map(d=>`<span style="left:${x(d)}%">${esc(fmt(d,{month:'short',year:'2-digit'}))}</span>`).join('')}</div></div>`+TL.map(r=>{const cl=(r[3]?'key ':'')+(r[2]<t?'past':r[1]<=t?'now':'');return`<div class="gr ${cl}"><span>${esc(r[0])}</span><div class="gt"><i style="left:${x(r[1])}%;width:${Math.max(.8,(diff(r[1],r[2])+1)/span*100)}%" title="${esc(fmt(r[1]))} – ${esc(fmt(r[2]))}"></i>${tl}</div></div>`}).join('');
+ $('#gantt').innerHTML=`<div class="gm"><b></b><div>${months.map(d=>`<span style="left:${x(d)}%">${esc(fmt(d,{month:'short',year:'2-digit'}))}</span>`).join('')}</div></div>`+TL.map(r=>{const cl=(r[3]?'key ':'')+(r[2]<t?'past':r[1]<=t?'now':'');return`<div class="gr ${cl}"><span>${esc(r[0])}</span><div class="gt"><i style="left:${x(r[1])}%;width:${Math.max(.8,(diff(r[1],r[2])+1)/span*100)}%" title="${esc(fmt(r[1]))} – ${esc(fmt(r[2]))}"></i>${tl}</div></div>`}).join('');
  $('#actL').innerHTML=TL.filter(r=>r[3]).map(r=>{const st=r[2]<t?['Selesai','p-ok']:r[1]<=t?['Berjalan','p-warn']:['Mendatang','p-info'];return`<div class="next ${r[2]>=t?'key':''}"><div class="d"><b>${pd(r[1]).getDate()}</b><span>${esc(fmt(r[1],{month:'short'}))}</span></div><div><b>${esc(r[0])}</b> <span class="pill ${st[1]}">${st[0]}</span><p class="mut" style="font-size:14.5px">${esc(fmt(r[1]))} – ${esc(fmt(r[2],{day:'numeric',month:'short',year:'numeric'}))}. ${esc(r[4])}</p></div></div>`}).join('');
  $('#tlT tbody').innerHTML=TL.map(r=>{const st=r[2]<t?'<span class="pill p-ok">Selesai</span>':r[1]<=t?'<span class="pill p-warn">Berjalan</span>':'<span class="pill p-info">'+diff(t,r[1])+' hari lagi</span>';return`<tr><td data-l="Kegiatan">${r[3]?'<b>'+esc(r[0])+'</b>':esc(r[0])}</td><td data-l="Tanggal" style="white-space:nowrap">${esc(fmt(r[1]))} – ${esc(fmt(r[2]))}</td><td data-l="Status">${st}</td></tr>`}).join('');
 }
