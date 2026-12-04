@@ -367,6 +367,7 @@ details.ans .a{white-space:pre-wrap;background:var(--soft);border-radius:12px;pa
     <datalist id="ijL"><option>D-IV Pekerjaan Sosial</option><option>S-1 Pekerjaan Sosial</option><option>S-1 Ilmu Kesejahteraan Sosial</option><option>S-1 Kesejahteraan Sosial</option><option>D-IV Ilmu Kesejahteraan Sosial</option></datalist>
     <label><span>IPK</span><input id="pIpk" type="number" step="0.01" min="0" max="4" inputmode="decimal"></label>
     <label><span>Provinsi domisili</span><input id="pProv" maxlength="40" placeholder="mis. Jawa Barat"></label>
+    <label class="full chk" style="border:0;padding:4px 0"><input type="checkbox" id="pSk"><span class="tx"><b>Punya surat keterangan kesetaraan prodi dari kampus</b><small>Surat Poltekesos Bandung No. 3011/9.7/KS/12/2026: D-IV Pekerjaan Sosial setara S-1 Ilmu Kesejahteraan Sosial.</small></span></label>
     <label class="full chk" style="border:0;padding:4px 0"><input type="checkbox" id="pCum"><span class="tx"><b>Lulusan cumlaude</b><small>Beberapa instansi membuka formasi khusus lulusan terbaik dengan pesaing lebih sedikit.</small></span></label>
    </div>
    <div id="ijWarn"></div>
@@ -584,8 +585,8 @@ const MACRO=[['Pendaftaran','2026-11-27','2026-12-21'],['Administrasi & sanggah'
 const REG_END='2026-12-21';
 
 const SEED=[
- {id:'bkkbn-pkb',ins:'Kemendukbangga / BKKBN',jab:'Penyuluh Keluarga Berencana Ahli Pertama',acc:['D-IV Ilmu Kesejahteraan Sosial','S-1 Ilmu Kesejahteraan Sosial'],st:'ok',lok:'Perwakilan BKKBN di provinsi (Aceh sampai Papua)',k:null,iF:1049,iP:1579,iD:'1 Des 2026',src:'Lampiran I Formasi Jabatan dan Kualifikasi Pendidikan (folder Drive)',note:'Daftar jurusannya sangat panjang (puluhan rumpun), jadi pesaing datang dari banyak jurusan. SKB biasanya seputar kependudukan, KB, dan ketahanan keluarga.'},
- {id:'bkkbn-pkkb',ins:'Kemendukbangga / BKKBN',jab:'Penata Kependudukan dan Keluarga Berencana Ahli Pertama',acc:['S-1 Kesejahteraan Sosial','S-1 Kesejahteraan Sosial Umum'],st:'ok',lok:'Pusat dan beberapa perwakilan provinsi',k:null,iF:1049,iP:1579,iD:'1 Des 2026',src:'Lampiran I Formasi Jabatan dan Kualifikasi Pendidikan (folder Drive)',note:'Untuk jabatan ini hanya S-1 yang tertulis; D-IV Kesejahteraan Sosial dan Pekerjaan Sosial tidak tercantum.'},
+ {id:'bkkbn-pkb',ins:'Kemendukbangga / BKKBN',jab:'Penyuluh Keluarga Berencana Ahli Pertama',acc:['D-IV Ilmu Kesejahteraan Sosial','S-1 Ilmu Kesejahteraan Sosial'],st:'ok',lok:'Perwakilan BKKBN di provinsi (Aceh sampai Papua)',k:null,iF:1049,iP:1579,iD:'1 Des 2026',src:'Lampiran I Formasi Jabatan dan Kualifikasi Pendidikan (folder Drive)',note:'Mencantumkan D-IV Ilmu Kesejahteraan Sosial, jadi jenjang D-IV-mu cocok dan perbedaan nama ditutup surat keterangan Poltekesos. Daftar jurusannya sangat panjang, jadi pesaing datang dari banyak jurusan. SKB biasanya seputar kependudukan, KB, dan ketahanan keluarga.'},
+ {id:'bkkbn-pkkb',ins:'Kemendukbangga / BKKBN',jab:'Penata Kependudukan dan Keluarga Berencana Ahli Pertama',acc:['S-1 Kesejahteraan Sosial','S-1 Kesejahteraan Sosial Umum'],st:'ok',lok:'Pusat dan beberapa perwakilan provinsi',k:null,iF:1049,iP:1579,iD:'1 Des 2026',src:'Lampiran I Formasi Jabatan dan Kualifikasi Pendidikan (folder Drive)',note:'Hanya jenjang S-1 yang tertulis. Menurut FAQ Kemendukbangga, D-IV tidak bisa disamakan dengan S-1, jadi lulusan D-IV tidak bisa melamar jabatan ini walau punya surat kesetaraan.'},
  {id:'bgn-ptk',ins:'Badan Gizi Nasional',jab:'Penelaah Teknis Kebijakan',acc:['S-1 Kesejahteraan Sosial'],st:'cek',lok:'Belum diketahui',k:null,iF:1618,iP:null,iD:'',src:'Berita/agregator: 1.329 formasi Penelaah Teknis Kebijakan; satu sumber menyebut S-1 Kesejahteraan Sosial, sumber lain tidak',note:'Formasi jabatan ini besar, tetapi kecocokan jurusannya belum pasti. Buka lampiran resmi BGN di SSCASN.'},
  {id:'kemenkum',ins:'Kementerian Hukum',jab:'Jabatan belum diketahui',acc:['S-1 Kesejahteraan Sosial'],st:'cek',lok:'Belum diketahui',k:null,iF:1297,iP:59797,iD:'4 Des 2026',src:'Satu agregator menyebut S-1 Kesejahteraan Sosial; Kompas (4 Des 2026) mencatat 59.797 pendaftar untuk 1.297 formasi',note:'Termasuk instansi paling ketat sejauh ini. Ada formasi khusus lulusan terbaik (26).'},
  {id:'kemenimipas-pk',ins:'Kementerian Imigrasi dan Pemasyarakatan',jab:'Pembimbing Kemasyarakatan Ahli Pertama',acc:['S-1 Psikologi','S-1 Sosiologi','S-1 Hukum'],st:'cek',lok:'UPT pemasyarakatan',k:585,iF:10629,iP:null,iD:'',src:'Berita: 585 formasi PK untuk Psikologi/Sosiologi/Hukum',note:'Jabatan ini dekat dengan pekerjaan sosial, tetapi berita tidak menyebut Kesejahteraan Sosial/Pekerjaan Sosial. Periksa lampiran resmi sebelum mencoret.'},
@@ -605,10 +606,11 @@ const CAUSE=['Belum paham materi','Salah hitung','Kehabisan waktu','Terkecoh pil
 const IV=[1,3,7,14];
 const REG=[
  ['r1','Buat akun SSCASN dengan NIK dan nomor KK','2026-12-06','Di sscasn.bkn.go.id; pastikan data Dukcapil cocok.'],
- ['r2','Cocokkan nama jurusan di ijazah dengan formasi incaran','2026-12-07','Harus persis sama. Jika berbeda, tanyakan ke helpdesk instansi.'],
+ ['r2','Cocokkan nama jurusan di ijazah dengan formasi incaran','2026-12-07','Nama harus sama, atau setara lewat surat keterangan kampus. Jenjang juga harus sama: D-IV tidak bisa melamar formasi yang hanya S-1.'],
  ['r3','Baca pengumuman resmi instansi pilihan sampai habis','2026-12-08','IPK minimal, usia, akreditasi, dokumen tambahan.'],
  ['r4','Pas foto latar merah sesuai ketentuan','2026-12-10','Ukuran file dan format sesuai SSCASN.'],
  ['r5','Scan KTP, ijazah asli, dan transkrip nilai','2026-12-10','Dari dokumen asli, bukan fotokopi.'],
+ ['r13','Gabungkan surat keterangan kesetaraan dengan transkrip jadi 1 PDF','2026-12-10','Surat Poltekesos No. 3011/9.7/KS/12/2026 (D-IV Pekerjaan Sosial = S-1 Ilmu Kesejahteraan Sosial). Cara ini sesuai FAQ seleksi administrasi Kemendukbangga. Cek batas ukuran file di SSCASN.'],
  ['r6','Swafoto dan tanda tangan digital jika diminta','2026-12-11',''],
  ['r7','Surat lamaran dan surat pernyataan sesuai format instansi','2026-12-12','Tiap instansi punya format sendiri; jangan pakai format umum.'],
  ['r8','Cek sertifikat akreditasi prodi/PT jika disyaratkan','2026-12-12',''],
@@ -636,9 +638,9 @@ const PHI=[
 ];
 
 const KEY='cpns-skd-v1';
-const def=()=>({examDate:'2027-02-02',hours:6,start:'07:30',pg:{twk:65,tiu:80,tkp:166},conf:{},last:{},tos:[],errs:[],ticks:{},extra:{},adm:{},startDate:today(),upd:0,fm:JSON.parse(JSON.stringify(SEED)),reg:{},pref:{ij:'D-IV Pekerjaan Sosial',ipk:'',prov:'',cum:false,main:null},fav:{},sim:{f:'bkkbn-pkb',k:'',n:'',a:77,p:40}});
+const def=()=>({examDate:'2027-02-02',hours:6,start:'07:30',pg:{twk:65,tiu:80,tkp:166},conf:{},last:{},tos:[],errs:[],ticks:{},extra:{},adm:{},startDate:today(),upd:0,fm:JSON.parse(JSON.stringify(SEED)),reg:{},pref:{ij:'D-IV Pekerjaan Sosial',ipk:'',prov:'',cum:false,sk:true,main:null},fav:{},sim:{f:'bkkbn-pkb',k:'',n:'',a:77,p:40}});
 let S=def();
-function load(r){const d=def();const o=Object.assign(d,r);o.pref=Object.assign(def().pref,r.pref||{});o.sim=Object.assign(def().sim,r.sim||{});if(!Array.isArray(o.fm))o.fm=def().fm;return o}
+function load(r){const d=def();const o=Object.assign(d,r);o.pref=Object.assign(def().pref,r.pref||{});o.sim=Object.assign(def().sim,r.sim||{});if(!Array.isArray(o.fm))o.fm=def().fm;o.fm=o.fm.map(f=>{const s=SEED.find(x=>x.id===f.id);return s?{...f,note:s.note,src:s.src}:f});return o}
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object')S=load(r)}catch(e){}
 
 function phase(d){const n=diff(d,S.examDate);if(n<0)return'Masa tes';if(n===0)return'Hari tes';if(n<=6)return'Pemantapan';if(n<=22)return'Simulasi';if(n<=43)return'Penguatan';return'Fondasi'}
@@ -669,17 +671,22 @@ const tName=id=>{const s=id.slice(0,3);return(TOP[s]||[])[+id.slice(3)]||id};
 const avg3=()=>{const l=sortedTO().slice(-3);return l.length?Math.round(l.reduce((s,x)=>s+tot(x),0)/l.length):null};
 
 const norm=s=>String(s||'').toUpperCase().replace(/\(.*?\)/g,'').replace(/\bS1\b/g,'S-1').replace(/\bD4\b|\bDIV\b/g,'D-IV').replace(/[^A-Z0-9-]/g,' ').replace(/\s+/g,' ').trim();
+const jj=s=>{const m=norm(s).match(/\b(D-III|D-IV|S-1|S-2)\b/);return m?m[1]:''};
+const RUM=/KESEJAHTERAAN SOSIAL|PEKERJAAN SOSIAL/;
 function match(f){
- const ij=norm(S.pref.ij);if(!f.acc.length)return['?','Jurusan belum diketahui',10,'p-info'];
+ const ij=norm(S.pref.ij),jI=jj(S.pref.ij);if(!f.acc.length)return['?','Jurusan belum diketahui',10,'p-info'];
  if(ij&&f.acc.some(a=>norm(a)===ij))return['=','Ijazah cocok persis',40,'p-ok'];
- if(f.acc.some(a=>/KESEJAHTERAAN SOSIAL|PEKERJAAN SOSIAL/.test(norm(a))))return['~','Rumpun sama, nama berbeda',15,'p-warn'];
+ const rum=f.acc.filter(a=>RUM.test(norm(a))),same=jI?rum.filter(a=>!jj(a)||jj(a)===jI):rum;
+ if(rum.length&&!same.length)return['j','Jenjang tidak sesuai ('+jI+' ≠ '+[...new Set(rum.map(jj).filter(Boolean))].join('/')+')',0,'p-bad'];
+ if(same.length&&S.pref.sk&&RUM.test(ij))return['s','Setara lewat surat keterangan',35,'p-ok'];
+ if(same.length)return['~','Rumpun sama, nama berbeda',15,'p-warn'];
  return['x','Jurusan tidak tercantum',0,'p-bad'];
 }
 const ratio=f=>f.iF&&f.iP!=null?f.iP/f.iF:null;
 function score(f){
- const m=match(f)[2],st={ok:20,cek:8,no:0}[f.st]??8,r=ratio(f);
+ const mc=match(f),m=mc[2],st={ok:20,cek:8,no:0}[f.st]??8,r=ratio(f);
  const kt=r==null?10:r<=2?25:r<=5?20:r<=15?12:r<=30?6:2,lk=S.fav[f.id]?15:0;
- return{m,st,kt,lk,t:m+st+kt+lk};
+ const t=m+st+kt+lk;return mc[0]==='j'?{m:0,st:0,kt:0,lk:Math.min(lk,5),t:Math.min(lk,5)}:{m,st,kt,lk,t};
 }
 const ranked=()=>S.fm.map(f=>({f,s:score(f)})).sort((a,b)=>b.s.t-a.s.t);
 const mainF=()=>S.fm.find(f=>f.id===S.pref.main)||null;
@@ -781,9 +788,11 @@ function rFormasi(){
  if(document.activeElement!==$('#pIj'))$('#pIj').value=S.pref.ij;
  if(document.activeElement!==$('#pIpk'))$('#pIpk').value=S.pref.ipk;
  if(document.activeElement!==$('#pProv'))$('#pProv').value=S.pref.prov;
- $('#pCum').checked=!!S.pref.cum;
- const persis=S.fm.filter(f=>match(f)[0]==='='&&f.st!=='no');
- $('#ijWarn').innerHTML=!persis.length?`<p class="note alert"><b>Perhatian nomenklatur.</b> Belum ada formasi aktif yang mencantumkan "${esc(S.pref.ij)}" persis. Kemendukbangga menulis "Ilmu Kesejahteraan Sosial" atau "Kesejahteraan Sosial". Pelamar bisa gugur administrasi jika nama jurusan berbeda, jadi tanyakan ke helpdesk instansi atau cari formasi yang menulis jurusanmu persis sebelum submit.</p>`:`<p class="note"><b>${persis.length} formasi</b> mencantumkan jurusanmu persis: ${persis.map(f=>esc(f.jab)).join(', ')}.</p>`;
+ $('#pCum').checked=!!S.pref.cum;$('#pSk').checked=!!S.pref.sk;
+ const act=S.fm.filter(f=>f.st!=='no'),ok=act.filter(f=>['=','s'].includes(match(f)[0])),jbad=act.filter(f=>match(f)[0]==='j');
+ const okT=ok.length?`<b>Bisa dilamar dengan ijazahmu (${ok.length})</b>: ${ok.map(f=>esc(f.jab)+' · '+esc(f.ins)).join('; ')}.`:'<b>Belum ada formasi aktif yang bisa dilamar dengan ijazahmu.</b>';
+ const jT=jbad.length?`<br><b>Tidak bisa karena jenjang</b>: ${jbad.map(f=>esc(f.jab)+' · '+esc(f.ins)).join('; ')}. SSCASN memvalidasi jenjang terpisah; D-IV hanya bisa melamar formasi yang mencantumkan kualifikasi D-IV.`:'';
+ $('#ijWarn').innerHTML=S.pref.sk?`<p class="note"><b>Nomenklatur aman lewat surat keterangan.</b> Surat Poltekesos Bandung No. 3011/9.7/KS/12/2026 menyatakan D-IV Pekerjaan Sosial setara S-1 Ilmu Kesejahteraan Sosial. Sesuai FAQ Kemendukbangga, surat ini <b>digabung jadi satu PDF dengan transkrip</b> saat diunggah ke SSCASN.</p><p class="note ${ok.length?'':'alert'}">${okT}${jT}</p>`:`<p class="note alert"><b>Perhatian nomenklatur.</b> Nama jurusan di ijazah harus sama dengan formasi, atau dilengkapi surat keterangan kesetaraan dari kampus (rektor/dekan/direktur) yang digabung dengan transkrip. Centang pilihan di atas jika kamu sudah punya.</p><p class="note">${okT}${jT}</p>`;
  const rk=ranked();
  $('#rankL').innerHTML=rk.map((r,i)=>{const s=r.s,f=r.f;return`<div class="rank ${S.pref.main===f.id?'main':''}"><b>${i+1}</b><div class="nm"><b>${esc(f.jab)}</b><small>${esc(f.ins)}${S.pref.main===f.id?' · pilihan utama':''}</small></div><div class="sb" title="Ijazah ${s.m} · data ${s.st} · keketatan ${s.kt} · lokasi ${s.lk}"><i style="width:${s.m}%;background:var(--navy2)"></i><i style="width:${s.st}%;background:var(--teal)"></i><i style="width:${s.kt}%;background:var(--btn)"></i><i style="width:${s.lk}%;background:var(--sun)"></i></div><span class="sc">${s.t}</span></div>`}).join('');
  $('#fList').innerHTML=rk.map(({f,s})=>{const mt=match(f),r=ratio(f),isM=S.pref.main===f.id,fid=esc(f.id),sl=STL[f.st]||['','p-info'];return`<article class="card fc ${isM?'main':''}">
@@ -805,6 +814,7 @@ function rFormasi(){
  sel.innerHTML='<option value="">Isi manual</option>'+S.fm.map(f=>`<option value="${esc(f.id)}">${esc(f.jab)} · ${esc(f.ins)}</option>`).join('');sel.value=S.fm.some(f=>f.id===S.sim.f)?S.sim.f:'';
  rSim();rTips();
  $('#srcL').innerHTML=`<ul class="mut" style="padding-left:18px;margin:0">
+  <li><b>Kesetaraan ijazah</b>: Surat Keterangan Direktur Poltekesos Bandung No. 3011/9.7/KS/12/2026 dan FAQ Seleksi Administrasi CPNS Kemendukbangga/BKKBN T.A. 2026 (Instagram @birosdmkemendukbangga).</li>
   <li><b>Terkonfirmasi</b>: jadwal dari Surat Kepala BKN 7758/B-KS.04.01/SD/K/2026; formasi Kemendukbangga dari Lampiran I di folder Drive. Lampiran I tidak memuat jumlah kursi per jabatan.</li>
   <li><b>Perlu dicek</b>: BGN, Kemenkum, Kemenimipas, dan Kementerian HAM dari berita dan agregator: <a href="https://katadata.co.id/lifestyle/varia/6b0df23689266/rincian-1618-formasi-cpns-bgn-2026-penempatan-dan-jurusan">Katadata (BGN)</a>, <a href="https://regional.kompas.com/read/2026/12/04/131305878/kemenkum-buka-1297-formasi-cpns-2026-puluhan-ribu-pelamar-mendaftar">Kompas (Kemenkum)</a>, <a href="https://regional.kontan.co.id/news/daftar-formasi-cpns-kemenimipas-2026-dan-jurusan-yang-dibutuhkan">Kontan (Kemenimipas)</a>, <a href="https://www.drillo.id/blog/formasi-cpns-2026-pdf">Drillo</a>, <a href="https://app.jadiasn.id/formasi-cpns/kementerian-sosial-f11d7903faf06c5f30140d54cc6b0315e368">JadiASN (Kemensos)</a>.</li>
   <li><b>Pelamar per instansi</b>: data BKN per 1 Des 2026 dikutip <a href="https://www.cnbcindonesia.com/news/20261201215110-4-790277/5-hari-masa-pendaftaran-cpns-2026-instansi-ini-masih-sepi-pelamar">CNBC Indonesia</a> dan <a href="https://kedinasan.id/blog/instansi-cpns-sepi-peminat">kedinasan.id</a>. Selama pendaftaran, BKN merilis pelamar per instansi, bukan per jabatan.</li>
@@ -840,7 +850,7 @@ function rSim(){
 }
 function rTips(){
  const T=[
-  ['1','var(--navy2)','Kunci nomenklatur ijazah dulu','Nama jurusan di ijazah harus sama dengan yang tercantum di formasi. Ini penyebab gugur administrasi yang paling sering, dan kamu hanya punya satu kesempatan memilih.'],
+  ['1','var(--navy2)','Kunci jenjang dan nomenklatur ijazah dulu','Pilih hanya formasi yang mencantumkan kualifikasi D-IV, karena SSCASN tidak menyamakan D-IV dengan S-1. Perbedaan nama prodi ditutup dengan surat keterangan kesetaraan dari kampus yang digabung dengan transkrip. Ini penyebab gugur administrasi yang paling sering, dan kamu hanya punya satu kesempatan memilih.'],
   ['%','var(--btn)','Baca keketatan dari rasio, bukan jumlah pelamar','Instansi dengan pelamar sedikit bisa tetap ketat jika formasinya kecil. Bandingkan pelamar per kursi, pantau rilis BKN sampai pertengahan Desember, lalu putuskan.'],
   ['3×','var(--teal)','Kuota kecil berarti pintu SKB sempit','Jika kuota jabatan 1, hanya 3 peserta terbaik yang lanjut ke SKB. Jabatan dengan banyak lokasi atau kuota besar memberi ruang lebih lebar.'],
   ['⌖','#b8860b','Lokasi jauh cenderung lebih sepi','Formasi di daerah yang jauh dari kota besar umumnya lebih sedikit pelamarnya. Pilih hanya jika kamu siap ditempatkan di sana dalam jangka panjang.'],
@@ -954,6 +964,7 @@ document.addEventListener('change',e=>{const el=e.target;if(!el.dataset)return;i
 $('#extra').addEventListener('change',e=>{const v=Math.max(0,Math.min(600,Math.round(+e.target.value||0)));S.extra={...S.extra,[today()]:v};commit()});
 ['#pIj','#pIpk','#pProv'].forEach(id=>$(id).addEventListener('change',()=>{const ipk=$('#pIpk').value;S.pref={...S.pref,ij:$('#pIj').value.trim().slice(0,80),ipk:ipk===''?'':Math.max(0,Math.min(4,+ipk)),prov:$('#pProv').value.trim().slice(0,40)};commit()}));
 $('#pCum').addEventListener('change',e=>{S.pref={...S.pref,cum:e.target.checked};commit()});
+$('#pSk').addEventListener('change',e=>{S.pref={...S.pref,sk:e.target.checked};commit()});
 $('#smF').addEventListener('change',e=>{S.sim={...S.sim,f:e.target.value,k:'',n:''};commit()});
 ['#smK','#smN'].forEach(id=>$(id).addEventListener('change',()=>{const k=$('#smK').value,n=$('#smN').value;S.sim={...S.sim,k:k===''?'':Math.max(1,Math.round(+k)),n:n===''?'':Math.max(1,Math.round(+n))};commit()}));
 let rangeT=0;
