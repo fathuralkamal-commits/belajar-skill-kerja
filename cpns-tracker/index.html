@@ -179,6 +179,14 @@ textarea{min-height:76px;resize:vertical}
 .vnow{position:relative;margin-left:7px;padding:4px 0 10px 22px;border-left:2px dashed var(--red);color:var(--red);font:700 13px var(--hf)}
 .vnow::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--red)}
 @media(max-width:700px){.gwrap,.hideS{display:none}.vtl{display:block}}
+.li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 14px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.li .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font:800 12px var(--hf);color:#fff}
+.li .tt{font-weight:700;line-height:1.3;word-break:break-word}
+.li .mm{font-size:13px;color:var(--mut);margin-top:2px}
+.li .ac{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.li .nt{grid-column:2;white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14.5px;margin-top:6px;max-height:16em;overflow:auto}
+.li.rd .tt{color:var(--mut)}
+.li img.th{grid-column:2;max-width:100%;max-height:220px;border-radius:12px;margin-top:6px;object-fit:contain;background:var(--soft)}
 .tlbar{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;margin-bottom:6px}
 .gx{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13px;color:var(--mut)}
 .gx span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:5px;margin-right:6px;background:var(--c)}
@@ -514,7 +522,27 @@ ol.steps li{margin:8px 0}
 </section>
 
 <section class="view" id="v-materi">
- <div class="vh"><div><h2>Peta penguasaan materi</h2><p>Nilai setiap subtopik dari 1 (belum paham) sampai 5 (siap ujian). Fokus harian diambil dari level terendah.</p></div></div>
+ <div class="vh"><div><h2>Materi belajar</h2><p>Kumpulkan semua bahan belajarmu di sini: PDF, foto catatan, link video atau artikel, dan catatan ringkas. Tiap materi bisa dihubungkan ke subtopik.</p></div><button class="btn go" type="button" id="libAddB">+ Tambahkan materi</button></div>
+ <form class="card" id="libF" hidden novalidate style="margin-bottom:18px">
+  <h3>Tambahkan materi</h3>
+  <div class="seg" id="libK"><button type="button" data-lk="file" aria-pressed="true">File (PDF/gambar/teks)</button><button type="button" data-lk="link" aria-pressed="false">Link</button><button type="button" data-lk="note" aria-pressed="false">Catatan</button></div>
+  <div class="form">
+   <label class="full" data-for="file"><span>File (PDF, JPG/PNG, TXT, MD, CSV · maks. 20 MB)</span><input type="file" id="libFile" accept=".pdf,application/pdf,image/*,.txt,.md,.csv,text/plain,text/markdown,text/csv" multiple></label>
+   <label class="full" data-for="link" hidden><span>Alamat link (YouTube, Google Drive, artikel)</span><input type="url" id="libUrl" placeholder="https://..." maxlength="600"></label>
+   <label class="full"><span>Judul</span><input id="libTi" maxlength="120" placeholder="Kosongkan untuk memakai nama file"></label>
+   <label><span>Subtes</span><select id="libS"><option value="twk">TWK</option><option value="tiu">TIU</option><option value="tkp">TKP</option><option value="skb">SKB (bidang)</option><option value="umum">Umum / strategi</option></select></label>
+   <label><span>Subtopik</span><select id="libTp"></select></label>
+   <label class="full" data-for="note"><span id="libTxL">Catatan (opsional)</span><textarea id="libTx" maxlength="20000" placeholder="Ringkasan, rumus cepat, atau poin hafalan"></textarea></label>
+  </div>
+  <p class="err" id="libE" role="status"></p>
+  <div class="row"><button class="btn go" type="submit" id="libSave">Simpan materi</button><button class="btn" type="button" id="libCancel">Batal</button></div>
+ </form>
+ <div class="card" style="margin-bottom:24px">
+  <div class="row" style="justify-content:space-between;align-items:flex-end"><h3 style="margin:0">Perpustakaan materi <span class="pill" id="libCnt">0</span></h3><input id="libQ" type="search" placeholder="Cari judul atau topik" style="max-width:18em"></div>
+  <div class="seg" id="libSeg" style="margin-top:12px"></div>
+  <div id="libL"></div>
+ </div>
+ <div class="vh"><div><h2 style="font-size:24px">Peta penguasaan</h2><p>Nilai setiap subtopik dari 1 (belum paham) sampai 5 (siap ujian). Fokus harian diambil dari level terendah.</p></div></div>
  <div class="g3" id="mat"></div>
 </section>
 
@@ -735,9 +763,9 @@ const PHI=[
 ];
 
 const KEY='cpns-skd-v1';
-const def=()=>({examDate:'2027-02-02',hours:6,start:'07:30',pg:{twk:65,tiu:80,tkp:166},conf:{},last:{},tos:[],errs:[],ticks:{},extra:{},adm:{},startDate:today(),upd:0,fm:JSON.parse(JSON.stringify(SEED)),reg:{},pref:{ij:'D-IV Pekerjaan Sosial',ipk:'',prov:'',cum:false,sk:true,main:null},fav:{},sim:{f:'bkkbn-pkb',k:'',n:'',a:77,p:40},chat:[]});
+const def=()=>({examDate:'2027-02-02',hours:6,start:'07:30',pg:{twk:65,tiu:80,tkp:166},conf:{},last:{},tos:[],errs:[],ticks:{},extra:{},adm:{},startDate:today(),upd:0,fm:JSON.parse(JSON.stringify(SEED)),reg:{},pref:{ij:'D-IV Pekerjaan Sosial',ipk:'',prov:'',cum:false,sk:true,main:null},fav:{},sim:{f:'bkkbn-pkb',k:'',n:'',a:77,p:40},chat:[],lib:[]});
 let S=def();
-function load(r){const d=def();const o=Object.assign(d,r);o.pref=Object.assign(def().pref,r.pref||{});o.sim=Object.assign(def().sim,r.sim||{});if(!Array.isArray(o.fm))o.fm=def().fm;if(!Array.isArray(o.chat))o.chat=[];o.fm=o.fm.map(f=>{const s=SEED.find(x=>x.id===f.id);return s?{...f,note:s.note,src:s.src}:f});return o}
+function load(r){const d=def();const o=Object.assign(d,r);o.pref=Object.assign(def().pref,r.pref||{});o.sim=Object.assign(def().sim,r.sim||{});if(!Array.isArray(o.fm))o.fm=def().fm;if(!Array.isArray(o.chat))o.chat=[];if(!Array.isArray(o.lib))o.lib=[];o.fm=o.fm.map(f=>{const s=SEED.find(x=>x.id===f.id);return s?{...f,note:s.note,src:s.src}:f});return o}
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object')S=load(r)}catch(e){}
 
 function phase(d){const n=diff(d,S.examDate);if(n<0)return'Masa tes';if(n===0)return'Hari tes';if(n<=6)return'Pemantapan';if(n<=22)return'Simulasi';if(n<=43)return'Penguatan';return'Fondasi'}
@@ -855,7 +883,7 @@ function rBeranda(){
  $('#hrs').textContent=jam(m);$('#hrt').textContent=jam(tg);$('#tdHrs').textContent=jam(m)+' / '+jam(tg);
  $('#hrp').style.width=(tg?Math.min(100,m/tg*100):0)+'%';
  if(document.activeElement!==$('#extra'))$('#extra').value=S.extra[t]||'';
- $('#foc').innerHTML=focus().map(x=>`<div class="next" style="border:0;padding:6px 0"><span class="pill">${NAME[x.s]}</span><div><b>${esc(x.name)}</b><br><small class="mut">${x.c?'Level '+x.c+' dari 5':'Belum dinilai'}${x.l?' · terakhir '+esc(fmt(x.l)):''}</small></div></div>`).join('');
+ $('#foc').innerHTML=focus().map(x=>`<div class="next" style="border:0;padding:6px 0"><span class="pill">${NAME[x.s]}</span><div><b>${esc(x.name)}</b><br><small class="mut">${x.c?'Level '+x.c+' dari 5':'Belum dinilai'}${x.l?' · terakhir '+esc(fmt(x.l)):''}</small>${libN(x.id)?`<br><button class="linkb" type="button" data-libtp="${x.id}">📎 Buka ${libN(x.id)} materi</button>`:''}</div></div>`).join('');
  const ts=sortedTO();$('#lastTo').innerHTML=meters(ts[ts.length-1]);
  const mf=mainF();
  if(mf){const mt=match(mf),sc=score(mf).t;$('#mainF').innerHTML=`<div class="row" style="gap:14px;align-items:flex-start;flex-wrap:nowrap"><div class="ring" style="--v:${sc}"><b>${sc}</b></div><div style="flex:1"><small class="mut">${esc(mf.ins)}</small><br><b>${esc(mf.jab)}</b><div class="row" style="margin-top:6px"><span class="pill ${mt[3]}">${esc(mt[1])}</span><span class="pill ${STL[mf.st]?STL[mf.st][1]:''}">${STL[mf.st]?STL[mf.st][0]:''}</span></div></div></div>`}
@@ -999,7 +1027,7 @@ function rPlan(){
 
 function rMat(){
  const ts=topics();
- $('#mat').innerHTML=['twk','tiu','tkp'].map(s=>{const a=ts.filter(x=>x.s===s);const av=a.reduce((n,x)=>n+x.c,0)/a.length;const rated=a.filter(x=>x.c).length;return`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${NAME[s]}</h3><span class="pill">${rated}/${a.length} dinilai · rata-rata ${av.toLocaleString('id-ID',{maximumFractionDigits:1})}</span></div><div class="prog"><i style="width:${av/5*100}%"></i></div>${a.map(x=>`<div class="topic"><span class="nm">${esc(x.name)}</span><div class="rate" role="group" aria-label="Level ${esc(x.name)}">${[1,2,3,4,5].map(v=>`<button type="button" data-rate="${x.id}" data-v="${v}" class="${x.c===v?'on':''}" aria-pressed="${x.c===v}">${v}</button>`).join('')}</div><div class="meta">${x.l?'Terakhir dipelajari '+esc(fmt(x.l)):'Belum dipelajari'}<button class="linkb" type="button" data-study="${x.id}">Tandai dipelajari hari ini</button></div></div>`).join('')}</div>`}).join('');
+ $('#mat').innerHTML=['twk','tiu','tkp'].map(s=>{const a=ts.filter(x=>x.s===s);const av=a.reduce((n,x)=>n+x.c,0)/a.length;const rated=a.filter(x=>x.c).length;return`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${NAME[s]}</h3><span class="pill">${rated}/${a.length} dinilai · rata-rata ${av.toLocaleString('id-ID',{maximumFractionDigits:1})}</span></div><div class="prog"><i style="width:${av/5*100}%"></i></div>${a.map(x=>`<div class="topic"><span class="nm">${esc(x.name)}</span><div class="rate" role="group" aria-label="Level ${esc(x.name)}">${[1,2,3,4,5].map(v=>`<button type="button" data-rate="${x.id}" data-v="${v}" class="${x.c===v?'on':''}" aria-pressed="${x.c===v}">${v}</button>`).join('')}</div><div class="meta">${x.l?'Terakhir dipelajari '+esc(fmt(x.l)):'Belum dipelajari'}<button class="linkb" type="button" data-study="${x.id}">Tandai dipelajari hari ini</button>${libN(x.id)?`<button class="linkb" type="button" data-libtp="${x.id}">📎 ${libN(x.id)} materi</button>`:''}</div></div>`).join('')}</div>`}).join('');
 }
 
 const figObs=new ResizeObserver(()=>drawFigs());
@@ -1053,7 +1081,7 @@ function rSet(){
 const VIEWS=['beranda','asisten','timeline','formasi','pendaftaran','jadwal','materi','tryout','kesalahan','atur'];
 const ALIAS={'hari-ini':'beranda','persiapan':'pendaftaran'};
 function route(){let h=location.hash.slice(1);h=ALIAS[h]||h;const v=VIEWS.includes(h)?h:'beranda';VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');if(a.scrollIntoView&&getComputedStyle($('#nav')).display==='flex')a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')});if(v==='tryout')requestAnimationFrame(drawFigs)}
-function render(){rHero();rBeranda();rTimeline();rFormasi();rReg();rPlan();rMat();rTO();rErr();rSet();rWk();rAsis();rGcal();rTimer()}
+function render(){rLib();rHero();rBeranda();rTimeline();rFormasi();rReg();rPlan();rMat();rTO();rErr();rSet();rWk();rAsis();rGcal();rTimer()}
 function commit(){save();render()}
 
 
@@ -1140,6 +1168,60 @@ $('#chatStop').addEventListener('click',()=>{if(ctl)ctl.abort()});
 $('#chatClr').addEventListener('click',()=>{if(busy)return;const old=S.chat;S.chat=[];commit();toast('Percakapan dihapus',()=>{S.chat=old})});
 (async()=>{try{SMP=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(e){SMP=null}rAsis()})();
 
+/* ---- perpustakaan materi ---- */
+const SUBN={twk:'TWK',tiu:'TIU',tkp:'TKP',skb:'SKB',umum:'Umum'};
+const SUBC={twk:'var(--navy2)',tiu:'var(--teal)',tkp:'var(--btn)',skb:'#5b3fd1',umum:'#b8860b'};
+let ASSETS,libKind='file',libF={s:'all',tp:''},libArm={};
+const libN=tp=>S.lib.filter(x=>x.tp===tp).length;
+const fsz=n=>n>=1048576?(n/1048576).toLocaleString('id-ID',{maximumFractionDigits:1})+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const kindOf=it=>it.k==='link'?['LINK','var(--blue)']:it.k==='note'?['NOTE','#b8860b']:/pdf/.test(it.ct||'')?['PDF','var(--red)']:/^image/.test(it.ct||'')?['IMG','var(--teal)']:['TXT','var(--navy2)'];
+const libUrl=it=>it.k==='link'?(/^https:\/\//i.test(it.url||'')?it.url:''):it.url&&(/^https:\/\//i.test(it.url)||it.url.startsWith('/_blob/'))?it.url:it.aid?'/_blob/'+it.aid:'';
+function fillLibTp(){const s=$('#libS').value,cur=$('#libTp').value;$('#libTp').innerHTML='<option value="">Umum (tanpa subtopik)</option>'+(TOP[s]||[]).map((n,k)=>`<option value="${s+k}">${esc(n)}</option>`).join('');$('#libTp').disabled=!TOP[s];if([...$('#libTp').options].some(o=>o.value===cur))$('#libTp').value=cur}
+function rLibForm(){document.querySelectorAll('#libK button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lk===libKind));document.querySelectorAll('#libF [data-for]').forEach(el=>{const f=el.dataset.for;el.hidden=f==='note'?false:f!==libKind});$('#libTxL').textContent=libKind==='note'?'Isi catatan':'Catatan (opsional)';
+ if(libKind==='file'&&ASSETS===null)$('#libE').textContent='Unggah file hanya bisa saat aplikasi dibuka lewat link Claude. Link dan catatan tetap bisa ditambahkan.';else $('#libE').textContent=''}
+function rLib(){
+ const q=($('#libQ').value||'').trim().toLowerCase();
+ $('#libCnt').textContent=S.lib.length;
+ const subs=['all','twk','tiu','tkp','skb','umum'];
+ $('#libSeg').innerHTML=subs.map(k=>`<button type="button" data-lsub="${k}" aria-pressed="${libF.s===k&&!libF.tp}">${k==='all'?'Semua':SUBN[k]} (${k==='all'?S.lib.length:S.lib.filter(x=>x.s===k).length})</button>`).join('')+(libF.tp?`<button type="button" data-lsub="${libF.s}" aria-pressed="true">${esc(tName(libF.tp))} ✕</button>`:'');
+ const list=S.lib.filter(x=>(libF.s==='all'||x.s===libF.s)&&(!libF.tp||x.tp===libF.tp)&&(!q||(x.ti+' '+(x.tp?tName(x.tp):'')+' '+(x.tx||'')).toLowerCase().includes(q))).sort((a,b)=>(a.rd-b.rd)||(a.d<b.d?1:-1));
+ $('#libL').innerHTML=list.length?list.map(it=>{const k=kindOf(it),u=libUrl(it),img=/^image/.test(it.ct||'')&&u;
+  return`<div class="li ${it.rd?'rd':''}"><span class="ic" style="background:${k[1]}">${k[0]}</span><div><div class="tt">${it.rd?'✓ ':''}${esc(it.ti)}</div><div class="mm"><span class="pill" style="background:color-mix(in srgb,${SUBC[it.s]||'var(--blue)'} 16%,transparent);color:${SUBC[it.s]||'var(--blue)'}">${esc(SUBN[it.s]||'Umum')}</span> ${it.tp?esc(tName(it.tp))+' · ':''}ditambahkan ${esc(fmt(it.d))}${it.sz?' · '+fsz(it.sz):''}</div></div>
+  ${img?`<img class="th" src="${esc(u)}" alt="${esc(it.ti)}" loading="lazy">`:''}
+  ${it.tx?`<div class="nt">${esc(it.tx)}</div>`:''}
+  <div class="ac">${u?`<a class="btn sm go" href="${esc(u)}" target="_blank" rel="noopener">${it.k==='link'?'Buka link':'Buka '+k[0]}</a>`:''}<button class="btn sm" type="button" data-lrd="${esc(it.id)}">${it.rd?'Tandai belum':'✓ Sudah dipelajari'}</button><button class="btn sm" type="button" data-lask="${esc(it.id)}">Belajar dengan asisten</button><button class="btn sm" type="button" data-ldel="${esc(it.id)}">${libArm[it.id]?'Klik lagi untuk menghapus':'Hapus'}</button></div></div>`}).join(''):`<p class="empty" style="margin-top:12px">${S.lib.length?'Tidak ada materi yang cocok dengan filter ini.':'Belum ada materi. Tekan "+ Tambahkan materi" untuk mengunggah PDF modul, foto catatan, link video, atau menulis catatan ringkas.'}</p>`;
+}
+async function libDel(id,btn){const it=S.lib.find(x=>x.id===id);if(!it)return;
+ if(!libArm[id]){libArm={[id]:1};rLib();setTimeout(()=>{if(libArm[id]){libArm={};rLib()}},4000);return}libArm={};
+ if(it.aid&&ASSETS){try{await ASSETS.delete(it.aid)}catch(e){}}
+ S.lib=S.lib.filter(x=>x!==it);commit();toast('Materi dihapus')}
+async function libAsk(id){const it=S.lib.find(x=>x.id===id);if(!it)return;
+ let body='';if(it.tx)body=it.tx;
+ if(!body&&it.k==='file'&&/^text|markdown|csv|json/.test(it.ct||'')){try{const r=await fetch(libUrl(it));body=(await r.text()).slice(0,15000)}catch(e){}}
+ const tp=it.tp?tName(it.tp):'';const where=(SUBN[it.s]||'Umum')+(tp?' / '+tp:'');
+ location.hash='asisten';
+ ask(body?`Bantu aku mempelajari materi "${it.ti}" (${where}). Isi materinya:\n<<<\n${body.slice(0,15000)}\n>>>\nBuat: 1) ringkasan poin penting untuk SKD, 2) cara cepat atau jembatan keledai bila ada, 3) 5 soal latihan dari materi ini (kunci di bagian paling bawah).`:`Aku sedang belajar dari materi berjudul "${it.ti}" (${where})${it.k==='link'?' dari link '+it.url:''}. Isinya belum bisa kamu baca langsung. Beri ringkasan poin penting topik ${tp||it.ti} untuk SKD, cara cepatnya, lalu 5 soal latihan (kunci di bagian paling bawah).`)}
+$('#libAddB').addEventListener('click',()=>{$('#libF').hidden=!$('#libF').hidden;if(!$('#libF').hidden){const fs=libF.s!=='all'?libF.s:'twk';$('#libS').value=fs;fillLibTp();if(libF.tp)$('#libTp').value=libF.tp;rLibForm();$('#libF').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('#libCancel').addEventListener('click',()=>{$('#libF').hidden=true});
+$('#libS').addEventListener('change',fillLibTp);
+$('#libQ').addEventListener('input',rLib);
+$('#libF').addEventListener('submit',async e=>{e.preventDefault();const E=$('#libE');E.textContent='';
+ const base={s:$('#libS').value,tp:TOP[$('#libS').value]?$('#libTp').value:'',d:today(),rd:false,tx:$('#libTx').value.trim().slice(0,20000)};let ti=$('#libTi').value.trim().slice(0,120);
+ if(libKind==='link'){let u=$('#libUrl').value.trim();if(u&&!/^[a-z]+:\/\//i.test(u))u='https://'+u;if(!/^https:\/\/[^\s]+\.[^\s]+/i.test(u)){E.textContent='Masukkan link yang diawali https://';return}
+  S.lib=[...S.lib,{id:uid(),k:'link',url:u.slice(0,600),ti:ti||u.replace(/^https:\/\/(www\.)?/i,'').slice(0,80),...base}]}
+ else if(libKind==='note'){if(!base.tx){E.textContent='Tulis isi catatannya dulu.';return}S.lib=[...S.lib,{id:uid(),k:'note',ti:ti||base.tx.split('\n')[0].slice(0,80),...base}]}
+ else{const fl=[...$('#libFile').files];if(!fl.length){E.textContent='Pilih file dulu.';return}
+  if(!ASSETS){E.textContent=ASSETS===null?'Unggah file hanya bisa saat aplikasi dibuka lewat link Claude.':'Penyimpanan file masih dimuat, coba lagi sebentar.';return}
+  const big=fl.find(f=>f.size>20*1048576);if(big){E.textContent=big.name+' lebih dari 20 MB. Kompres dulu atau simpan di Google Drive lalu tambahkan sebagai link.';return}
+  $('#libSave').disabled=true;const added=[];
+  for(const [k,f] of fl.entries()){E.textContent='Mengunggah '+(k+1)+' dari '+fl.length+': '+f.name+' …';
+   try{const r=await ASSETS.upload(f);added.push({id:uid(),k:'file',aid:r.id,url:r.url,ct:r.contentType||f.type,sz:r.sizeBytes||f.size,ti:(fl.length===1&&ti)?ti:f.name.replace(/\.[^.]+$/,'').slice(0,120),...base})}
+   catch(er){E.textContent='Gagal mengunggah '+f.name+(er&&er.message?': '+er.message:'')+'. Format yang didukung: PDF, gambar, TXT, MD, CSV.';break}}
+  $('#libSave').disabled=false;if(!added.length)return;S.lib=[...S.lib,...added];E.textContent=''}
+ ['#libFile','#libUrl','#libTi','#libTx'].forEach(i=>$(i).value='');$('#libF').hidden=true;libF={s:'all',tp:''};commit();toast('Materi tersimpan');
+});
+(async()=>{try{ASSETS=window.claude&&window.claude.use?await window.claude.use('assets'):null}catch(e){ASSETS=null}if(!$('#libF').hidden)rLibForm()})();
+
 let undo=null,toastT=0;
 function toast(msg,fn){$('#toastT').textContent=msg;undo=fn||null;$('#toastU').hidden=!fn;$('#toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('on'),6000)}
 $('#toastU').addEventListener('click',()=>{if(undo){undo();undo=null;commit()}$('#toast').classList.remove('on')});
@@ -1148,6 +1230,12 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset,t=today();
  if(d.tick!=null){const c={...tks(t)};if(c[d.tick]!=null)delete c[d.tick];else c[d.tick]=+d.m;S.ticks={...S.ticks,[t]:c};commit()}
  else if(d.rate){S.conf={...S.conf,[d.rate]:+d.v};S.last={...S.last,[d.rate]:S.last[d.rate]||t};commit()}
+ else if(d.libtp){libF={s:d.libtp.slice(0,3),tp:d.libtp};$('#libQ').value='';location.hash='materi';rLib();$('#libL').scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(d.lsub){libF={s:d.lsub,tp:''};rLib()}
+ else if(d.lrd){const it=S.lib.find(y=>y.id===d.lrd);if(!it)return;it.rd=!it.rd;if(it.rd&&TOP[it.s]&&it.tp)S.last={...S.last,[it.tp]:t};commit();if(it.rd)toast('Ditandai sudah dipelajari'+(it.tp?'; subtopiknya juga tercatat hari ini':''))}
+ else if(d.ldel){libDel(d.ldel,b)}
+ else if(d.lask){libAsk(d.lask)}
+ else if(d.lk){libKind=d.lk;rLibForm()}
  else if(d.study){S.last={...S.last,[d.study]:t};commit();toast('Ditandai dipelajari hari ini')}
  else if(d.delto){const x=S.tos.find(y=>y.id===d.delto);if(!x)return;S.tos=S.tos.filter(y=>y!==x);commit();toast('Try out dihapus',()=>{S.tos=[...S.tos,x]})}
  else if(d.ok||d.no){const e2=S.errs.find(x=>x.id===(d.ok||d.no));if(!e2)return;const prev={...e2};if(d.ok){e2.st++;e2.nx=e2.st>=4?t:addD(t,IV[e2.st])}else{e2.st=0;e2.nx=addD(t,1)}commit();toast(d.ok?(e2.st>=4?'Soal dikuasai':'Diulang lagi '+fmt(e2.nx)):'Diulang lagi besok',()=>{Object.assign(e2,prev)})}
