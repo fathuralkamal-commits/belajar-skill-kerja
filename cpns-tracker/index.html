@@ -143,18 +143,43 @@ textarea{min-height:76px;resize:vertical}
 .ring{--v:0;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--c,var(--btn)) calc(var(--v)*1%),var(--soft) 0);display:grid;place-items:center;flex:none}
 .ring b{width:48px;height:48px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:800 16px var(--hf)}
 .gantt{font-size:14px}
-.gm{display:grid;grid-template-columns:15em minmax(0,1fr);border-bottom:1px solid var(--line)}
-.gm div{position:relative;height:28px}
-.gm span{position:absolute;bottom:4px;font-size:13px;color:var(--mut);white-space:nowrap;padding-left:4px;border-left:1px solid var(--line)}
-.gr{display:grid;grid-template-columns:15em minmax(0,1fr);align-items:center;min-height:38px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
-.gr>span{padding-right:12px;line-height:1.25}
+.gm,.gr{display:grid;grid-template-columns:16em minmax(0,1fr)}
+.gm{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1.5px solid var(--line)}
+.gm>div{position:relative;height:56px}
+.gm span{position:absolute;bottom:6px;transform:translateX(-50%);font:600 13px var(--hf);color:var(--ink);white-space:nowrap}
+.gm .now{position:absolute;top:4px;transform:translateX(-50%);background:var(--red);color:#fff;font:700 12px/1.6 var(--hf);padding:0 8px;border-radius:99px;white-space:nowrap;font-style:normal}
+.gh{display:grid;grid-template-columns:16em minmax(0,1fr);align-items:end;padding:16px 0 6px;border-bottom:1px solid var(--line)}
+.gh b{font:700 15px var(--hf);color:var(--blue)}
+.gh small{color:var(--mut);font-size:13px}
+.gr{align-items:center;min-height:48px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.gr:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.gr>span{padding:6px 12px 6px 0;line-height:1.25}
+.gr>span small{display:block;color:var(--mut);font-size:12.5px;font-weight:500;margin-top:2px}
 .gr.key>span{font-weight:700}
-.gt{position:relative;height:38px}
-.gt i{position:absolute;top:11px;height:16px;border-radius:8px;background:color-mix(in srgb,var(--blue) 30%,transparent);min-width:6px}
+.gr.past>span{opacity:.6}
+.gt{position:relative;height:48px;overflow:hidden}
+.gt .mb{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--soft) 70%,transparent)}
+.gt i{position:absolute;top:14px;height:20px;border-radius:10px;background:color-mix(in srgb,var(--blue) 32%,transparent);min-width:8px}
 .gr.key .gt i{background:var(--navy2)}
 .gr.past .gt i{background:color-mix(in srgb,var(--grn) 45%,transparent)}
-.gr.now .gt i{background:var(--sun)}
-.gt em{position:absolute;top:0;bottom:0;width:2px;background:var(--red)}
+.gr.now .gt i{background:var(--sun);box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 30%,transparent)}
+.gt .bl{position:absolute;top:14px;line-height:20px;font-size:12.5px;font-weight:600;color:var(--mut);white-space:nowrap;padding:0 8px}
+.gr.now .gt .bl{color:var(--ink)}
+.gt em{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--red);z-index:1}
+.vtl{display:none}
+.vtl .vg{font:700 15px var(--hf);color:var(--blue);margin:20px 0 4px}
+.vtl .vg small{display:block;font:500 13px "Plus Jakarta Sans",sans-serif;color:var(--mut)}
+.vi{position:relative;margin-left:7px;padding:8px 0 14px 22px;border-left:2px solid var(--line)}
+.vi::before{content:"";position:absolute;left:-9px;top:10px;width:16px;height:16px;border-radius:50%;background:var(--c);border:3px solid var(--card)}
+.vi b{display:block;line-height:1.3}
+.vi .vd{font-size:14px;color:var(--mut);margin-top:2px}
+.vi .prog{margin:8px 0 0;height:8px}
+.vi .prog i{background:var(--sun)}
+.vi.past{opacity:.6}
+.vnow{position:relative;margin-left:7px;padding:4px 0 10px 22px;border-left:2px dashed var(--red);color:var(--red);font:700 13px var(--hf)}
+.vnow::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--red)}
+@media(max-width:700px){.gwrap,.hideS{display:none}.vtl{display:block}}
+.tlbar{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;margin-bottom:6px}
 .gx{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13px;color:var(--mut)}
 .gx span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:5px;margin-right:6px;background:var(--c)}
 .rank{display:grid;grid-template-columns:2em minmax(0,1fr) minmax(0,1fr) 3em;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
@@ -280,7 +305,7 @@ ol.steps li{margin:8px 0}
  .strip i{height:24px}
  .blk{grid-template-columns:4.2em minmax(0,1fr) 44px;gap:4px 10px}
  .blk time{font-size:18px}
- .gm,.gr{grid-template-columns:9.5em minmax(0,1fr)}
+ .gm,.gr,.gh{grid-template-columns:10em minmax(0,1fr)}
  .gr>span{font-size:13px}
  .rank{grid-template-columns:1.6em minmax(0,1fr) 3em}
  .rank .sb{grid-column:2/4;grid-row:2}
@@ -378,7 +403,7 @@ ol.steps li{margin:8px 0}
 
 <section class="view" id="v-timeline">
  <div class="vh"><div><h2>Timeline resmi seleksi CPNS 2026</h2><p>Dari Surat Kepala BKN Nomor 7758/B-KS.04.01/SD/K/2026 tanggal 24 November 2026 (file <i>JADWAL CPNS T.A 2026.pdf</i> di folder Drive-mu). Garis merah menandai hari ini.</p></div></div>
- <div class="card"><div class="scroll"><div class="gantt" id="gantt" style="min-width:640px"></div></div>
+ <div class="card"><div class="tlbar"><div class="seg" id="tlSeg" style="margin:0"><button type="button" data-tl="all" aria-pressed="true">Semua tahap</button><button type="button" data-tl="key" aria-pressed="false">Tahap penting saja</button></div><small class="mut hideS">Arahkan kursor ke batang untuk detail tanggal</small></div><div class="scroll gwrap"><div class="gantt" id="gantt" style="min-width:760px"></div></div><div class="vtl" id="tlList"></div>
   <div class="gx"><span style="--c:var(--navy2)">Tahap penting</span><span style="--c:color-mix(in srgb,var(--blue) 30%,transparent)">Tahap lain</span><span style="--c:var(--sun)">Sedang berjalan</span><span style="--c:color-mix(in srgb,var(--grn) 45%,transparent)">Sudah lewat</span></div></div>
  <div class="g2" style="margin-top:20px">
   <div class="card"><h3>Yang harus kamu lakukan di tiap tahap penting</h3><div id="actL"></div></div>
@@ -841,11 +866,31 @@ function rBeranda(){
  $('#strip').innerHTML=days.map(d=>{const ex=d===S.examDate,fr=Math.min(1,mins(d)/(target(d)||1));return`<i class="${d===t?'t':''} ${ex?'x':''}" title="${esc(fmt(d,{weekday:'short',day:'numeric',month:'short'}))}${ex?' · hari tes':' · '+jam(mins(d))}"><u style="height:${ex?0:Math.round(fr*100)}%"></u></i>`}).join('');
 }
 
+let tlMode='all';
 function rTimeline(){
  const t=today(),a=TL[0][1],z=TL[TL.length-1][2],span=diff(a,z)+1,x=d=>Math.max(0,Math.min(100,diff(a,d)/span*100));
- const months=[];let m=new Date(pd(a).getFullYear(),pd(a).getMonth()+1,1);while(ymd(m)<=z){months.push(ymd(m));m=new Date(m.getFullYear(),m.getMonth()+1,1)}
+ const MN=[];let m=new Date(pd(a).getFullYear(),pd(a).getMonth(),1);while(ymd(m)<=z){const st=ymd(m);m=new Date(m.getFullYear(),m.getMonth()+1,1);MN.push([st<a?a:st,addD(ymd(m),-1)>z?z:addD(ymd(m),-1),st])}
+ const bands=MN.map((q,k)=>k%2?`<span class="mb" style="left:${x(q[0])}%;width:${x(addD(q[1],1))-x(q[0])}%"></span>`:'').join('');
  const tl=t>=a&&t<=z?`<em style="left:${x(t)}%"></em>`:'';
- $('#gantt').innerHTML=`<div class="gm"><b></b><div>${months.map(d=>`<span style="left:${x(d)}%">${esc(fmt(d,{month:'short',year:'2-digit'}))}</span>`).join('')}</div></div>`+TL.map(r=>{const cl=(r[3]?'key ':'')+(r[2]<t?'past':r[1]<=t?'now':'');return`<div class="gr ${cl}"><span>${esc(r[0])}</span><div class="gt"><i style="left:${x(r[1])}%;width:${Math.max(.8,(diff(r[1],r[2])+1)/span*100)}%" title="${esc(fmt(r[1]))} – ${esc(fmt(r[2]))}"></i>${tl}</div></div>`}).join('');
+ const head=`<div class="gm"><b></b><div>${t>=a&&t<=z?`<i class="now" style="left:clamp(40px,${x(t)}%,calc(100% - 40px))">Hari ini · ${esc(fmt(t))}</i>`:''}${MN.map(q=>{const w=x(addD(q[1],1))-x(q[0]);return w>5?`<span style="left:${x(q[0])+w/2}%">${esc(fmt(q[2],{month:'long',year:'numeric'}))}</span>`:''}).join('')}</div></div>`;
+ const G=[['Pendaftaran & administrasi',0,6],['SKD: persiapan, tes, hasil',7,12],['SKB',13,18],['Hasil akhir & penetapan NIP',19,26]];
+ const row=(r)=>{const n=diff(r[1],r[2])+1,past=r[2]<t,now=r[1]<=t&&r[2]>=t,cl=(r[3]?'key ':'')+(past?'past':now?'now':'');
+  const st=past?'selesai':now?'berjalan · sisa '+(diff(t,r[2])+1)+' hari':diff(t,r[1])+' hari lagi';
+  const rng=r[1]===r[2]?fmt(r[1]):fmt(r[1])+' – '+fmt(r[2]);
+  const x1=x(r[1]),x2=x(addD(r[2],1)),lab=esc(rng)+' · '+n+' hari';
+  const bl=x2<70?`<span class="bl" style="left:${x2}%">${lab}</span>`:`<span class="bl" style="right:${100-x1}%">${lab}</span>`;
+  return`<div class="gr ${cl}"><span>${esc(r[0])}<small>${esc(st)}</small></span><div class="gt">${bands}<i style="left:${x1}%;width:${Math.max(.8,x2-x1)}%" title="${esc(r[0])}: ${esc(fmt(r[1],{weekday:'short',day:'numeric',month:'short'}))} – ${esc(fmt(r[2],{weekday:'short',day:'numeric',month:'short',year:'numeric'}))} (${n} hari)"></i>${bl}${tl}</div></div>`};
+ $('#gantt').innerHTML=head+G.map(g=>{const rs=TL.slice(g[1],g[2]+1).filter(r=>tlMode==='all'||r[3]);if(!rs.length)return'';const g1=TL[g[1]][1],g2=TL.slice(g[1],g[2]+1).reduce((m,r)=>r[2]>m?r[2]:m,'');return`<div class="gh"><b>${esc(g[0])}</b><small>${esc(fmt(g1))} – ${esc(fmt(g2,{day:'numeric',month:'short',year:'numeric'}))}</small></div>`+rs.map(row).join('')}).join('');
+ let nowDone=false;
+ $('#tlList').innerHTML=G.map(g=>{const rs=TL.slice(g[1],g[2]+1).filter(r=>tlMode==='all'||r[3]);if(!rs.length)return'';const g2=TL.slice(g[1],g[2]+1).reduce((m,r)=>r[2]>m?r[2]:m,'');
+  return`<div class="vg">${esc(g[0])}<small>${esc(fmt(TL[g[1]][1]))} – ${esc(fmt(g2,{day:'numeric',month:'short',year:'numeric'}))}</small></div>`+rs.map(r=>{const past=r[2]<t,now=r[1]<=t&&r[2]>=t,n=diff(r[1],r[2])+1;
+   let pre='';if(!nowDone&&!past&&!now&&r[1]>t){nowDone=true;pre=`<div class="vnow">Hari ini · ${esc(fmt(t,{weekday:'long',day:'numeric',month:'long'}))}</div>`}
+   if(now&&!nowDone){nowDone=true;pre=`<div class="vnow">Hari ini · ${esc(fmt(t,{weekday:'long',day:'numeric',month:'long'}))}</div>`}
+   const c=past?'color-mix(in srgb,var(--grn) 55%,transparent)':now?'var(--sun)':r[3]?'var(--navy2)':'color-mix(in srgb,var(--blue) 40%,transparent)';
+   const pill=past?'<span class="pill p-ok">selesai</span>':now?'<span class="pill p-warn">berjalan · sisa '+(diff(t,r[2])+1)+' hari</span>':'<span class="pill p-info">'+diff(t,r[1])+' hari lagi</span>';
+   const rng=r[1]===r[2]?fmt(r[1],{weekday:'short',day:'numeric',month:'short'}):fmt(r[1],{weekday:'short',day:'numeric',month:'short'})+' – '+fmt(r[2],{weekday:'short',day:'numeric',month:'short'});
+   return pre+`<div class="vi ${past?'past':''}" style="--c:${c}"><b style="${r[3]?'':'font-weight:600'}">${esc(r[0])}</b><div class="vd">${esc(rng)} · ${n} hari</div><div style="margin-top:6px">${pill}</div>${now?`<div class="prog" title="Sudah berjalan"><i style="width:${Math.round((diff(r[1],t)+1)/n*100)}%"></i></div>`:''}${r[3]&&r[4]&&!past?`<p class="mut" style="font-size:14px;margin-top:6px">${esc(r[4])}</p>`:''}</div>`}).join('')}).join('');
+ document.querySelectorAll('#tlSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tl===tlMode));
  $('#actL').innerHTML=TL.filter(r=>r[3]).map(r=>{const st=r[2]<t?['Selesai','p-ok']:r[1]<=t?['Berjalan','p-warn']:['Mendatang','p-info'];return`<div class="next ${r[2]>=t?'key':''}"><div class="d"><b>${pd(r[1]).getDate()}</b><span>${esc(fmt(r[1],{month:'short'}))}</span></div><div><b>${esc(r[0])}</b> <span class="pill ${st[1]}">${st[0]}</span><p class="mut" style="font-size:14.5px">${esc(fmt(r[1]))} – ${esc(fmt(r[2],{day:'numeric',month:'short',year:'numeric'}))}. ${esc(r[4])}</p></div></div>`}).join('');
  $('#tlT tbody').innerHTML=TL.map(r=>{const st=r[2]<t?'<span class="pill p-ok">Selesai</span>':r[1]<=t?'<span class="pill p-warn">Berjalan</span>':'<span class="pill p-info">'+diff(t,r[1])+' hari lagi</span>';return`<tr><td data-l="Kegiatan">${r[3]?'<b>'+esc(r[0])+'</b>':esc(r[0])}</td><td data-l="Tanggal" style="white-space:nowrap">${esc(fmt(r[1]))} – ${esc(fmt(r[2]))}</td><td data-l="Status">${st}</td></tr>`}).join('');
 }
@@ -1108,6 +1153,7 @@ document.addEventListener('click',e=>{
  else if(d.ok||d.no){const e2=S.errs.find(x=>x.id===(d.ok||d.no));if(!e2)return;const prev={...e2};if(d.ok){e2.st++;e2.nx=e2.st>=4?t:addD(t,IV[e2.st])}else{e2.st=0;e2.nx=addD(t,1)}commit();toast(d.ok?(e2.st>=4?'Soal dikuasai':'Diulang lagi '+fmt(e2.nx)):'Diulang lagi besok',()=>{Object.assign(e2,prev)})}
  else if(d.del){const x=S.errs.find(y=>y.id===d.del);if(!x)return;S.errs=S.errs.filter(y=>y!==x);commit();toast('Soal dihapus',()=>{S.errs=[...S.errs,x]})}
  else if(d.f){eFilter=d.f;rErr()}
+ else if(d.tl){tlMode=d.tl;rTimeline()}
  else if(d.focus!=null){tmStart(d.focus,+d.fm,d.ft)}
  else if(d.free){tmStart('x',+d.free,'Fokus bebas '+d.free+' menit')}
  else if(d.ask){location.hash='asisten';ask(CH[+d.ask][1])}
