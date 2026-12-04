@@ -98,7 +98,7 @@ keuangan, nama atau angka internal perusahaan tempat bekerja dulu).
 
 | Bagian | Status |
 |---|---|
-| Aturan judul sesi (`CLAUDE.md`) | ✅ (perlu di-merge ke `main`; versi gabungan ada di branch `claude/amazing-bardeen-cqgcju`) |
+| Aturan judul sesi (`CLAUDE.md`) | ✅ (sudah di `main`) |
 | Prototype website | ✅ (di branch terpisah) |
 | Materi Excel Dasar interaktif (`belajar-pribadi/excel-dasar.html`) | ✅ |
 | Materi Excel Level 2 (VLOOKUP/XLOOKUP, Pivot Table) | ⬜ Belum |
