@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar Skill Kerja</title>
+<meta name="description" content="Prototype website belajar skill kerja: Excel, analisis data, CSR, dan soft skill dari beginner hingga advance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --surface-2: #f0eee8;
+    --text: #1b1d1f;
+    --muted: #5b6064;
+    --border: #e2dfd6;
+    --primary: #1f6f5c;
+    --primary-hover: #185a4a;
+    --primary-ink: #ffffff;
+    --c-excel: #1d7a46;
+    --c-data: #2a5bd7;
+    --c-csr: #b8620d;
+    --c-soft: #8a3fb8;
+    --shadow: 0 1px 2px rgba(20, 20, 15, .05), 0 8px 24px rgba(20, 20, 15, .06);
+    --radius: 14px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111312;
+      --surface: #191c1b;
+      --surface-2: #212524;
+      --text: #eceeed;
+      --muted: #a1a8a4;
+      --border: #2d3230;
+      --primary: #4fbf9f;
+      --primary-hover: #6fd1b4;
+      --primary-ink: #0b1d18;
+      --c-excel: #4cc485;
+      --c-data: #82a5ff;
+      --c-csr: #f0a24e;
+      --c-soft: #c88cf0;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111312;
+    --surface: #191c1b;
+    --surface-2: #212524;
+    --text: #eceeed;
+    --muted: #a1a8a4;
+    --border: #2d3230;
+    --primary: #4fbf9f;
+    --primary-hover: #6fd1b4;
+    --primary-ink: #0b1d18;
+    --c-excel: #4cc485;
+    --c-data: #82a5ff;
+    --c-csr: #f0a24e;
+    --c-soft: #c88cf0;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  img, svg { display: block; }
+  button { font: inherit; color: inherit; }
+  h1, h2, h3, h4 { line-height: 1.2; margin: 0; letter-spacing: -0.015em; }
+  p { margin: 0; }
+
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 720px) { .wrap { padding: 0 28px; } }
+
+  .cat-excel { --c: var(--c-excel); }
+  .cat-data  { --c: var(--c-data); }
+  .cat-csr   { --c: var(--c-csr); }
+  .cat-soft  { --c: var(--c-soft); }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 20px; border-radius: 10px; border: 1px solid transparent;
+    font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer;
+    transition: background .15s, border-color .15s, transform .15s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--primary); color: var(--primary-ink); }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-ghost { background: transparent; border-color: var(--border); }
+  .btn-ghost:hover { background: var(--surface-2); }
+  .btn-sm { padding: 8px 14px; font-size: 14px; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+  /* ---------- Header ---------- */
+  header.site {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; text-decoration: none; font-size: 17px; }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 9px; background: var(--primary); color: var(--primary-ink);
+    display: grid; place-items: center;
+  }
+  .nav-links { display: none; gap: 4px; align-items: center; }
+  .nav-links a { text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: 15px; color: var(--muted); font-weight: 500; }
+  .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); display: grid; place-items: center; cursor: pointer;
+  }
+  .icon-btn:hover { background: var(--surface-2); }
+  .menu-toggle { display: grid; }
+  .nav-cta { display: none; }
+  @media (min-width: 880px) {
+    .nav-links { display: flex; }
+    .menu-toggle { display: none; }
+    .nav-cta { display: inline-flex; }
+  }
+  .mobile-menu { display: none; border-top: 1px solid var(--border); padding: 8px 0 16px; }
+  .mobile-menu.open { display: block; }
+  .mobile-menu a { display: block; padding: 12px 4px; text-decoration: none; font-weight: 500; border-bottom: 1px solid var(--border); }
+  @media (min-width: 880px) { .mobile-menu, .mobile-menu.open { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 56px 0 64px; }
+  .hero-grid { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 920px) { .hero-grid { grid-template-columns: 1.05fr .95fr; gap: 56px; } .hero { padding: 80px 0 88px; } }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600;
+    color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, transparent);
+    padding: 6px 12px; border-radius: 999px; margin-bottom: 20px;
+  }
+  .hero h1 { font-size: clamp(32px, 6vw, 52px); font-weight: 800; letter-spacing: -0.03em; }
+  .hero h1 em { font-style: normal; color: var(--primary); }
+  .hero p.lead { font-size: 18px; color: var(--muted); margin-top: 18px; max-width: 34em; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .hero-stats { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 36px; }
+  .hero-stats div strong { display: block; font-size: 26px; font-weight: 800; }
+  .hero-stats div span { font-size: 14px; color: var(--muted); }
+
+  /* lesson mock */
+  .mock {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    box-shadow: var(--shadow); overflow: hidden; max-width: 520px; width: 100%; justify-self: center;
+  }
+  .mock-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--border); gap: 12px; }
+  .mock-top .tag { font-size: 12px; }
+  .mock-top b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fx { display: flex; align-items: center; gap: 10px; padding: 10px 18px; background: var(--surface-2); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; overflow: hidden; }
+  .fx i { font-style: italic; font-weight: 700; color: var(--c-excel); font-family: Georgia, serif; }
+  .fx code { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sheet { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
+  .sheet th, .sheet td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sheet th { background: var(--surface-2); font-weight: 600; color: var(--muted); font-size: 12px; }
+  .sheet td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .sheet td.hl { background: color-mix(in srgb, var(--c-excel) 14%, transparent); outline: 2px solid var(--c-excel); outline-offset: -2px; font-weight: 700; }
+  .sheet th:first-child, .sheet td:first-child { width: 34px; text-align: center; color: var(--muted); background: var(--surface-2); }
+  .mock-bottom { padding: 16px 18px 18px; display: grid; gap: 10px; }
+  .progress-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+  .bar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: var(--primary); border-radius: 99px; }
+  .mock-quiz { display: flex; align-items: center; gap: 10px; font-size: 14px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--primary) 10%, transparent); }
+  .mock-quiz svg { flex: none; color: var(--primary); }
+
+  /* ---------- Sections ---------- */
+  section.block { padding: 64px 0; }
+  section.alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .sec-head { max-width: 640px; margin-bottom: 36px; }
+  .sec-head .kicker { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--primary); margin-bottom: 10px; }
+  .sec-head h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 800; }
+  .sec-head p { color: var(--muted); margin-top: 12px; font-size: 17px; }
+
+  /* categories */
+  .cat-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 600px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .cat-grid { grid-template-columns: repeat(4, 1fr); } }
+  .cat-card {
+    text-align: left; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 22px; cursor: pointer; transition: border-color .15s, transform .15s, box-shadow .15s;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .cat-card:hover { border-color: var(--c); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .cat-icon { width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+  .cat-card h3 { font-size: 18px; font-weight: 700; }
+  .cat-card p { color: var(--muted); font-size: 14.5px; }
+  .cat-card .topics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+  .cat-card .topics span { font-size: 12px; padding: 3px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); }
+  .cat-card .go { font-size: 14px; font-weight: 600; color: var(--c); }
+
+  /* levels */
+  .levels { display: grid; gap: 16px; }
+  @media (min-width: 860px) { .levels { grid-template-columns: repeat(3, 1fr); } }
+  .level { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+  .level-num { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .dots { display: flex; gap: 4px; }
+  .dots i { width: 22px; height: 6px; border-radius: 99px; background: var(--surface-2); }
+  .dots i.on { background: var(--primary); }
+  .level h3 { font-size: 20px; font-weight: 700; }
+  .level .for { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .level ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; }
+  .level li { display: flex; gap: 10px; align-items: flex-start; }
+  .level li svg { flex: none; margin-top: 4px; color: var(--primary); }
+
+  /* catalog */
+  .toolbar { display: grid; gap: 14px; margin-bottom: 24px; }
+  .search { position: relative; }
+  .search input {
+    width: 100%; padding: 12px 14px 12px 42px; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); font: inherit; font-size: 15px;
+  }
+  .search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .chips .label { font-size: 13px; color: var(--muted); font-weight: 600; margin-right: 4px; min-width: 60px; }
+  .chip {
+    border: 1px solid var(--border); background: var(--bg); padding: 7px 14px; border-radius: 99px;
+    font-size: 14px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .chip:hover { border-color: var(--muted); }
+  .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .chip .count { font-size: 12px; opacity: .7; }
+
+  .course-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .course-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .course-grid { grid-template-columns: repeat(3, 1fr); } }
+  .course {
+    background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px; display: flex; flex-direction: column; gap: 12px; position: relative;
+    border-top: 4px solid var(--c);
+  }
+  .course-tags { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .tag { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); }
+  .lvl { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--border); color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+  .lvl .dots i { width: 10px; height: 4px; }
+  .course h3 { font-size: 17px; font-weight: 700; }
+  .course p { font-size: 14.5px; color: var(--muted); }
+  .course-meta { display: flex; gap: 16px; font-size: 13px; color: var(--muted); margin-top: auto; padding-top: 4px; }
+  .course-meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .course-actions { display: flex; gap: 8px; }
+  .course-actions .btn { flex: 1; }
+  .saved-flag { position: absolute; top: 16px; right: 16px; color: var(--primary); }
+  .empty { text-align: center; padding: 48px 16px; border: 1px dashed var(--border); border-radius: var(--radius); color: var(--muted); grid-column: 1 / -1; }
+
+  /* quiz */
+  .quiz-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px; box-shadow: var(--shadow); max-width: 760px; }
+  @media (max-width: 520px) { .quiz-card { padding: 20px; } }
+  .quiz-progress { display: flex; gap: 6px; margin-bottom: 22px; }
+  .quiz-progress i { flex: 1; height: 5px; border-radius: 99px; background: var(--surface-2); }
+  .quiz-progress i.on { background: var(--primary); }
+  .quiz-step-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .quiz-q { font-size: 21px; font-weight: 700; margin: 6px 0 18px; }
+  .options { display: grid; gap: 10px; }
+  @media (min-width: 600px) { .options.two { grid-template-columns: 1fr 1fr; } }
+  .opt {
+    text-align: left; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--bg); cursor: pointer; display: flex; gap: 12px; align-items: center; font-size: 15px;
+  }
+  .opt:hover { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 7%, var(--bg)); }
+  .opt b { display: block; font-weight: 600; }
+  .opt small { color: var(--muted); font-size: 13px; }
+  .quiz-foot { display: flex; justify-content: space-between; margin-top: 20px; gap: 12px; flex-wrap: wrap; }
+  .result-head { display: flex; gap: 14px; align-items: center; margin-bottom: 16px; }
+  .result-badge { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary); flex: none; }
+  .rec-list { display: grid; gap: 10px; margin: 18px 0 4px; }
+  .rec {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--bg); border-left: 4px solid var(--c);
+  }
+  .rec b { font-size: 15px; display: block; }
+  .rec small { color: var(--muted); font-size: 13px; }
+
+  /* steps */
+  .steps { display: grid; gap: 16px; counter-reset: step; }
+  @media (min-width: 760px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .step { padding: 22px; border-radius: var(--radius); background: var(--bg); border: 1px solid var(--border); }
+  .step::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--primary); color: var(--primary-ink); font-weight: 800; margin-bottom: 14px; }
+  .step h3 { font-size: 17px; font-weight: 700; }
+  .step p { color: var(--muted); font-size: 14.5px; margin-top: 6px; }
+
+  /* faq */
+  .faq { display: grid; gap: 10px; max-width: 800px; }
+  .faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 0 18px; }
+  .faq summary { cursor: pointer; list-style: none; padding: 16px 0; font-weight: 600; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary svg { flex: none; transition: transform .2s; color: var(--muted); }
+  .faq details[open] summary svg { transform: rotate(45deg); }
+  .faq details p { padding: 0 0 18px; color: var(--muted); }
+
+  /* cta + footer */
+  .cta {
+    border-radius: 22px; padding: 40px 28px; background: var(--primary); color: var(--primary-ink);
+    display: grid; gap: 20px; align-items: center;
+  }
+  @media (min-width: 800px) { .cta { grid-template-columns: 1fr auto; padding: 48px; } }
+  .cta h2 { font-size: clamp(24px, 3.5vw, 32px); font-weight: 800; }
+  .cta p { opacity: .85; margin-top: 8px; }
+  .cta .btn { background: var(--primary-ink); color: var(--primary); }
+  .cta .btn:hover { opacity: .92; }
+  footer.site { padding: 40px 0 48px; border-top: 1px solid var(--border); margin-top: 64px; color: var(--muted); font-size: 14px; }
+  .foot-grid { display: grid; gap: 24px; }
+  @media (min-width: 760px) { .foot-grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+  .foot-grid h4 { font-size: 14px; color: var(--text); margin-bottom: 10px; }
+  .foot-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .foot-grid a { text-decoration: none; }
+  .foot-grid a:hover { color: var(--text); }
+
+  /* modal */
+  dialog.modal {
+    border: 1px solid var(--border); border-radius: 18px; padding: 0; width: min(640px, calc(100vw - 32px));
+    max-height: calc(100vh - 48px); background: var(--surface); color: var(--text); box-shadow: 0 24px 64px rgba(0,0,0,.3);
+  }
+  dialog.modal::backdrop { background: rgba(10, 12, 11, .5); backdrop-filter: blur(2px); }
+  .modal-head { padding: 22px 24px 18px; border-bottom: 1px solid var(--border); border-top: 5px solid var(--c); position: relative; }
+  .modal-head h3 { font-size: 21px; font-weight: 800; margin-top: 12px; padding-right: 36px; }
+  .modal-head p { color: var(--muted); margin-top: 8px; font-size: 15px; }
+  .modal-close { position: absolute; top: 16px; right: 16px; }
+  .modal-body { padding: 18px 24px; }
+  .modal-body h4 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 6px 0 10px; }
+  .modules { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 6px; }
+  .modules li { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); font-size: 14.5px; }
+  .modules li .n { width: 26px; height: 26px; border-radius: 8px; flex: none; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); }
+  .modules li .t { margin-left: auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .project { padding: 14px 16px; border-radius: 12px; background: color-mix(in srgb, var(--c) 9%, transparent); font-size: 14.5px; }
+  .project b { display: block; margin-bottom: 2px; }
+  .modal-foot { padding: 16px 24px 22px; display: flex; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--border); }
+  .modal-foot .btn { flex: 1; min-width: 160px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+    background: var(--text); color: var(--bg); padding: 12px 18px; border-radius: 12px; font-size: 14px; font-weight: 500;
+    transition: opacity .2s, transform .2s; z-index: 100; max-width: calc(100vw - 32px);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-10-1 12-5 16-10 16Z"/><path d="M4 21c3-6 6-9 10-11"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="site">
+  <div class="wrap">
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#" class="brand">
+        <span class="brand-mark"><svg width="18" height="18"><use href="#i-book"/></svg></span>
+        Belajar Skill Kerja
+      </a>
+      <div class="nav-links">
+        <a href="#kategori">Kategori</a>
+        <a href="#level">Jalur Level</a>
+        <a href="#kursus">Kursus</a>
+        <a href="#cek-level">Cek Level</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeBtn" aria-label="Ganti tema terang/gelap"><svg width="18" height="18"><use href="#i-moon"/></svg></button>
+        <a href="#cek-level" class="btn btn-primary btn-sm nav-cta">Mulai Belajar</a>
+        <button class="icon-btn menu-toggle" id="menuBtn" aria-label="Buka menu" aria-expanded="false"><svg width="20" height="20"><use href="#i-menu"/></svg></button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#kategori">Kategori</a>
+      <a href="#level">Jalur Level</a>
+      <a href="#kursus">Kursus</a>
+      <a href="#cek-level">Cek Level</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><svg width="14" height="14"><use href="#i-target"/></svg> Dari beginner hingga advance</span>
+        <h1>Kuasai skill yang <em>benar-benar dipakai</em> di tempat kerja.</h1>
+        <p class="lead">Belajar Excel, analisis data, CSR, dan soft skill lewat materi bertahap, latihan langsung, dan proyek nyata yang bisa kamu masukkan ke portofolio.</p>
+        <div class="hero-ctas">
+          <a href="#cek-level" class="btn btn-primary">Cek level kamu <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+          <a href="#kursus" class="btn btn-ghost">Lihat semua kursus</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="statCourses">16</strong><span>kursus</span></div>
+          <div><strong>4</strong><span>bidang skill</span></div>
+          <div><strong>3</strong><span>level bertahap</span></div>
+        </div>
+      </div>
+
+      <div class="mock cat-excel" aria-label="Contoh tampilan pelajaran">
+        <div class="mock-top">
+          <b>Modul 3 · Mencari data dengan XLOOKUP</b>
+          <span class="tag">Excel</span>
+        </div>
+        <div class="fx"><i>fx</i><code>=XLOOKUP(F2, A2:A6, D2:D6, "Tidak ada")</code></div>
+        <table class="sheet" aria-hidden="true">
+          <thead><tr><th></th><th>A · Kode</th><th>B · Produk</th><th>D · Harga</th></tr></thead>
+          <tbody>
+            <tr><td>2</td><td>P-101</td><td>Kertas A4</td><td class="num">52.000</td></tr>
+            <tr><td>3</td><td>P-102</td><td>Tinta Printer</td><td class="num">138.000</td></tr>
+            <tr><td>4</td><td>P-103</td><td>Map Plastik</td><td class="num">4.500</td></tr>
+            <tr><td>5</td><td>P-104</td><td>Stapler</td><td class="num">27.000</td></tr>
+            <tr><td>6</td><td>P-105</td><td>Spidol</td><td class="hl num">9.000</td></tr>
+          </tbody>
+        </table>
+        <div class="mock-bottom">
+          <div class="progress-row"><span>Progres kursus</span><span>6 / 10 modul</span></div>
+          <div class="bar"><span style="width:60%"></span></div>
+          <div class="mock-quiz"><svg width="18" height="18"><use href="#i-check"/></svg><span>Latihan: cari harga untuk kode <b>P-105</b> — jawabanmu benar!</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATEGORI -->
+  <section class="block alt" id="kategori">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Bidang skill</div>
+        <h2>Empat bidang, satu tujuan: siap kerja.</h2>
+        <p>Pilih bidang yang paling kamu butuhkan sekarang. Klik untuk melihat kursus di bidang itu.</p>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <!-- LEVEL -->
+  <section class="block" id="level">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Jalur belajar</div>
+        <h2>Naik level secara bertahap.</h2>
+        <p>Setiap bidang punya tiga tingkat. Mulai dari yang sesuai kemampuanmu, tidak harus dari nol.</p>
+      </div>
+      <div class="levels">
+        <div class="level">
+          <div class="level-num"><span class="dots"><i class="on"></i><i></i><i></i></span></div>
+          <h3>Beginner</h3>
+          <p class="for">Untuk yang baru mulai atau ingin memperkuat dasar.</p>
+          <ul>
+            <li><svg width="14" height="14"><use href="#i-check"/></svg>Konsep inti dan istilah penting</li>
+            <li><svg width="14" height="14"><use href="#i-check"/></svg>Latihan singkat di setiap modul</li>
+            <li><svg width="14" height="14"><use href="#i-check"/></svg>Contoh kasus sehari-hari di kantor</li>
+          </ul>
+        </div>
+        <div class="level">
+          <div class="level-num"><span class="dots"><i class="on"></i><i class="on"></i><i></i></span></div>
+          <h3>Intermediate</h3>
+          <p class="for">Untuk yang sudah bisa dasar dan ingin lebih efisien.</p>
+          <ul>
+            <li><svg width="14" height="14"><use href="#i-check"/></svg>Teknik yang menghemat waktu kerja</li>
+            <li><svg width="14" height="14"><use href="#i-check"/></svg>Studi kasus dengan data nyata</li>
+            <li><svg width="14" height="14"><use href="#i-check"/></svg>Mini proyek untuk portofolio</li>
+          </ul>
+        </div>
+        <div class="level">
+          <div class="level-num"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+          <h3>Advance</h3>
+          <p class="for">Untuk yang ingin menjadi rujukan di timnya.</p>
+          <ul>
+            <li><svg width="14" height="14"><use href="#i-check"/></svg>Otomasi, strategi, dan kerangka kerja</li>
+            <li><svg width="14" height="14"><use href="#i-check"/></svg>Proyek akhir end-to-end</li>
+            <li><svg width="14" height="14"><use href="#i-check"/></svg>Sertifikat penyelesaian</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATALOG -->
+  <section class="block alt" id="kursus">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Katalog kursus</div>
+        <h2>Temukan kursus yang pas.</h2>
+        <p>Saring berdasarkan bidang dan level, lalu simpan ke Daftar Belajarku.</p>
+      </div>
+      <div class="toolbar">
+        <label class="search">
+          <span class="sr-only">Cari kursus</span>
+          <svg width="18" height="18"><use href="#i-search"/></svg>
+          <input type="search" id="q" placeholder="Cari kursus, misalnya: pivot, SQL, presentasi…">
+        </label>
+        <div class="chips" id="catChips" role="group" aria-label="Filter bidang"></div>
+        <div class="chips" id="lvlChips" role="group" aria-label="Filter level"></div>
+      </div>
+      <div class="course-grid" id="courseGrid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- CEK LEVEL -->
+  <section class="block" id="cek-level">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Cek level · 1 menit</div>
+        <h2>Bingung mulai dari mana?</h2>
+        <p>Jawab tiga pertanyaan singkat, kami rekomendasikan kursus yang sesuai.</p>
+      </div>
+      <div class="quiz-card" id="quiz"></div>
+    </div>
+  </section>
+
+  <!-- CARA BELAJAR -->
+  <section class="block alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Cara belajar</div>
+        <h2>Belajar sambil praktik.</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Tonton & baca</h3><p>Materi pendek 5–10 menit per topik, mudah diulang kapan saja.</p></div>
+        <div class="step"><h3>Latihan langsung</h3><p>Unduh file latihan dan kerjakan dengan data yang mirip pekerjaan nyata.</p></div>
+        <div class="step"><h3>Kerjakan proyek</h3><p>Setiap kursus ditutup dengan proyek yang bisa masuk portofolio.</p></div>
+        <div class="step"><h3>Naik level</h3><p>Selesaikan kuis akhir untuk membuka level berikutnya.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">FAQ</div>
+        <h2>Pertanyaan yang sering muncul</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Apakah saya harus mulai dari level Beginner?<svg width="18" height="18"><use href="#i-plus"/></svg></summary>
+          <p>Tidak. Gunakan fitur Cek Level untuk mendapatkan rekomendasi titik awal. Kamu tetap bisa membuka materi level di bawahnya kapan saja untuk mengulang.</p>
+        </details>
+        <details>
+          <summary>Perangkat lunak apa yang dibutuhkan?<svg width="18" height="18"><use href="#i-plus"/></svg></summary>
+          <p>Untuk Excel, Microsoft Excel 2019/365 disarankan (sebagian besar materi juga bisa di Google Sheets). Kursus analisis data menggunakan Excel, SQL, dan Python yang bisa dijalankan gratis. CSR dan soft skill tidak membutuhkan perangkat khusus.</p>
+        </details>
+        <details>
+          <summary>Apakah ada sertifikat?<svg width="18" height="18"><use href="#i-plus"/></svg></summary>
+          <p>Ya, sertifikat penyelesaian diberikan setelah kamu menyelesaikan semua modul dan proyek akhir sebuah kursus.</p>
+        </details>
+        <details>
+          <summary>Berapa lama satu kursus selesai?<svg width="18" height="18"><use href="#i-plus"/></svg></summary>
+          <p>Rata-rata 3–8 jam materi. Dengan belajar 30 menit per hari, satu kursus bisa selesai dalam 1–2 minggu.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>Siap meningkatkan skill kerjamu?</h2>
+          <p>Mulai dari satu modul hari ini. Konsisten sedikit demi sedikit lebih baik daripada menunggu waktu luang.</p>
+        </div>
+        <a href="#cek-level" class="btn">Cek level sekarang <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div>
+      <a href="#" class="brand" style="color:var(--text)"><span class="brand-mark"><svg width="18" height="18"><use href="#i-book"/></svg></span>Belajar Skill Kerja</a>
+      <p style="margin-top:12px;max-width:30em">Website belajar skill kerja: Excel, analisis data, CSR &amp; soft skill, dari beginner hingga advance.</p>
+    </div>
+    <div>
+      <h4>Bidang</h4>
+      <ul>
+        <li><a href="#kursus" data-goto-cat="excel">Excel</a></li>
+        <li><a href="#kursus" data-goto-cat="data">Analisis Data</a></li>
+        <li><a href="#kursus" data-goto-cat="csr">CSR</a></li>
+        <li><a href="#kursus" data-goto-cat="soft">Soft Skill</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Belajar</h4>
+      <ul>
+        <li><a href="#level">Jalur level</a></li>
+        <li><a href="#cek-level">Cek level</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Prototype</h4>
+      <ul><li>Versi 0.1 · Desember 2026</li></ul>
+    </div>
+  </div>
+</footer>
+
+<!-- Course detail modal -->
+<dialog class="modal" id="modal" aria-labelledby="mTitle">
+  <div class="modal-head" id="mHead">
+    <div class="course-tags" id="mTags"></div>
+    <h3 id="mTitle"></h3>
+    <p id="mDesc"></p>
+    <button class="icon-btn modal-close" id="mClose" aria-label="Tutup"><svg width="18" height="18"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="modal-body">
+    <h4>Silabus</h4>
+    <ol class="modules" id="mModules"></ol>
+    <div class="project" id="mProject"></div>
+  </div>
+  <div class="modal-foot">
+    <button class="btn btn-ghost" id="mSave"></button>
+    <button class="btn btn-primary" id="mStart">Mulai modul 1</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  // ---------- Data ----------
+  const CATS = {
+    excel: { name: "Excel", icon: "i-grid", desc: "Dari rumus dasar sampai dashboard dan otomasi laporan.", topics: ["Rumus", "PivotTable", "Power Query"] },
+    data:  { name: "Analisis Data", icon: "i-chart", desc: "Olah, visualisasikan, dan ceritakan data untuk keputusan bisnis.", topics: ["Statistik", "SQL", "Python"] },
+    csr:   { name: "CSR", icon: "i-leaf", desc: "Rancang, kelola, dan laporkan program tanggung jawab sosial perusahaan.", topics: ["Social mapping", "SROI", "ESG"] },
+    soft:  { name: "Soft Skill", icon: "i-chat", desc: "Komunikasi, manajemen waktu, presentasi, dan kepemimpinan.", topics: ["Komunikasi", "Presentasi", "Negosiasi"] }
+  };
+  const LEVELS = { beginner: { name: "Beginner", n: 1 }, intermediate: { name: "Intermediate", n: 2 }, advance: { name: "Advance", n: 3 } };
+
+  const COURSES = [
+    { id: "xl-1", cat: "excel", level: "beginner", title: "Excel Dasar: Navigasi, Format & Rumus Pertama", hours: 3,
+      desc: "Kenali lembar kerja, format sel yang rapi, dan rumus SUM, AVERAGE, COUNT.",
+      modules: ["Mengenal antarmuka & shortcut penting", "Input data dan format sel", "Rumus dasar & referensi sel", "Sort, filter & freeze panes", "Mencetak laporan yang rapi"],
+      project: "Membuat rekap absensi bulanan tim." },
+    { id: "xl-2", cat: "excel", level: "intermediate", title: "Fungsi Penting: IF, XLOOKUP & SUMIFS", hours: 4,
+      desc: "Fungsi logika dan pencarian yang paling sering dipakai di kantor.",
+      modules: ["Referensi absolut vs relatif", "IF, AND, OR & IFS", "VLOOKUP vs XLOOKUP", "SUMIFS, COUNTIFS, AVERAGEIFS", "Fungsi teks & tanggal", "Menangani error dengan IFERROR"],
+      project: "Membuat kalkulator insentif penjualan otomatis." },
+    { id: "xl-3", cat: "excel", level: "intermediate", title: "PivotTable & Dashboard Excel", hours: 5,
+      desc: "Ringkas ribuan baris data dan sajikan dalam dashboard interaktif.",
+      modules: ["Menyiapkan data yang 'pivot-ready'", "Membuat & mengatur PivotTable", "Grouping & calculated field", "PivotChart dan slicer", "Mendesain dashboard satu halaman"],
+      project: "Dashboard penjualan regional dengan slicer." },
+    { id: "xl-4", cat: "excel", level: "advance", title: "Power Query & Otomasi dengan Macro", hours: 7,
+      desc: "Otomatiskan pembersihan data dan laporan rutin, hemat berjam-jam setiap minggu.",
+      modules: ["Mengimpor data dari banyak file", "Transformasi data di Power Query", "Merge & append query", "Pengantar Data Model & DAX", "Merekam dan mengedit macro VBA", "Otomasi laporan mingguan"],
+      project: "Pipeline laporan otomatis dari 12 file cabang." },
+
+    { id: "da-1", cat: "data", level: "beginner", title: "Pengantar Analisis Data & Statistik Dasar", hours: 4,
+      desc: "Cara berpikir analitis: jenis data, rata-rata, sebaran, dan korelasi.",
+      modules: ["Apa itu analisis data?", "Jenis data & skala ukur", "Ukuran pemusatan & sebaran", "Korelasi bukan kausalitas", "Membaca grafik dengan kritis"],
+      project: "Menganalisis data kepuasan pelanggan sederhana." },
+    { id: "da-2", cat: "data", level: "intermediate", title: "Visualisasi Data yang Bercerita", hours: 4,
+      desc: "Pilih grafik yang tepat dan susun cerita data yang meyakinkan atasan.",
+      modules: ["Memilih jenis grafik", "Prinsip desain visual", "Warna & penekanan", "Struktur cerita data", "Menyajikan insight ke manajemen"],
+      project: "Satu halaman insight untuk rapat bulanan." },
+    { id: "da-3", cat: "data", level: "intermediate", title: "SQL untuk Analis", hours: 6,
+      desc: "Ambil dan olah data langsung dari database dengan query SQL.",
+      modules: ["SELECT, WHERE & ORDER BY", "Agregasi dengan GROUP BY", "JOIN antar tabel", "Subquery & CTE", "Window function dasar", "Studi kasus data transaksi"],
+      project: "Analisis retensi pelanggan dengan SQL." },
+    { id: "da-4", cat: "data", level: "advance", title: "Python Pandas untuk Analisis Data", hours: 8,
+      desc: "Analisis data skala besar dan otomasi dengan Python dan pandas.",
+      modules: ["Setup Jupyter & dasar Python", "DataFrame & pembersihan data", "Groupby, merge & pivot", "Visualisasi dengan matplotlib", "Analisis deret waktu", "Otomasi laporan ke Excel"],
+      project: "Analisis tren penjualan 3 tahun end-to-end." },
+
+    { id: "csr-1", cat: "csr", level: "beginner", title: "Dasar-dasar CSR & Pembangunan Berkelanjutan", hours: 3,
+      desc: "Konsep CSR, regulasi di Indonesia, dan kaitannya dengan SDGs.",
+      modules: ["Sejarah & konsep CSR", "Regulasi CSR / TJSL di Indonesia", "Pemangku kepentingan (stakeholder)", "CSR dan SDGs", "Contoh program CSR yang berdampak"],
+      project: "Memetakan program CSR sebuah perusahaan ke SDGs." },
+    { id: "csr-2", cat: "csr", level: "intermediate", title: "Merancang Program CSR Berbasis Kebutuhan Komunitas", hours: 5,
+      desc: "Social mapping, analisis kebutuhan, dan penyusunan proposal program.",
+      modules: ["Social mapping & profil komunitas", "Analisis kebutuhan & aset", "Theory of change", "Menyusun logframe", "Anggaran & rencana kerja", "Proposal program CSR"],
+      project: "Proposal program pemberdayaan UMKM desa." },
+    { id: "csr-3", cat: "csr", level: "advance", title: "Monitoring, Evaluasi & SROI", hours: 6,
+      desc: "Ukur dampak program secara kredibel, termasuk perhitungan SROI.",
+      modules: ["Kerangka monitoring & evaluasi", "Menyusun indikator dampak", "Metode survei & wawancara", "Dasar Social Return on Investment", "Menghitung & menyajikan SROI"],
+      project: "Laporan evaluasi dampak lengkap dengan SROI." },
+    { id: "csr-4", cat: "csr", level: "advance", title: "Pelaporan Keberlanjutan: GRI & ESG", hours: 5,
+      desc: "Susun laporan keberlanjutan sesuai standar GRI dan pahami penilaian ESG.",
+      modules: ["Lanskap pelaporan keberlanjutan", "Standar GRI & materialitas", "Pengumpulan data ESG", "Menulis laporan yang jelas", "Assurance & perbaikan berkelanjutan"],
+      project: "Draf bab sosial laporan keberlanjutan." },
+
+    { id: "ss-1", cat: "soft", level: "beginner", title: "Komunikasi Efektif di Tempat Kerja", hours: 3,
+      desc: "Menulis email yang jelas, mendengar aktif, dan memberi umpan balik.",
+      modules: ["Dasar komunikasi profesional", "Mendengar aktif", "Menulis email & pesan kerja", "Memberi & menerima feedback", "Komunikasi lintas generasi"],
+      project: "Menulis ulang 5 email kerja agar lebih efektif." },
+    { id: "ss-2", cat: "soft", level: "beginner", title: "Manajemen Waktu & Prioritas", hours: 3,
+      desc: "Atur prioritas dengan matriks Eisenhower dan teknik fokus.",
+      modules: ["Audit penggunaan waktu", "Matriks Eisenhower", "Time blocking & Pomodoro", "Mengatakan 'tidak' dengan sopan", "Rutinitas mingguan"],
+      project: "Rencana kerja mingguan berbasis prioritas." },
+    { id: "ss-3", cat: "soft", level: "intermediate", title: "Presentasi & Public Speaking", hours: 4,
+      desc: "Susun presentasi yang runtut dan tampil percaya diri di depan audiens.",
+      modules: ["Memahami audiens", "Struktur presentasi", "Desain slide yang bersih", "Bahasa tubuh & vokal", "Menjawab pertanyaan sulit"],
+      project: "Rekaman presentasi 5 menit dengan umpan balik." },
+    { id: "ss-4", cat: "soft", level: "advance", title: "Kepemimpinan & Negosiasi", hours: 6,
+      desc: "Memimpin tim, mendelegasikan, dan bernegosiasi untuk hasil win-win.",
+      modules: ["Gaya kepemimpinan situasional", "Delegasi yang efektif", "Coaching anggota tim", "Prinsip negosiasi berbasis kepentingan", "Mengelola konflik", "Simulasi negosiasi"],
+      project: "Simulasi negosiasi kontrak dengan studi kasus." }
+  ];
+
+  // ---------- Saved list (per-browser convenience) ----------
+  const STORE_KEY = "bsk-saved";
+  let saved = new Set();
+  try { saved = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || "[]")); } catch (e) {}
+  function persist() { try { localStorage.setItem(STORE_KEY, JSON.stringify([...saved])); } catch (e) {} }
+
+  // ---------- Helpers ----------
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const icon = (id, size = 16) => `<svg width="${size}" height="${size}"><use href="#${id}"/></svg>`;
+  const dots = (n) => `<span class="dots">${[1, 2, 3].map((i) => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`;
+  let toastTimer;
+  function toast(msg) {
+    const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  $("#statCourses").textContent = COURSES.length;
+
+  // ---------- Theme ----------
+  const root = document.documentElement;
+  function currentTheme() {
+    return root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  }
+  function syncThemeIcon() { $("#themeBtn").innerHTML = icon(currentTheme() === "dark" ? "i-sun" : "i-moon", 18); }
+  try { const t = localStorage.getItem("bsk-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+  syncThemeIcon();
+  $("#themeBtn").addEventListener("click", () => {
+    root.dataset.theme = currentTheme() === "dark" ? "light" : "dark";
+    try { localStorage.setItem("bsk-theme", root.dataset.theme); } catch (e) {}
+    syncThemeIcon();
+  });
+
+  // ---------- Mobile menu ----------
+  const menuBtn = $("#menuBtn"), mobileMenu = $("#mobileMenu");
+  menuBtn.addEventListener("click", () => {
+    const open = mobileMenu.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open);
+  });
+  mobileMenu.addEventListener("click", (e) => { if (e.target.tagName === "A") { mobileMenu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); } });
+
+  // ---------- Categories ----------
+  $("#catGrid").innerHTML = Object.entries(CATS).map(([key, c]) => {
+    const n = COURSES.filter((x) => x.cat === key).length;
+    return `<button class="cat-card cat-${key}" data-cat="${key}">
+      <span class="cat-icon">${icon(c.icon, 22)}</span>
+      <h3>${c.name}</h3>
+      <p>${c.desc}</p>
+      <div class="topics">${c.topics.map((t) => `<span>${t}</span>`).join("")}</div>
+      <span class="go">${n} kursus →</span>
+    </button>`;
+  }).join("");
+
+  // ---------- Catalog ----------
+  const state = { cat: "all", level: "all", q: "", savedOnly: false };
+
+  function renderChips() {
+    const catOpts = [["all", "Semua"], ...Object.entries(CATS).map(([k, c]) => [k, c.name])];
+    $("#catChips").innerHTML = `<span class="label">Bidang</span>` + catOpts.map(([k, name]) =>
+      `<button class="chip" data-f="cat" data-v="${k}" aria-pressed="${state.cat === k && !state.savedOnly}">${name}</button>`).join("") +
+      `<button class="chip" data-f="saved" aria-pressed="${state.savedOnly}">${icon("i-bookmark", 13)} Daftar Belajarku <span class="count">${saved.size}</span></button>`;
+    const lvlOpts = [["all", "Semua level"], ...Object.entries(LEVELS).map(([k, l]) => [k, l.name])];
+    $("#lvlChips").innerHTML = `<span class="label">Level</span>` + lvlOpts.map(([k, name]) =>
+      `<button class="chip" data-f="level" data-v="${k}" aria-pressed="${state.level === k}">${name}</button>`).join("");
+  }
+
+  function courseCard(c) {
+    const isSaved = saved.has(c.id);
+    return `<article class="course cat-${c.cat}">
+      ${isSaved ? `<span class="saved-flag" title="Tersimpan">${icon("i-bookmark", 18)}</span>` : ""}
+      <div class="course-tags">
+        <span class="tag">${CATS[c.cat].name}</span>
+        <span class="lvl">${dots(LEVELS[c.level].n)} ${LEVELS[c.level].name}</span>
+      </div>
+      <h3>${esc(c.title)}</h3>
+      <p>${esc(c.desc)}</p>
+      <div class="course-meta">
+        <span>${icon("i-book", 14)} ${c.modules.length} modul</span>
+        <span>${icon("i-clock", 14)} ${c.hours} jam</span>
+      </div>
+      <div class="course-actions">
+        <button class="btn btn-ghost btn-sm" data-open="${c.id}">Lihat silabus</button>
+        <button class="btn btn-primary btn-sm" data-toggle="${c.id}">${isSaved ? "Tersimpan ✓" : "Simpan"}</button>
+      </div>
+    </article>`;
+  }
+
+  function renderCourses() {
+    const q = state.q.trim().toLowerCase();
+    const list = COURSES.filter((c) =>
+      (state.savedOnly ? saved.has(c.id) : (state.cat === "all" || c.cat === state.cat)) &&
+      (state.level === "all" || c.level === state.level) &&
+      (!q || (c.title + " " + c.desc + " " + c.modules.join(" ") + " " + CATS[c.cat].name).toLowerCase().includes(q))
+    );
+    $("#courseGrid").innerHTML = list.length ? list.map(courseCard).join("") :
+      `<div class="empty">${state.savedOnly && saved.size === 0
+        ? "Daftar Belajarku masih kosong. Klik <b>Simpan</b> pada kursus yang ingin kamu ikuti."
+        : "Tidak ada kursus yang cocok. Coba ubah kata kunci atau filter."}</div>`;
+  }
+  function render() { renderChips(); renderCourses(); }
+
+  function toggleSaved(id) {
+    const c = COURSES.find((x) => x.id === id);
+    if (saved.has(id)) { saved.delete(id); toast(`Dihapus dari Daftar Belajarku`); }
+    else { saved.add(id); toast(`“${c.title}” disimpan`); }
+    persist(); render();
+  }
+
+  function goToCat(cat) {
+    state.cat = cat; state.savedOnly = false; state.level = "all"; render();
+    $("#kursus").scrollIntoView();
+  }
+
+  $("#catGrid").addEventListener("click", (e) => { const b = e.target.closest("[data-cat]"); if (b) goToCat(b.dataset.cat); });
+  document.querySelectorAll("[data-goto-cat]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); goToCat(a.dataset.gotoCat); }));
+
+  document.querySelector(".toolbar").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    if (b.dataset.f === "saved") { state.savedOnly = !state.savedOnly; }
+    else if (b.dataset.f === "cat") { state.cat = b.dataset.v; state.savedOnly = false; }
+    else if (b.dataset.f === "level") { state.level = b.dataset.v; }
+    render();
+  });
+  $("#q").addEventListener("input", (e) => { state.q = e.target.value; renderCourses(); });
+
+  $("#courseGrid").addEventListener("click", (e) => {
+    const o = e.target.closest("[data-open]"); if (o) return openModal(o.dataset.open);
+    const t = e.target.closest("[data-toggle]"); if (t) toggleSaved(t.dataset.toggle);
+  });
+
+  // ---------- Modal ----------
+  const modal = $("#modal");
+  let modalId = null;
+  function syncModalSave() { $("#mSave").innerHTML = saved.has(modalId) ? `${icon("i-check", 16)} Tersimpan` : `${icon("i-bookmark", 15)} Simpan ke Daftar Belajarku`; }
+  function openModal(id) {
+    const c = COURSES.find((x) => x.id === id); if (!c) return;
+    modalId = id;
+    modal.className = `modal cat-${c.cat}`;
+    $("#mTags").innerHTML = `<span class="tag">${CATS[c.cat].name}</span><span class="lvl">${dots(LEVELS[c.level].n)} ${LEVELS[c.level].name}</span><span class="lvl">${icon("i-clock", 12)} ${c.hours} jam</span>`;
+    $("#mTitle").textContent = c.title;
+    $("#mDesc").textContent = c.desc;
+    const per = Math.round((c.hours * 60) / c.modules.length);
+    $("#mModules").innerHTML = c.modules.map((m, i) => `<li><span class="n">${i + 1}</span>${esc(m)}<span class="t">± ${per} mnt</span></li>`).join("");
+    $("#mProject").innerHTML = `<b>Proyek akhir</b>${esc(c.project)}`;
+    syncModalSave();
+    modal.showModal();
+  }
+  $("#mClose").addEventListener("click", () => modal.close());
+  modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
+  $("#mSave").addEventListener("click", () => { toggleSaved(modalId); syncModalSave(); });
+  $("#mStart").addEventListener("click", () => { toast("Halaman modul belum tersedia di prototype ini"); });
+
+  // ---------- Quiz ----------
+  const QUESTIONS = [
+    { q: "Bidang apa yang ingin kamu kuasai?", key: "cat", two: true,
+      opts: Object.entries(CATS).map(([k, c]) => ({ v: k, label: c.name, sub: c.topics.join(" · ") })) },
+    { q: "Seberapa sering kamu memakai skill ini dalam pekerjaan?", key: "freq",
+      opts: [{ v: 0, label: "Belum pernah / sangat jarang", sub: "Saya baru akan mulai" },
+             { v: 1, label: "Kadang-kadang", sub: "Beberapa kali sebulan" },
+             { v: 2, label: "Rutin, hampir setiap hari", sub: "Sudah jadi bagian kerja harian" }] },
+    { q: "Pernyataan mana yang paling sesuai denganmu?", key: "self",
+      opts: [{ v: 0, label: "Saya ingin memahami dasarnya dulu", sub: "Konsep dan istilah masih asing" },
+             { v: 1, label: "Saya bisa dasarnya, tapi ingin lebih cepat & rapi", sub: "Sering mencari cara yang lebih efisien" },
+             { v: 2, label: "Saya ingin jadi ahli dan mengotomasi pekerjaan", sub: "Siap untuk strategi & proyek kompleks" }] }
+  ];
+  const answers = {};
+  let step = 0;
+
+  function renderQuiz() {
+    const el = $("#quiz");
+    const prog = `<div class="quiz-progress">${QUESTIONS.map((_, i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div>`;
+    if (step < QUESTIONS.length) {
+      const Q = QUESTIONS[step];
+      el.innerHTML = `${prog}
+        <div class="quiz-step-label">Pertanyaan ${step + 1} dari ${QUESTIONS.length}</div>
+        <div class="quiz-q">${Q.q}</div>
+        <div class="options ${Q.two ? "two" : ""}">
+          ${Q.opts.map((o) => `<button class="opt ${Q.key === "cat" ? "cat-" + o.v : ""}" data-v="${o.v}">
+            ${Q.key === "cat" ? `<span class="cat-icon" style="width:36px;height:36px">${icon(CATS[o.v].icon, 18)}</span>` : ""}
+            <span><b>${o.label}</b><small>${o.sub}</small></span></button>`).join("")}
+        </div>
+        ${step > 0 ? `<div class="quiz-foot"><button class="btn btn-ghost btn-sm" data-back>← Kembali</button></div>` : ""}`;
+      return;
+    }
+    const score = answers.freq + answers.self;
+    const levelKey = score <= 1 ? "beginner" : score <= 3 ? "intermediate" : "advance";
+    const order = ["beginner", "intermediate", "advance"];
+    const recs = COURSES.filter((c) => c.cat === answers.cat && order.indexOf(c.level) >= order.indexOf(levelKey));
+    el.innerHTML = `<div class="quiz-progress">${QUESTIONS.map(() => `<i class="on"></i>`).join("")}</div>
+      <div class="result-head">
+        <span class="result-badge">${icon("i-target", 26)}</span>
+        <div>
+          <div class="quiz-step-label">Rekomendasi titik awal</div>
+          <div class="quiz-q" style="margin:2px 0 0">${CATS[answers.cat].name} · ${LEVELS[levelKey].name}</div>
+        </div>
+      </div>
+      <p style="color:var(--muted)">Berdasarkan jawabanmu, mulailah dari kursus berikut secara berurutan:</p>
+      <div class="rec-list">
+        ${recs.map((c) => `<div class="rec cat-${c.cat}">
+          <div><b>${esc(c.title)}</b><small>${LEVELS[c.level].name} · ${c.modules.length} modul · ${c.hours} jam</small></div>
+          <button class="btn btn-ghost btn-sm" data-open="${c.id}">Silabus</button>
+        </div>`).join("")}
+      </div>
+      <div class="quiz-foot">
+        <button class="btn btn-ghost btn-sm" data-restart>Ulangi cek level</button>
+        <button class="btn btn-primary btn-sm" data-saveall>${icon("i-bookmark", 14)} Simpan semua ke Daftar Belajarku</button>
+      </div>`;
+    el.dataset.recs = recs.map((c) => c.id).join(",");
+  }
+
+  $("#quiz").addEventListener("click", (e) => {
+    const opt = e.target.closest(".opt");
+    if (opt) {
+      const Q = QUESTIONS[step];
+      answers[Q.key] = Q.key === "cat" ? opt.dataset.v : Number(opt.dataset.v);
+      step++; renderQuiz(); return;
+    }
+    if (e.target.closest("[data-back]")) { step--; renderQuiz(); return; }
+    if (e.target.closest("[data-restart]")) { step = 0; renderQuiz(); return; }
+    const o = e.target.closest("[data-open]"); if (o) { openModal(o.dataset.open); return; }
+    if (e.target.closest("[data-saveall]")) {
+      $("#quiz").dataset.recs.split(",").forEach((id) => saved.add(id));
+      persist(); render(); toast("Kursus rekomendasi disimpan ke Daftar Belajarku");
+    }
+  });
+
+  render();
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

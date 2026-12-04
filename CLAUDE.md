@@ -90,16 +90,21 @@ keuangan, nama atau angka internal perusahaan tempat bekerja dulu).
 
 ## Struktur repo
 
-- `index.html` — prototype website (di branch prototype).
+- `index.html` — prototype website (satu file HTML + CSS + JS, tanpa build step).
 - `belajar-pribadi/` — materi interaktif untuk belajar pribadi, terpisah
   dari prototype website.
+- `cpns-tracker/` — web app pelacak persiapan SKD CPNS.
+
+Semua pekerjaan disimpan di `main`. Setelah pekerjaan di branch sesi selesai,
+buat pull request ke `main` supaya sesi berikutnya bisa melihatnya.
 
 ### Progres
 
 | Bagian | Status |
 |---|---|
 | Aturan judul sesi (`CLAUDE.md`) | ✅ (sudah di `main`) |
-| Prototype website | ✅ (di branch terpisah) |
+| Prototype website (`index.html`) | ✅ |
+| Pelacak persiapan SKD CPNS (`cpns-tracker/index.html`) | ✅ (versi awal) |
 | Materi Excel Dasar interaktif (`belajar-pribadi/excel-dasar.html`) | ✅ |
 | Materi Excel Level 2 (VLOOKUP/XLOOKUP, Pivot Table) | ⬜ Belum |
 
