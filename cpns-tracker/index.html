@@ -3,150 +3,261 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Persiapan SKD CPNS</title>
+<title>Persiapan CPNS 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday study tool, focused and calm, with a clear daily push
-   IDEA the status board of a CAT exam room: countdown, the road of days to the test, scores against passing grade
-   PICTURE cobalt band holding the day-by-day strip to test day, phases labelled, each day filling as study hours are ticked
-   COLOUR white ground, cobalt band, sky-tint panels, sun yellow for today and test day, red/green only for below/above passing grade
-   TYPE Plus Jakarta Sans 800 for titles and figures, 400/600 for text
-   LAYOUT band with title + countdown and strip; sticky tabs; schedule (wide) beside side panels; phone stacks title, strip, tabs, content */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0f1e);--ink:light-dark(#11152c,#e8ebf6);--mut:light-dark(#555d7d,#a0a8c6);--line:light-dark(#dde2ef,#283050);--pan:light-dark(#f2f5fd,#121935);--blue:light-dark(#1b3fd1,#8aa2ff);--btn:light-dark(#1b3fd1,#3557e6);--band:light-dark(#1b3fd1,#14226a);--sun:#ffc83a;--red:light-dark(#c4301b,#ff8a72);--grn:light-dark(#0b7544,#5bd89b)}
+/* VOICE confident study companion: bold hero like a consultancy site, calm working panels below
+   IDEA a CPNS candidate's desk: exam card, BKN timeline, formation shortlist, study log
+   PICTURE deep-blue hero with a tilted formation-card mock and a score card with green check badge; the BKN Gantt on Timeline; the selection funnel on Formasi
+   COLOUR elegant royal blue hero, white cards on a cool paper ground, yellow highlight, green actions and done, red deadlines, teal for info
+   TYPE Poppins 600-800 for headings and big numbers, Plus Jakarta Sans for text
+   LAYOUT hero (title + stats left, tilted cards right); sidebar nav grouped Seleksi/Belajar on desktop, scrolling pills on phone; bento grid on Beranda */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0b1022);--card:light-dark(#ffffff,#141b33);--ink:light-dark(#121833,#eaeefb);--mut:light-dark(#596181,#a3abc8);--line:light-dark(#e1e6f2,#27304f);--soft:light-dark(#eef2fc,#1a2342);--blue:light-dark(#1f3fb4,#8ea6ff);--navy:#14256e;--navy2:#1d3ca8;--grn:light-dark(#108a3e,#4fd884);--btn:#12963f;--sun:#ffcd2e;--red:light-dark(#d4352a,#ff7f72);--teal:light-dark(#0a7f8f,#4fd1e0);--hf:"Poppins","Plus Jakarta Sans",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
+html{scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-.wrap{max-width:1240px;margin:0 auto}
-.pad{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.band{background:var(--band);color:#fff;padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(20px,3vw,32px)}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px}
-h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
-.sub{margin:.5em 0 0;opacity:.9}
-.sync{display:inline-block;margin-top:10px;font-size:13px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.14)}
-.count{text-align:right}
-.count b{display:block;font-size:clamp(52px,8vw,84px);line-height:.95;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.count span{opacity:.9}
-.phs,.cells{display:grid;gap:3px}
-.phs{margin-top:26px;font-size:13px}
-.ph{border-top:2px solid rgba(255,255,255,.55);padding-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
-.ph.now{border-color:var(--sun);color:var(--sun)}
-.cells{margin-top:8px}
-.c{height:40px;border-radius:3px;background:rgba(255,255,255,.17);position:relative;overflow:hidden}
-.c i{position:absolute;left:0;right:0;bottom:0;background:#fff}
-.c.today{outline:3px solid var(--sun);outline-offset:1px}
-.c.exam{background:var(--sun)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-size:13px;opacity:.92}
-.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:#fff}
-.legend .l2::before{background:rgba(255,255,255,.17)}
-.legend .l3::before{background:var(--sun)}
-.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.tabs .wrap{display:flex;overflow-x:auto;gap:2px}
-.tabs a{flex:none;display:flex;align-items:center;min-height:52px;padding:0 14px;color:var(--mut);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
-.tabs a[aria-current=page]{color:var(--blue);border-color:var(--blue)}
-.tabs a b{margin-left:6px;font-size:13px;background:var(--red);color:#fff;border-radius:99px;padding:0 7px}
-main{padding-top:28px;padding-bottom:64px}
+h1,h2,h3,.num{font-family:var(--hf)}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.flag{height:5px;background:linear-gradient(90deg,var(--navy2) 0 33%,#fff 33% 66%,#d4352a 66%)}
+.hero{position:relative;color:#fff;background:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.3px) 0 0/26px 26px,linear-gradient(135deg,#132266 0%,#1a3593 55%,#2147c4 100%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center;padding-top:clamp(28px,4vw,52px);padding-bottom:clamp(28px,4vw,48px)}
+.eyebrow{display:inline-block;background:var(--sun);color:#14256e;font:700 13px var(--hf);padding:7px 16px;border-radius:99px}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-.02em;margin:18px 0 12px;font-weight:600;text-wrap:balance}
+.hero h1 mark{display:inline-block;background:var(--sun);color:#14256e;font-weight:800;padding:0 .22em;border-radius:14px;transform:rotate(-2deg);margin-top:4px}
+.hero p.lead{font-size:17px;opacity:.9;max-width:36em;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.stats b{display:block;font:800 clamp(30px,3.6vw,44px)/1 var(--hf);color:var(--sun);font-variant-numeric:tabular-nums}
+.stats span{font-size:14px;opacity:.9}
+.stats .hot b{color:#ff9a8f}
+.sync{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:13px;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.12)}
+.sync::before{content:"";width:8px;height:8px;border-radius:50%;background:#7cf0a7}
+.deck{position:relative;min-height:400px}
+.tcard{position:absolute;background:#fff;color:#121833;border-radius:22px;border:6px solid #fff;box-shadow:0 18px 40px rgba(5,12,50,.35)}
+.kpu{width:min(340px,86%);right:4%;top:0;transform:rotate(3deg);padding:16px 18px}
+.kpu .kh{display:flex;align-items:center;gap:10px;border-bottom:2px dashed #dfe4f2;padding-bottom:10px}
+.kpu .logo{flex:none;width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--navy2),#2b58e0);display:grid;place-items:center;color:var(--sun);font:800 13px var(--hf)}
+.kpu .kh b{font:700 14px/1.2 var(--hf)}
+.kpu .kh small{display:block;color:#596181;font-size:12.5px}
+.kpu dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:12px 0 0;font-size:13.5px}
+.kpu dt{color:#596181}
+.kpu dd{margin:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scard{width:min(270px,70%);left:0;bottom:0;transform:rotate(-4deg);padding:16px 18px}
+.scard h4{margin:0 0 8px;font:700 14px var(--hf)}
+.mini{display:grid;grid-template-columns:2.6em minmax(0,1fr) 2.4em;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.mini i{display:block;height:9px;border-radius:5px;background:#e6eaf5;position:relative;overflow:hidden}
+.mini i u{position:absolute;inset:0 auto 0 0;border-radius:5px;background:#d4352a}
+.mini i u.ok{background:#12963f}
+.mini b{text-align:right;font-variant-numeric:tabular-nums}
+.badge{position:absolute;right:0;bottom:8%;display:flex;align-items:center;gap:12px;background:#fff;color:#121833;border-radius:18px;padding:10px 16px 10px 10px;box-shadow:0 14px 30px rgba(5,12,50,.3);max-width:250px}
+.badge i{flex:none;width:42px;height:42px;border-radius:12px;background:var(--btn);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:20px}
+.badge b{display:block;font:700 14px/1.25 var(--hf)}
+.badge span{font-size:12.5px;color:#596181}
+.spark{position:absolute;color:var(--sun);font-size:28px;line-height:1}
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;padding-top:28px;padding-bottom:70px}
+.side{position:sticky;top:16px;align-self:start}
+.side h6{margin:18px 0 6px 12px;font:600 13px var(--hf);color:var(--mut)}
+.side a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600}
+.side a:hover{background:var(--soft)}
+.side a[aria-current=page]{background:var(--navy2);color:#fff}
+.side a b{font-size:12.5px;background:var(--red);color:#fff;border-radius:99px;padding:1px 8px}
 .view{display:none}
 .view.on{display:block}
-.g2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-@media(max-width:960px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
-.stackv{display:grid;gap:20px}
-.pan{background:var(--pan);border-radius:12px;padding:20px}
-h2{font-size:26px;line-height:1.15;letter-spacing:-.015em;margin:0 0 4px;font-weight:800}
-h3{font-size:17px;margin:0 0 10px;font-weight:700}
+.vh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 20px;margin-bottom:18px}
+.vh h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.015em;margin:0;font-weight:700}
+.vh p{margin:6px 0 0;color:var(--mut);max-width:60em}
+h3{font-size:18px;line-height:1.25;margin:0 0 10px;font-weight:600}
 p{margin:.3em 0}
 .mut{color:var(--mut)}
 small{font-size:13px}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 20px;margin-bottom:12px}
-.blk{display:grid;grid-template-columns:5.2em minmax(0,1fr) 44px;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
-.blk time{font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.blk time small{display:block;font-weight:500;color:var(--mut);margin-top:4px}
-.blk p{color:var(--mut);margin:2px 0 0}
-.blk.done .bt{opacity:.55}
+a{color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.s12{grid-column:span 12}.s7{grid-column:span 7}.s5{grid-column:span 5}.s4{grid-column:span 4}
+.g2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.col{display:grid;gap:18px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;background:var(--soft);color:var(--blue)}
+.p-ok{background:color-mix(in srgb,var(--grn) 15%,transparent);color:var(--grn)}
+.p-warn{background:color-mix(in srgb,var(--sun) 30%,transparent);color:light-dark(#7a5600,#ffd96b)}
+.p-bad{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.p-info{background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px/1 var(--hf);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--blue)}
+.btn.go{background:var(--btn);border-color:var(--btn);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--btn) 35%,transparent)}
+.btn.go:hover{filter:brightness(1.07)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+label{display:block;font-size:14px;font-weight:600}
+label>span{display:block;margin-bottom:5px}
+input,select,textarea{font:16px/1.4 inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none}
+textarea{min-height:76px;resize:vertical}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px}
+.full{grid-column:1/-1}
+.err{color:var(--red);font-weight:600;min-height:1.4em;margin:8px 0 0}
+.note{font-size:14px;color:var(--mut);border-left:4px solid var(--sun);background:color-mix(in srgb,var(--sun) 9%,transparent);padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0}
+.alert{border-left-color:var(--red);background:color-mix(in srgb,var(--red) 8%,transparent);color:var(--ink)}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:20px;color:var(--mut)}
+.prog{height:10px;border-radius:6px;background:var(--soft);overflow:hidden;margin:8px 0}
+.prog i{display:block;height:100%;background:var(--btn);border-radius:6px}
+.ribbon{display:grid;gap:4px;margin:14px 0 6px;position:relative}
+.ribbon div{height:44px;border-radius:10px;background:var(--soft);display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--mut)}
+.ribbon div.done{background:color-mix(in srgb,var(--grn) 16%,transparent);color:var(--grn)}
+.ribbon div.now{background:var(--navy2);color:#fff}
+.ribbon .you{position:absolute;top:-8px;bottom:-8px;width:4px;background:var(--sun);border-radius:2px}
+.next{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.next .d{flex:none;width:58px;text-align:center;border-radius:14px;background:var(--soft);padding:6px 0}
+.next .d b{display:block;font:800 22px/1.1 var(--hf)}
+.next .d span{font-size:12.5px;color:var(--mut)}
+.next.key .d{background:var(--navy2);color:#fff}
+.next.key .d span{color:#dbe3ff}
+.blk{display:grid;grid-template-columns:4.8em minmax(0,1fr) 44px;gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.blk time{font:700 21px/1.1 var(--hf);font-variant-numeric:tabular-nums;white-space:nowrap}
+.blk time small{display:block;font:500 13px "Plus Jakarta Sans",sans-serif;color:var(--mut);margin-top:3px}
+.blk p{color:var(--mut);margin:2px 0 0;font-size:15px}
+.blk.done .bt{opacity:.5}
 .blk.done .bt b{text-decoration:line-through}
-.tick{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:transparent;font:700 20px/1 inherit;cursor:pointer}
-.tick:hover{border-color:var(--blue);color:var(--blue)}
+.tick{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:transparent;font:800 18px/1 inherit;cursor:pointer}
+.tick:hover{border-color:var(--btn);color:var(--btn)}
 .done .tick{background:var(--btn);border-color:var(--btn);color:#fff}
-.prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:8px 0}
-.prog i{display:block;height:100%;background:var(--btn)}
-.hrs{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;margin-top:6px}
-.big{font-size:34px;font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap}
-.mt{display:grid;grid-template-columns:3em minmax(0,1fr) 2.6em 6.5em;gap:10px;align-items:center;padding:7px 0}
+.strip{display:grid;gap:3px;margin-top:10px}
+.strip i{height:30px;border-radius:4px;background:var(--soft);position:relative;overflow:hidden}
+.strip i u{position:absolute;left:0;right:0;bottom:0;background:var(--navy2)}
+.strip i.t{outline:3px solid var(--sun);outline-offset:1px}
+.strip i.x{background:var(--sun)}
+.mt{display:grid;grid-template-columns:3em minmax(0,1fr) 2.6em 6.2em;gap:10px;align-items:center;padding:6px 0}
 .mt>span{font-weight:700}
 .mt>b{text-align:right;font-variant-numeric:tabular-nums}
 .mt small{color:var(--red);white-space:nowrap}
 .mt.ok small{color:var(--grn)}
-.bar{height:14px;background:var(--line);border-radius:7px;position:relative}
+.bar{height:12px;background:var(--soft);border-radius:7px;position:relative}
 .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--red)}
 .ok .bar i{background:var(--grn)}
 .bar u{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1px;background:var(--ink);border-radius:2px}
-.r{color:var(--red)}
-.g{color:var(--grn)}
-.pill{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:99px;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue);white-space:nowrap}
-ul.plain{list-style:none;margin:0;padding:0}
-ul.plain li{padding:9px 0;border-top:1px solid var(--line)}
-ul.plain li:first-child{border-top:0}
-a{color:var(--blue)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px/1 inherit;cursor:pointer;text-decoration:none}
-.btn:hover{border-color:var(--blue)}
-.btn.pri{background:var(--btn);border-color:var(--btn);color:#fff}
-.btn.sm{min-height:40px;padding:0 12px;font-size:14px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-label{display:block;font-size:14px;font-weight:600}
-label>span{display:block;margin-bottom:5px}
-input,select,textarea{font:16px/1.4 inherit;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:9px;padding:9px 11px;min-height:44px;width:100%}
-textarea{min-height:76px;resize:vertical}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:14px}
-.form .full{grid-column:1/-1}
-.err{color:var(--red);font-weight:600;min-height:1.5em;margin:8px 0 0}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px;margin:8px 0 24px}
-.kpi div{border-top:3px solid var(--blue);padding-top:8px}
-.kpi b{display:block;font-size:34px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.ring{--v:0;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--c,var(--btn)) calc(var(--v)*1%),var(--soft) 0);display:grid;place-items:center;flex:none}
+.ring b{width:48px;height:48px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:800 16px var(--hf)}
+.gantt{font-size:14px}
+.gm{display:grid;grid-template-columns:15em minmax(0,1fr);border-bottom:1px solid var(--line)}
+.gm div{position:relative;height:28px}
+.gm span{position:absolute;bottom:4px;font-size:13px;color:var(--mut);transform:translateX(-50%);white-space:nowrap}
+.gr{display:grid;grid-template-columns:15em minmax(0,1fr);align-items:center;min-height:38px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.gr>span{padding-right:12px;line-height:1.25}
+.gr.key>span{font-weight:700}
+.gt{position:relative;height:38px}
+.gt i{position:absolute;top:11px;height:16px;border-radius:8px;background:color-mix(in srgb,var(--blue) 30%,transparent);min-width:6px}
+.gr.key .gt i{background:var(--navy2)}
+.gr.past .gt i{background:color-mix(in srgb,var(--grn) 45%,transparent)}
+.gr.now .gt i{background:var(--sun)}
+.gt em{position:absolute;top:0;bottom:0;width:2px;background:var(--red)}
+.gx{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13px;color:var(--mut)}
+.gx span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:5px;margin-right:6px;background:var(--c)}
+.rank{display:grid;grid-template-columns:2em minmax(0,1fr) minmax(0,1fr) 3em;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.rank>b:first-child{font:800 22px var(--hf);color:var(--mut)}
+.rank .nm b{display:block;font-family:var(--hf);font-weight:600;line-height:1.25}
+.rank .nm small{color:var(--mut)}
+.rank .sb{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.rank .sb i{display:block;height:100%}
+.rank .sc{text-align:right;font:800 20px var(--hf)}
+.rank.main{background:color-mix(in srgb,var(--sun) 14%,transparent);border-radius:14px;padding-left:10px;padding-right:10px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fc{display:flex;flex-direction:column;gap:10px}
+.fc header{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+.fc h3{margin:2px 0 6px}
+.fc dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 12px;margin:0;font-size:14.5px}
+.fc dt{color:var(--mut)}
+.fc dd{margin:0}
+.fc .acts{margin-top:auto;padding-top:6px}
+.fc.main{border:2px solid var(--sun);box-shadow:0 8px 24px color-mix(in srgb,var(--sun) 25%,transparent)}
+details.ed summary{cursor:pointer;color:var(--blue);font-weight:600;min-height:36px;display:flex;align-items:center}
+.funnel{display:grid;gap:10px;margin-top:8px}
+.fn{display:grid;grid-template-columns:11em minmax(0,1fr);gap:12px;align-items:center}
+.fn>span{font-size:14px;font-weight:600;line-height:1.25}
+.fn>span small{display:block;font-weight:500;color:var(--mut)}
+.fn div{height:40px;border-radius:12px;display:flex;align-items:center;padding:0 12px;color:#fff;font:700 15px var(--hf);white-space:nowrap;min-width:fit-content;max-width:100%}
+.verdict{border-radius:18px;padding:18px;background:var(--navy);color:#fff;margin-top:16px}
+.verdict b.num{font-size:40px;color:var(--sun);line-height:1;display:block}
+.verdict p{opacity:.92}
+.range{display:grid;grid-template-columns:minmax(0,1fr) 4.5em;gap:12px;align-items:center}
+input[type=range]{padding:0;border:0;min-height:44px;accent-color:var(--btn);background:none}
+.tip{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.tip i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:800 15px var(--hf);font-style:normal;color:#fff}
+.factg{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:14px}
+.fact{border-radius:18px;padding:16px;background:radial-gradient(rgba(255,255,255,.08) 1.2px,transparent 1.3px) 0 0/20px 20px,linear-gradient(135deg,#132266,#1d3ca8);color:#fff}
+.fact b{display:block;font:800 28px/1.1 var(--hf);color:var(--sun)}
+.fact span{font-size:14px;opacity:.92}
+.fact a{color:#cfe0ff;font-size:12.5px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--btn)}
+.chk .tx{flex:1}
+.chk.on .tx b{text-decoration:line-through;color:var(--mut)}
+.chk .tx small{display:block;color:var(--mut);font-weight:500}
+.chk .due{flex:none}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px;margin-bottom:18px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.kpi b{display:block;font:800 30px/1.1 var(--hf);font-variant-numeric:tabular-nums;color:var(--blue)}
 .kpi span{font-size:14px;color:var(--mut)}
-.fig{position:relative;min-height:210px}
+.fig{position:relative;min-height:200px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.fig svg text{font:13px "Plus Jakarta Sans",system-ui,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--pan);stroke-width:4px}
-.empty{border:2px dashed var(--line);border-radius:12px;padding:20px;color:var(--mut)}
+.fig svg text{font:13px "Plus Jakarta Sans",system-ui,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--card);stroke-width:4px}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--mut);font-weight:600}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.g{color:var(--grn)}.r{color:var(--red)}
 .topic{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
 .topic .nm{font-weight:600}
 .rate{display:flex;gap:4px}
-.rate button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--mut);font:700 15px/1 inherit;cursor:pointer}
-.rate button.on{background:var(--btn);border-color:var(--btn);color:#fff}
+.rate button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--mut);font:700 15px/1 var(--hf);cursor:pointer}
+.rate button.on{background:var(--navy2);border-color:var(--navy2);color:#fff}
 .topic .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:13px;color:var(--mut)}
 .linkb{background:none;border:0;color:var(--blue);font:600 13px inherit;padding:8px 0;cursor:pointer;text-decoration:underline}
-.subhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.card{border-top:1px solid var(--line);padding:16px 0}
-.card .q{white-space:pre-wrap;margin:8px 0}
-details summary{cursor:pointer;color:var(--blue);font-weight:600;min-height:32px}
-details .a{white-space:pre-wrap;background:var(--pan);border-radius:8px;padding:10px 12px;margin-top:6px}
-.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.seg button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px inherit;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ecard{border-top:1px solid var(--line);padding:16px 0}
+.ecard:first-child{border-top:0;padding-top:0}
+.ecard .q{white-space:pre-wrap;margin:8px 0}
+details.ans summary{cursor:pointer;color:var(--blue);font-weight:600;min-height:32px}
+details.ans .a{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:6px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:99px;background:var(--soft);margin-bottom:10px}
+.seg button{min-height:38px;padding:0 14px;border-radius:99px;border:0;background:none;color:var(--ink);font:600 14px var(--hf);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--blue);box-shadow:0 2px 8px rgba(10,20,60,.12)}
 .cause{display:grid;grid-template-columns:10em minmax(0,1fr) 2em;gap:10px;align-items:center;padding:5px 0;font-size:14px}
 .cause .bar i{background:var(--blue)}
-.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-weight:500;font-size:16px;cursor:pointer}
-.chk input{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--btn)}
-.chk.on span{text-decoration:line-through;color:var(--mut)}
-.note{font-size:14px;color:var(--mut);border-left:3px solid var(--sun);padding-left:12px;margin:12px 0}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:12px;display:none;gap:14px;align-items:center;z-index:20;max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:14px;display:none;gap:14px;align-items:center;z-index:20;max-width:calc(100% - 32px)}
 .toast.on{display:flex}
-.toast button{background:none;border:1px solid currentColor;color:inherit;border-radius:8px;min-height:36px;padding:0 12px;font:600 14px inherit;cursor:pointer}
+.toast button{background:none;border:1px solid currentColor;color:inherit;border-radius:99px;min-height:36px;padding:0 14px;font:600 14px inherit;cursor:pointer}
+@media(max-width:1100px){.s7{grid-column:span 12}.s5,.s4{grid-column:span 6}.fgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .deck{min-height:380px;max-width:520px;width:100%}
+ .shell{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:0}
+ .side{position:sticky;top:0;z-index:6;display:flex;gap:6px;overflow-x:auto;background:var(--bg);padding:10px max(4vw,16px);margin:0 calc(-1*max(4vw,16px));border-bottom:1px solid var(--line)}
+ .side h6{display:none}
+ .side a{flex:none;border:1.5px solid var(--line);border-radius:99px;min-height:40px}
+ .g2,.g3{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){.s5,.s4{grid-column:span 12}}
 @media(max-width:600px){
- .count{text-align:left}
- .phs,.cells{gap:1px}
- .c{height:32px}
- .blk{grid-template-columns:4.3em minmax(0,1fr) 44px;gap:4px 12px}
- .blk time{font-size:20px}
+ .stats{gap:10px}
+ .stats span{font-size:13px}
+ .deck{min-height:400px}
+ .badge{display:none}
+ .strip{gap:1px}
+ .strip i{height:24px}
+ .ribbon div{font-size:0;padding:0}
+ .blk{grid-template-columns:4.2em minmax(0,1fr) 44px;gap:4px 10px}
+ .blk time{font-size:18px}
+ .gm,.gr{grid-template-columns:9.5em minmax(0,1fr)}
+ .gr>span{font-size:13px}
+ .rank{grid-template-columns:1.6em minmax(0,1fr) 3em}
+ .rank .sb{grid-column:2/4;grid-row:2}
+ .fc dl{grid-template-columns:minmax(0,1fr);gap:2px}
+ .fc dt{margin-top:6px}
+ .fn{grid-template-columns:minmax(0,1fr);gap:4px}
  .mt{grid-template-columns:2.8em minmax(0,1fr) 2.4em 5.6em;gap:8px}
  .cause{grid-template-columns:8em minmax(0,1fr) 2em}
  table{font-size:13px}
@@ -155,107 +266,199 @@ details .a{white-space:pre-wrap;background:var(--pan);border-radius:8px;padding:
  .stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}
  .stack td::before{content:attr(data-l);color:var(--mut);text-align:left}
 }
-@media(prefers-reduced-motion:no-preference){.c i{transition:height .4s ease}}
+@media(prefers-reduced-motion:no-preference){.strip u,.prog i,.fn div{transition:all .45s ease}.tcard{transition:transform .5s ease}.deck:hover .kpu{transform:rotate(1deg) translateY(-4px)}.deck:hover .scard{transform:rotate(-2deg) translateY(-4px)}}
 </style>
 </head>
 <body>
-<header class="band pad">
+<div class="flag" aria-hidden="true"></div>
+<header class="hero">
  <div class="wrap">
-  <div class="top">
-   <div>
-    <h1>Persiapan SKD CPNS 2026</h1>
-    <p class="sub">Tes: <b id="exd">2 Februari 2027</b> · jadwal BKN 2–21 Februari 2027 · fase sekarang: <b id="phn">Fondasi</b></p>
-    <span class="sync" id="sync">Menyimpan di perangkat ini</span>
+  <div>
+   <span class="eyebrow">SELEKSI CPNS T.A. 2026 · INSTANSI PUSAT</span>
+   <h1>Persiapan CPNS 2026, <mark>Lolos Bareng.</mark></h1>
+   <p class="lead">Satu tempat untuk jadwal resmi BKN, pilihan formasi jurusan <b id="heroMajor">Pekerjaan Sosial</b>, strategi pendaftaran, dan latihan SKD harian.</p>
+   <div class="stats">
+    <div class="hot"><b class="num" id="stReg">17</b><span id="stRegL">hari lagi pendaftaran ditutup</span></div>
+    <div><b class="num" id="stSkd">60</b><span>hari lagi menuju SKD</span></div>
+    <div><b class="num" id="stTo">0</b><span>try out tercatat</span></div>
    </div>
-   <div class="count"><b id="cd">60</b><span id="cdl">hari lagi menuju tes</span></div>
+   <span class="sync" id="sync">Menyimpan di perangkat ini</span>
   </div>
-  <div class="phs" id="phs" aria-hidden="true"></div>
-  <div class="cells" id="cells" role="img" aria-label="Kalender belajar sampai hari tes"></div>
-  <div class="legend"><span>Jam belajar tercatat (penuh = target harian)</span><span class="l2">Belum ada catatan</span><span class="l3">Hari tes</span></div>
+  <div class="deck" aria-hidden="true">
+   <span class="spark" style="right:2%;top:-6px">✦</span>
+   <div class="tcard kpu">
+    <div class="kh"><div class="logo">ASN</div><div><b>Kartu Pilihan Formasi</b><small id="kpuSub">Pilihan utama belum ditentukan</small></div></div>
+    <dl><dt>Instansi</dt><dd id="kpuIns">–</dd><dt>Jabatan</dt><dd id="kpuJab">–</dd><dt>Ijazah</dt><dd id="kpuIj">–</dd><dt>SKD</dt><dd id="kpuSkd">–</dd></dl>
+   </div>
+   <div class="tcard scard"><h4 id="scH">Skor try out terakhir</h4><div id="scB"></div></div>
+   <div class="badge"><i>✓</i><div><b id="bdgT">0/12 langkah pendaftaran</b><span id="bdgS">checklist pendaftaran</span></div></div>
+   <span class="spark" style="left:46%;bottom:4px;font-size:20px">✦</span>
+  </div>
  </div>
 </header>
 
-<nav class="tabs pad" aria-label="Bagian">
- <div class="wrap" id="tabs">
-  <a href="#hari-ini">Hari ini</a>
-  <a href="#jadwal">Jadwal</a>
+<div class="wrap shell">
+ <nav class="side" id="nav" aria-label="Menu">
+  <h6>Ringkasan</h6>
+  <a href="#beranda">Beranda</a>
+  <h6>Seleksi</h6>
+  <a href="#timeline">Timeline BKN</a>
+  <a href="#formasi">Formasi &amp; strategi</a>
+  <a href="#pendaftaran">Pendaftaran &amp; berkas<b id="regTab" hidden></b></a>
+  <h6>Belajar SKD</h6>
+  <a href="#jadwal">Jadwal belajar</a>
   <a href="#materi">Materi</a>
   <a href="#tryout">Try out</a>
   <a href="#kesalahan">Buku kesalahan<b id="dueTab" hidden></b></a>
-  <a href="#persiapan">Persiapan tes</a>
+  <h6>Lainnya</h6>
   <a href="#atur">Pengingat &amp; atur</a>
- </div>
-</nav>
+ </nav>
+ <main>
 
-<main class="pad"><div class="wrap">
-
-<section class="view" id="v-hari-ini">
- <div class="g2">
-  <div>
-   <div class="head"><div><h2 id="tdh">Hari ini</h2><p class="mut" id="tdm"></p></div><a class="btn sm" href="#jadwal">Lihat rencana penuh</a></div>
+<section class="view" id="v-beranda">
+ <div class="bento">
+  <div class="card s12">
+   <div class="vh" style="margin:0"><div><h2>Posisimu di seleksi</h2><p id="stageTxt"></p></div><a class="btn sm" href="#timeline">Lihat timeline lengkap</a></div>
+   <div class="ribbon" id="ribbon"></div>
+   <div class="gx" id="ribbonL"></div>
+  </div>
+  <div class="card s7">
+   <div class="vh" style="margin-bottom:4px"><div><h3 style="margin:0" id="tdh">Hari ini</h3><p class="mut" id="tdm" style="margin:2px 0 0"></p></div><span class="pill" id="tdHrs">0 jam</span></div>
    <div id="sched"></div>
-   <div class="pan" style="margin-top:16px">
-    <h3>Jam belajar hari ini</h3>
-    <div class="hrs"><div><span class="big" id="hrs">0 jam</span> <span class="mut">dari target <span id="hrt">6 jam</span></span></div>
-     <label style="width:13em"><span>Belajar tambahan (menit)</span><input id="extra" type="number" min="0" max="600" step="15" inputmode="numeric"></label></div>
-    <div class="prog"><i id="hrp" style="width:0"></i></div>
-    <p class="mut"><small>Centang sesi yang selesai. Jam terisi otomatis dan mengisi kotak hari ini di kalender atas.</small></p>
+   <div class="row" style="margin-top:12px;justify-content:space-between;align-items:flex-end">
+    <label style="width:15em"><span>Belajar tambahan hari ini (menit)</span><input id="extra" type="number" min="0" max="600" step="15" inputmode="numeric"></label>
+    <div style="flex:1;min-width:12em"><small class="mut">Jam belajar hari ini: <b id="hrs">0 jam</b> dari <span id="hrt">6 jam</span></small><div class="prog"><i id="hrp" style="width:0"></i></div></div>
    </div>
   </div>
-  <div class="stackv">
-   <div class="pan"><h3>Fokus topik hari ini</h3><ul class="plain" id="foc"></ul><p class="mut"><small>Dipilih dari topik TWK/TIU dengan level paling rendah. Nilai levelmu di tab <a href="#materi">Materi</a>.</small></p></div>
-   <div class="pan"><h3>Skor try out terakhir</h3><div id="lastTo"></div></div>
-   <div class="pan"><h3>Ulang soal salah: <span id="dueN">0</span> jatuh tempo</h3><ul class="plain" id="dueL"></ul><a class="btn sm" href="#kesalahan">Buka buku kesalahan</a></div>
+  <div class="s5 col">
+   <div class="card"><h3>Langkah berikutnya</h3><div id="nextL"></div></div>
+   <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Pendaftaran</h3><span class="pill p-bad" id="regPill"></span></div><div class="row" style="gap:16px;margin-top:12px;flex-wrap:nowrap"><div class="ring" id="regRing"><b id="regPct">0%</b></div><div style="flex:1"><p id="regTxt" style="margin:0"></p><a href="#pendaftaran">Buka checklist</a></div></div></div>
+  </div>
+  <div class="card s4"><h3>Fokus topik hari ini</h3><div id="foc"></div><p class="mut"><small>Dipilih dari level terendah di <a href="#materi">Materi</a>.</small></p></div>
+  <div class="card s4"><h3>Skor try out terakhir</h3><div id="lastTo"></div></div>
+  <div class="card s4"><h3>Pilihan formasi utama</h3><div id="mainF"></div></div>
+  <div class="card s12"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Kalender belajar menuju SKD</h3><small class="mut">Kotak terisi = jam belajar tercatat · kuning = hari tes</small></div><div class="strip" id="strip"></div></div>
+ </div>
+</section>
+
+<section class="view" id="v-timeline">
+ <div class="vh"><div><h2>Timeline resmi seleksi CPNS 2026</h2><p>Dari Surat Kepala BKN Nomor 7758/B-KS.04.01/SD/K/2026 tanggal 24 November 2026 (file <i>JADWAL CPNS T.A 2026.pdf</i> di folder Drive-mu). Garis merah menandai hari ini.</p></div></div>
+ <div class="card"><div class="scroll"><div class="gantt" id="gantt" style="min-width:640px"></div></div>
+  <div class="gx"><span style="--c:var(--navy2)">Tahap penting</span><span style="--c:color-mix(in srgb,var(--blue) 30%,transparent)">Tahap lain</span><span style="--c:var(--sun)">Sedang berjalan</span><span style="--c:color-mix(in srgb,var(--grn) 45%,transparent)">Sudah lewat</span></div></div>
+ <div class="g2" style="margin-top:20px">
+  <div class="card"><h3>Yang harus kamu lakukan di tiap tahap penting</h3><div id="actL"></div></div>
+  <div class="card"><h3>Semua tahap</h3><div class="scroll"><table class="stack" id="tlT"><thead><tr><th>Kegiatan</th><th>Tanggal</th><th>Status</th></tr></thead><tbody></tbody></table></div></div>
+ </div>
+</section>
+
+<section class="view" id="v-formasi">
+ <div class="vh"><div><h2>Formasi &amp; strategi pendaftaran</h2><p>Setiap pelamar hanya boleh memilih <b>1 instansi dan 1 jabatan</b>. Halaman ini membantu memilih yang paling realistis untuk ijazahmu.</p></div></div>
+ <div class="factg" id="facts"></div>
+ <div class="g2" style="margin-top:20px">
+  <div class="card">
+   <div class="row" style="justify-content:space-between"><h3 style="margin:0">Urutan prioritas</h3><small class="mut">Skor 0–100: kecocokan ijazah, kepastian data, keketatan, lokasi</small></div>
+   <div id="rankL" style="margin-top:8px"></div>
+   <div class="gx"><span style="--c:var(--navy2)">Kecocokan ijazah (40)</span><span style="--c:var(--teal)">Kepastian data (20)</span><span style="--c:var(--btn)">Keketatan (25)</span><span style="--c:var(--sun)">Lokasi diminati (15)</span></div>
+  </div>
+  <div class="card">
+   <h3>Profil pelamar</h3>
+   <div class="form">
+    <label class="full"><span>Nama jurusan persis seperti di ijazah</span><input id="pIj" list="ijL" maxlength="80"></label>
+    <datalist id="ijL"><option>D-IV Pekerjaan Sosial</option><option>S-1 Pekerjaan Sosial</option><option>S-1 Ilmu Kesejahteraan Sosial</option><option>S-1 Kesejahteraan Sosial</option><option>D-IV Ilmu Kesejahteraan Sosial</option></datalist>
+    <label><span>IPK</span><input id="pIpk" type="number" step="0.01" min="0" max="4" inputmode="decimal"></label>
+    <label><span>Provinsi domisili</span><input id="pProv" maxlength="40" placeholder="mis. Jawa Barat"></label>
+    <label class="full chk" style="border:0;padding:4px 0"><input type="checkbox" id="pCum"><span class="tx"><b>Lulusan cumlaude</b><small>Beberapa instansi membuka formasi khusus lulusan terbaik dengan pesaing lebih sedikit.</small></span></label>
+   </div>
+   <div id="ijWarn"></div>
+  </div>
+ </div>
+ <h3 style="margin:28px 0 12px;font-size:22px">Kandidat formasi</h3>
+ <div class="fgrid" id="fList"></div>
+ <details class="card" style="margin-top:18px"><summary style="cursor:pointer;font:600 17px var(--hf)">Tambah formasi yang kamu temukan di SSCASN</summary>
+  <form id="fAdd" style="margin-top:14px" novalidate><div class="form">
+   <label><span>Instansi</span><input id="aIns" maxlength="80"></label>
+   <label><span>Jabatan</span><input id="aJab" maxlength="100"></label>
+   <label class="full"><span>Jurusan diterima (pisahkan dengan |)</span><input id="aAcc" maxlength="400" placeholder="D-IV Pekerjaan Sosial | S-1 Kesejahteraan Sosial"></label>
+   <label><span>Lokasi penempatan</span><input id="aLok" maxlength="100"></label>
+   <label><span>Kuota jabatan</span><input id="aK" type="number" min="0" inputmode="numeric"></label>
+   <label><span>Formasi instansi</span><input id="aIf" type="number" min="0" inputmode="numeric"></label>
+   <label><span>Pelamar instansi</span><input id="aIp" type="number" min="0" inputmode="numeric"></label>
+  </div><p class="err" id="aE"></p><button class="btn go" type="submit">Tambah formasi</button></form>
+ </details>
+ <div class="g2" style="margin-top:28px" id="simBox">
+  <div class="card">
+   <h3>Simulasi persaingan</h3>
+   <p class="mut" style="margin-top:-4px">Lolos SKD = lolos passing grade, lalu masuk peringkat terbaik sampai 3× jumlah kebutuhan jabatan.</p>
+   <div class="form" style="margin-top:12px">
+    <label class="full"><span>Formasi</span><select id="smF"></select></label>
+    <label><span>Kuota jabatan (kursi)</span><input id="smK" type="number" min="1" inputmode="numeric"></label>
+    <label><span>Perkiraan pelamar jabatan</span><input id="smN" type="number" min="1" inputmode="numeric"></label>
+   </div>
+   <label style="margin-top:12px"><span>Lolos administrasi (%)</span><div class="range"><input type="range" id="smA" min="40" max="100" step="1"><b id="smAv">77%</b></div></label>
+   <label><span>Lolos passing grade SKD (%)</span><div class="range"><input type="range" id="smP" min="5" max="90" step="1"><b id="smPv">40%</b></div></label>
+   <p class="mut"><small>Angka awal lolos administrasi 77% berasal dari CPNS 2024 (3.035.723 peserta SKD dari ±3,96 juta pelamar). Persentase lolos passing grade adalah asumsi; ubah jika punya data jabatanmu. Pelamar jabatan diperkirakan dari rasio pelamar instansi dikali kuota.</small></p>
+  </div>
+  <div class="card">
+   <h3>Corong seleksi</h3>
+   <div class="funnel" id="funnel"></div>
+   <div class="verdict" id="verdict"></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:20px"><h3>Strategi yang menunjang kelolosan</h3><div id="tips"></div></div>
+ <details class="card" style="margin-top:18px"><summary style="cursor:pointer;font-weight:600">Sumber data dan tingkat kepastian</summary><div id="srcL" style="margin-top:10px"></div></details>
+</section>
+
+<section class="view" id="v-pendaftaran">
+ <div class="vh"><div><h2>Pendaftaran &amp; berkas</h2><p>Pendaftaran di SSCASN ditutup <b>21 Desember 2026</b>. Target tanggal di bawah dibuat supaya kamu submit lebih awal, sebelum server ramai.</p></div><span class="pill p-bad" id="regPill2"></span></div>
+ <div class="g2">
+  <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Checklist pendaftaran</h3><span class="pill p-ok" id="regCnt"></span></div><div class="prog"><i id="regBar"></i></div><div id="regL"></div></div>
+  <div class="col">
+   <div class="card"><h3>Menjelang SKD dan hari H</h3><div id="harL"></div></div>
+   <p class="note">Syarat dokumen (ukuran file, pas foto, surat lamaran, IPK minimal) berbeda tiap instansi. Selalu cocokkan dengan pengumuman resmi instansi pilihanmu di SSCASN.</p>
   </div>
  </div>
 </section>
 
 <section class="view" id="v-jadwal">
- <h2>Rencana sampai hari tes</h2>
- <p class="mut">Rencana dihitung mundur dari tanggal tesmu. Kalau tanggal tes berubah, ganti di tab Pengingat &amp; atur dan semua fase ikut bergeser.</p>
- <div class="scroll" style="margin-top:16px"><table class="stack" id="phT"><thead><tr><th>Fase</th><th>Tanggal</th><th>Fokus</th><th>Try out</th></tr></thead><tbody></tbody></table></div>
- <div class="g2" style="margin-top:32px">
-  <div><h3>Pola sesi harian (target <span id="jt">6 jam</span>)</h3><div id="tpl"></div></div>
-  <div class="pan"><h3>Aturan main</h3>
-   <ul class="plain">
-    <li><b>Hari try out</b>: sesi pagi diganti try out penuh, 110 soal dalam 100 menit, lalu langsung dibahas.</li>
-    <li><b>Minggu</b>: hari ringan, hanya sesi inti, ditutup evaluasi mingguan.</li>
-    <li><b>Setiap soal salah</b> masuk buku kesalahan dan diulang pada hari ke-1, 3, 7, dan 14.</li>
-    <li><b>Urutan saat tes</b>: kerjakan TKP dulu (tidak ada jawaban salah), lalu TWK, lalu TIU. Lewati soal yang lebih dari 1,5 menit.</li>
-    <li><b>Fase pemantapan</b>: tidak ada materi baru. Ulang ringkasan, buku kesalahan, dan jaga jam tidur.</li>
-   </ul>
+ <div class="vh"><div><h2>Rencana belajar sampai SKD</h2><p>Dihitung mundur dari tanggal tesmu. Kalau jadwal SKD-mu keluar (27 Jan – 1 Feb), ganti tanggalnya di Pengingat &amp; atur.</p></div></div>
+ <div class="card"><div class="scroll"><table class="stack" id="phT"><thead><tr><th>Fase</th><th>Tanggal</th><th>Fokus</th><th>Try out</th></tr></thead><tbody></tbody></table></div></div>
+ <div class="g2" style="margin-top:20px">
+  <div class="card"><h3>Pola sesi harian (target <span id="jt">6 jam</span>)</h3><div id="tpl"></div></div>
+  <div class="card"><h3>Aturan main</h3>
+   <div class="tip"><i style="background:var(--navy2)">TO</i><div><b>Hari try out</b><br><span class="mut">Sesi pagi diganti try out penuh 110 soal dalam 100 menit, lalu langsung dibahas.</span></div></div>
+   <div class="tip"><i style="background:var(--teal)">M</i><div><b>Minggu hari ringan</b><br><span class="mut">Hanya sesi inti, ditutup evaluasi mingguan.</span></div></div>
+   <div class="tip"><i style="background:var(--red)">✗</i><div><b>Setiap soal salah dicatat</b><br><span class="mut">Diulang pada hari ke-1, 3, 7, dan 14.</span></div></div>
+   <div class="tip"><i style="background:var(--btn)">1</i><div><b>Urutan saat tes</b><br><span class="mut">TKP dulu, lalu TWK, lalu TIU. Lewati soal yang makan lebih dari 1,5 menit.</span></div></div>
   </div>
  </div>
- <h3 style="margin-top:32px">14 hari ke depan</h3>
- <div class="scroll"><table class="stack" id="nextT"><thead><tr><th>Tanggal</th><th>Fase</th><th>Agenda utama</th><th class="n">Target</th></tr></thead><tbody></tbody></table></div>
+ <div class="card" style="margin-top:20px"><h3>14 hari ke depan</h3><div class="scroll"><table class="stack" id="nextT"><thead><tr><th>Tanggal</th><th>Fase</th><th>Agenda utama</th><th class="n">Target</th></tr></thead><tbody></tbody></table></div></div>
 </section>
 
 <section class="view" id="v-materi">
- <div class="head"><div><h2>Peta penguasaan materi</h2><p class="mut">Nilai setiap subtopik dari 1 (belum paham) sampai 5 (siap ujian). Fokus harian diambil dari level terendah.</p></div></div>
+ <div class="vh"><div><h2>Peta penguasaan materi</h2><p>Nilai setiap subtopik dari 1 (belum paham) sampai 5 (siap ujian). Fokus harian diambil dari level terendah.</p></div></div>
  <div class="g3" id="mat"></div>
 </section>
 
 <section class="view" id="v-tryout">
- <h2>Try out</h2>
- <p class="mut">Catat setiap TO, termasuk yang tidak selesai. Skor maksimal: TWK 150, TIU 175, TKP 225.</p>
+ <div class="vh"><div><h2>Try out</h2><p>Catat setiap TO, termasuk yang tidak selesai. Skor maksimal: TWK 150, TIU 175, TKP 225.</p></div></div>
  <div class="kpi" id="kpi"></div>
  <div class="g3" id="figs"></div>
- <div class="g2" style="margin-top:32px">
-  <div><h3>Riwayat</h3><div class="scroll"><table class="stack" id="toT"><thead><tr><th>Tanggal</th><th>Sumber</th><th class="n">TWK</th><th class="n">TIU</th><th class="n">TKP</th><th class="n">Total</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div></div>
-  <form class="pan" id="toF" novalidate>
+ <div class="g2" style="margin-top:20px">
+  <div class="card"><h3>Riwayat</h3><div class="scroll"><table class="stack" id="toT"><thead><tr><th>Tanggal</th><th>Sumber</th><th class="n">TWK</th><th class="n">TIU</th><th class="n">TKP</th><th class="n">Total</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div></div>
+  <form class="card" id="toF" novalidate>
    <h3>Catat try out baru</h3>
    <div class="form">
-    <label><span>Tanggal</span><input type="date" id="toD" required></label>
-    <label><span>Sumber / platform</span><input id="toS" placeholder="mis. TO gratis BKN, aplikasi X" maxlength="60"></label>
+    <label><span>Tanggal</span><input type="date" id="toD"></label>
+    <label><span>Sumber / platform</span><input id="toS" placeholder="mis. TO gratis" maxlength="60"></label>
     <label><span>TWK (0–150)</span><input type="number" id="toTwk" min="0" max="150" inputmode="numeric"></label>
     <label><span>TIU (0–175)</span><input type="number" id="toTiu" min="0" max="175" inputmode="numeric"></label>
     <label><span>TKP (0–225)</span><input type="number" id="toTkp" min="0" max="225" inputmode="numeric"></label>
     <label><span>Waktu dipakai (menit)</span><input type="number" id="toM" min="1" max="300" inputmode="numeric" placeholder="100"></label>
     <label><span>Status</span><select id="toFin"><option value="1">Selesai</option><option value="0">Tidak selesai</option></select></label>
-    <label class="full"><span>Catatan (topik yang paling banyak salah, kendala waktu)</span><textarea id="toN" maxlength="400"></textarea></label>
+    <label class="full"><span>Catatan</span><textarea id="toN" maxlength="400" placeholder="Topik yang paling banyak salah, kendala waktu"></textarea></label>
    </div>
    <p class="err" id="toE" role="alert"></p>
-   <button class="btn pri" type="submit">Simpan try out</button>
+   <button class="btn go" type="submit">Simpan try out</button>
   </form>
  </div>
 </section>
@@ -263,12 +466,12 @@ details .a{white-space:pre-wrap;background:var(--pan);border-radius:8px;padding:
 <section class="view" id="v-kesalahan">
  <div class="g2">
   <div>
-   <div class="head"><h2>Buku kesalahan</h2></div>
-   <div class="seg" id="eSeg"><button data-f="due" aria-pressed="true">Jatuh tempo</button><button data-f="all" aria-pressed="false">Semua aktif</button><button data-f="done" aria-pressed="false">Sudah dikuasai</button></div>
-   <div id="eL"></div>
+   <div class="vh"><div><h2>Buku kesalahan</h2><p>Soal yang salah muncul lagi pada hari ke-1, 3, 7, dan 14 sampai dikuasai.</p></div></div>
+   <div class="seg" id="eSeg"><button type="button" data-f="due" aria-pressed="true">Jatuh tempo</button><button type="button" data-f="all" aria-pressed="false">Semua aktif</button><button type="button" data-f="done" aria-pressed="false">Dikuasai</button></div>
+   <div class="card" id="eL"></div>
   </div>
-  <div class="stackv">
-   <form class="pan" id="eF" novalidate>
+  <div class="col">
+   <form class="card" id="eF" novalidate>
     <h3>Tambah soal salah</h3>
     <div class="form">
      <label><span>Subtes</span><select id="eS"><option value="twk">TWK</option><option value="tiu">TIU</option><option value="tkp">TKP</option></select></label>
@@ -278,33 +481,25 @@ details .a{white-space:pre-wrap;background:var(--pan);border-radius:8px;padding:
      <label class="full"><span>Kenapa salah?</span><select id="eC"></select></label>
     </div>
     <p class="err" id="eE" role="alert"></p>
-    <button class="btn pri" type="submit">Simpan ke buku kesalahan</button>
+    <button class="btn go" type="submit">Simpan ke buku kesalahan</button>
    </form>
-   <div class="pan"><h3>Penyebab salah terbanyak</h3><div id="eCs"></div></div>
+   <div class="card"><h3>Penyebab salah terbanyak</h3><div id="eCs"></div></div>
   </div>
  </div>
 </section>
 
-<section class="view" id="v-persiapan">
- <h2>Persiapan administrasi &amp; hari H</h2>
- <p class="note">Ketentuan resmi (dokumen, pakaian, jam datang) bisa berbeda tiap lokasi. Selalu cocokkan dengan pengumuman di SSCASN dan instansimu.</p>
- <div class="g2">
-  <div><h3>Sebelum hari tes</h3><div id="admL"></div></div>
-  <div class="pan"><h3>H-1 dan hari H</h3><div id="harL"></div></div>
- </div>
-</section>
-
 <section class="view" id="v-atur">
+ <div class="vh"><div><h2>Pengingat &amp; pengaturan</h2></div></div>
  <div class="g2">
-  <div class="stackv">
-   <div class="pan">
+  <div class="col">
+   <div class="card">
     <h3>Pengingat di HP atau laptop</h3>
-    <p>Unduh file kalender berisi sesi belajar harian, pengingat ulang soal setiap malam, hari try out, batas cek kartu ujian, dan hari tes. Buka filenya untuk dimasukkan ke Google Calendar, Kalender iPhone, atau Outlook; notifikasinya akan muncul walau halaman ini tertutup.</p>
-    <div class="row" style="margin-top:12px"><button class="btn pri" id="icsB" type="button">Unduh pengingat (.ics)</button><button class="btn" id="icsC" type="button">Salin isi file</button></div>
+    <p>Unduh satu file kalender berisi tenggat pendaftaran (pengingat H-7, H-3, H-1), semua tahap penting BKN, target berkas, sesi belajar harian, pengingat ulang soal, dan hari try out. Buka filenya di Google Calendar, Kalender iPhone, atau Outlook; notifikasinya tetap muncul walau halaman ini tertutup.</p>
+    <div class="row" style="margin-top:12px"><button class="btn go" id="icsB" type="button">Unduh pengingat (.ics)</button><button class="btn" id="icsC" type="button">Salin isi file</button></div>
     <p class="mut"><small>Kalau jadwal atau tanggal tes berubah, unduh ulang lalu hapus kalender lama agar tidak dobel.</small></p>
     <p class="err" id="icsE" role="status"></p>
    </div>
-   <div class="pan">
+   <div class="card">
     <h3>Cadangan data</h3>
     <p class="mut">Data tersimpan otomatis. Simpan cadangan sesekali, terutama sebelum ganti perangkat.</p>
     <div class="row" style="margin:10px 0"><button class="btn" id="bkD" type="button">Unduh cadangan (.json)</button><button class="btn" id="bkC" type="button">Salin data</button></div>
@@ -313,13 +508,14 @@ details .a{white-space:pre-wrap;background:var(--pan);border-radius:8px;padding:
     <p class="err" id="bkE" role="status"></p>
    </div>
   </div>
-  <form class="pan" id="setF">
-   <h3>Pengaturan</h3>
+  <form class="card" id="setF">
+   <h3>Pengaturan belajar</h3>
    <div class="form">
-    <label><span>Tanggal tes SKD-mu</span><input type="date" id="sD" min="2027-01-01" max="2027-03-31"></label>
+    <label><span>Tanggal SKD-mu</span><input type="date" id="sD" min="2027-02-02" max="2027-02-21"></label>
     <label><span>Target belajar per hari</span><select id="sH"><option value="4">±4,5 jam (sesi inti)</option><option value="6">6 jam</option><option value="8">±7,75 jam (penuh)</option></select></label>
     <label><span>Mulai belajar jam</span><select id="sT"></select></label>
    </div>
+   <p class="mut"><small>Rentang SKD resmi 2–21 Februari 2027. Sampai jadwalmu diumumkan, pakai 2 Februari sebagai patokan paling awal.</small></p>
    <h3 style="margin-top:20px">Passing grade</h3>
    <div class="form">
     <label><span>TWK</span><input type="number" id="pTwk" min="0" max="150" inputmode="numeric"></label>
@@ -332,7 +528,8 @@ details .a{white-space:pre-wrap;background:var(--pan);border-radius:8px;padding:
  </div>
 </section>
 
-</div></main>
+ </main>
+</div>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastU" type="button">Urungkan</button></div>
 
 <script>
@@ -349,7 +546,53 @@ const fmt=(s,o)=>pd(s).toLocaleDateString('id-ID',o||{day:'numeric',month:'short
 const hm=m=>pad(Math.floor(m/60)%24)+'.'+pad(m%60);
 const toM=t=>{const[a,b]=String(t).split(':').map(Number);return a*60+(b||0)};
 const jam=m=>(m/60).toLocaleString('id-ID',{maximumFractionDigits:1})+' jam';
+const nf=n=>Number(n).toLocaleString('id-ID',{maximumFractionDigits:1});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=v=>{if(v===''||v==null)return null;const n=+v;return Number.isFinite(n)?n:null};
+
+/* BKN timeline: Surat Kepala BKN 7758/B-KS.04.01/SD/K/2026 */
+const TL=[
+ ['Pengumuman seleksi','2026-11-25','2026-12-09'],
+ ['Pendaftaran seleksi','2026-11-27','2026-12-21',1,'Submit di SSCASN paling lambat 21 Des, idealnya 15 Des. Pastikan nomenklatur ijazah cocok sebelum memilih jabatan.'],
+ ['Seleksi administrasi','2026-11-27','2027-01-04'],
+ ['Pengumuman hasil administrasi','2027-01-05','2027-01-08',1,'Cek status MS/TMS di akun SSCASN. Jika TMS, baca alasannya dan siapkan bukti untuk sanggah.'],
+ ['Masa sanggah','2027-01-09','2027-01-11',1,'Ajukan sanggah hanya jika ada bukti dokumenmu sebenarnya memenuhi syarat.'],
+ ['Jawab sanggah','2027-01-09','2027-01-13'],
+ ['Pengumuman pasca sanggah','2027-01-14','2027-01-16'],
+ ['Pemetaan lokasi SKD','2027-01-17','2027-01-22'],
+ ['Penjadwalan SKD','2027-01-23','2027-01-26'],
+ ['Pengumuman peserta, waktu & tempat SKD','2027-01-27','2027-02-01',1,'Cetak kartu ujian, catat sesi dan lokasi, lalu ganti tanggal tes di Pengingat & atur.'],
+ ['Pelaksanaan SKD','2027-02-02','2027-02-21',1,'Datang lebih awal, bawa kartu ujian dan KTP asli. Kerjakan TKP dulu.'],
+ ['Pengolahan nilai SKD','2027-02-17','2027-02-28'],
+ ['Pengumuman hasil SKD','2027-03-01','2027-03-07',1,'Cek apakah kamu lolos passing grade dan masuk peringkat 3× kebutuhan jabatan.'],
+ ['Pemetaan titik lokasi SKB CAT','2027-03-16','2027-03-17'],
+ ['Pemilihan titik lokasi SKB oleh peserta','2027-03-18','2027-03-20',1,'Wajib memilih titik lokasi SKB di SSCASN. Jangan sampai terlewat.'],
+ ['Penjadwalan SKB CAT','2027-03-21','2027-03-23'],
+ ['Pengumuman peserta, waktu & tempat SKB','2027-03-24','2027-03-29'],
+ ['Pelaksanaan SKB CAT','2027-03-30','2027-04-06',1,'Materi SKB sesuai jabatan, misalnya kependudukan dan KB untuk Penyuluh KB, atau praktik pekerjaan sosial.'],
+ ['Pelaksanaan SKB non-CAT','2027-04-03','2027-04-12'],
+ ['Integrasi nilai SKD dan SKB','2027-04-13','2027-04-17'],
+ ['Pengumuman hasil akhir CPNS','2027-04-15','2027-04-20',1,'Cek kelulusan akhir. Masa sanggah 21–23 April.'],
+ ['Masa sanggah hasil akhir','2027-04-21','2027-04-23'],
+ ['Jawab sanggah','2027-04-21','2027-04-24'],
+ ['Pengolahan hasil sanggah','2027-04-25','2027-04-28'],
+ ['Pengumuman pasca sanggah','2027-04-29','2027-05-02'],
+ ['Pengisian DRH NIP CPNS','2027-05-03','2027-05-17',1,'Isi Daftar Riwayat Hidup untuk penetapan NIP sebelum 17 Mei.'],
+ ['Usul penetapan NIP CPNS','2027-05-08','2027-05-22']
+];
+const MACRO=[['Pendaftaran','2026-11-27','2026-12-21'],['Administrasi & sanggah','2026-12-22','2027-01-16'],['Menuju SKD','2027-01-17','2027-02-01'],['SKD','2027-02-02','2027-02-21'],['Hasil SKD & SKB','2027-02-22','2027-04-12'],['Hasil akhir & NIP','2027-04-13','2027-05-22']];
+const REG_END='2026-12-21';
+
+const SEED=[
+ {id:'bkkbn-pkb',ins:'Kemendukbangga / BKKBN',jab:'Penyuluh Keluarga Berencana Ahli Pertama',acc:['D-IV Ilmu Kesejahteraan Sosial','S-1 Ilmu Kesejahteraan Sosial'],st:'ok',lok:'Perwakilan BKKBN di provinsi (Aceh sampai Papua)',k:null,iF:1049,iP:1579,iD:'1 Des 2026',src:'Lampiran I Formasi Jabatan dan Kualifikasi Pendidikan (folder Drive)',note:'Daftar jurusannya sangat panjang (puluhan rumpun), jadi pesaing datang dari banyak jurusan. SKB biasanya seputar kependudukan, KB, dan ketahanan keluarga.'},
+ {id:'bkkbn-pkkb',ins:'Kemendukbangga / BKKBN',jab:'Penata Kependudukan dan Keluarga Berencana Ahli Pertama',acc:['S-1 Kesejahteraan Sosial','S-1 Kesejahteraan Sosial Umum'],st:'ok',lok:'Pusat dan beberapa perwakilan provinsi',k:null,iF:1049,iP:1579,iD:'1 Des 2026',src:'Lampiran I Formasi Jabatan dan Kualifikasi Pendidikan (folder Drive)',note:'Untuk jabatan ini hanya S-1 yang tertulis; D-IV Kesejahteraan Sosial dan Pekerjaan Sosial tidak tercantum.'},
+ {id:'bgn-ptk',ins:'Badan Gizi Nasional',jab:'Penelaah Teknis Kebijakan',acc:['S-1 Kesejahteraan Sosial'],st:'cek',lok:'Belum diketahui',k:null,iF:1618,iP:null,iD:'',src:'Berita/agregator: 1.329 formasi Penelaah Teknis Kebijakan; satu sumber menyebut S-1 Kesejahteraan Sosial, sumber lain tidak',note:'Formasi jabatan ini besar, tetapi kecocokan jurusannya belum pasti. Buka lampiran resmi BGN di SSCASN.'},
+ {id:'kemenkum',ins:'Kementerian Hukum',jab:'Jabatan belum diketahui',acc:['S-1 Kesejahteraan Sosial'],st:'cek',lok:'Belum diketahui',k:null,iF:1297,iP:59797,iD:'4 Des 2026',src:'Satu agregator menyebut S-1 Kesejahteraan Sosial; Kompas (4 Des 2026) mencatat 59.797 pendaftar untuk 1.297 formasi',note:'Termasuk instansi paling ketat sejauh ini. Ada formasi khusus lulusan terbaik (26).'},
+ {id:'kemenimipas-pk',ins:'Kementerian Imigrasi dan Pemasyarakatan',jab:'Pembimbing Kemasyarakatan Ahli Pertama',acc:['S-1 Psikologi','S-1 Sosiologi','S-1 Hukum'],st:'cek',lok:'UPT pemasyarakatan',k:585,iF:10629,iP:null,iD:'',src:'Berita: 585 formasi PK untuk Psikologi/Sosiologi/Hukum',note:'Jabatan ini dekat dengan pekerjaan sosial, tetapi berita tidak menyebut Kesejahteraan Sosial/Pekerjaan Sosial. Periksa lampiran resmi sebelum mencoret.'},
+ {id:'kemham',ins:'Kementerian Hak Asasi Manusia',jab:'Jabatan belum diketahui',acc:[],st:'cek',lok:'Belum diketahui',k:null,iF:1000,iP:null,iD:'',src:'Berita: ±1.000 formasi, rincian jurusan belum ditemukan',note:'Cek apakah ada jabatan penyuluh atau analis yang menerima rumpun sosial.'},
+ {id:'kemensos-peksos',ins:'Kementerian Sosial',jab:'Pekerja Sosial Ahli Pertama',acc:['D-IV Pekerjaan Sosial','S-1 Kesejahteraan Sosial'],st:'no',lok:'–',k:null,iF:null,iP:null,iD:'',src:'Kemensos tidak ada di daftar 24 instansi surat BKN 7758/2026; angka 97 formasi di agregator kemungkinan data tahun lalu',note:'Paling cocok dengan jurusanmu, tetapi kemungkinan tidak membuka CPNS 2026. Cek di SSCASN; jika memang tidak ada, pertimbangkan seleksi berikutnya.'}
+];
+const STL={ok:['Terkonfirmasi dokumen','p-ok'],cek:['Perlu dicek di SSCASN','p-warn'],no:['Kemungkinan tidak dibuka','p-bad']};
 
 const TOP={
  twk:['Pancasila: sejarah dan butir','UUD 1945 dan amandemen','NKRI dan wawasan nusantara','Bhinneka Tunggal Ika','Nasionalisme dan bela negara','Integritas','Sistem pemerintahan dan lembaga negara','Sejarah pergerakan nasional','Bahasa Indonesia (EYD, kalimat efektif)'],
@@ -360,9 +603,21 @@ const NAME={twk:'TWK',tiu:'TIU',tkp:'TKP'};
 const MAX={twk:150,tiu:175,tkp:225};
 const CAUSE=['Belum paham materi','Salah hitung','Kehabisan waktu','Terkecoh pilihan','Lupa hafalan'];
 const IV=[1,3,7,14];
-const ADM=['Cek ulang data dan status kelulusan administrasi di akun SSCASN','Pantau pengumuman jadwal dan lokasi tes di SSCASN dan situs instansi','Cetak Kartu Peserta Ujian (2 lembar) setelah diumumkan','Siapkan KTP asli (atau surat keterangan pengganti dari Dukcapil)','Baca tata tertib peserta SKD sampai selesai','Survei lokasi tes dan hitung waktu tempuh pada jam yang sama','Siapkan pakaian sesuai ketentuan (umumnya kemeja putih, bawahan gelap)','Coba simulasi CAT resmi BKN jika tersedia','Rencanakan transportasi cadangan'];
-const HARI=['H-1: baca ringkasan saja, tidak belajar materi baru','H-1: masukkan kartu ujian, KTP, dan alat tulis ke satu map','H-1: tidur paling lambat jam 21.30','Hari H: sarapan cukup dan bawa air minum','Hari H: datang paling lambat 60–90 menit sebelum sesi (cek ketentuan)','Hari H: kerjakan TKP dulu, lalu TWK, lalu TIU','Hari H: pantau sisa waktu tiap 25 menit','Setelah SKD: catat skor dan mulai persiapan SKB sesuai formasi'];
-
+const REG=[
+ ['r1','Buat akun SSCASN dengan NIK dan nomor KK','2026-12-06','Di sscasn.bkn.go.id; pastikan data Dukcapil cocok.'],
+ ['r2','Cocokkan nama jurusan di ijazah dengan formasi incaran','2026-12-07','Harus persis sama. Jika berbeda, tanyakan ke helpdesk instansi.'],
+ ['r3','Baca pengumuman resmi instansi pilihan sampai habis','2026-12-08','IPK minimal, usia, akreditasi, dokumen tambahan.'],
+ ['r4','Pas foto latar merah sesuai ketentuan','2026-12-10','Ukuran file dan format sesuai SSCASN.'],
+ ['r5','Scan KTP, ijazah asli, dan transkrip nilai','2026-12-10','Dari dokumen asli, bukan fotokopi.'],
+ ['r6','Swafoto dan tanda tangan digital jika diminta','2026-12-11',''],
+ ['r7','Surat lamaran dan surat pernyataan sesuai format instansi','2026-12-12','Tiap instansi punya format sendiri; jangan pakai format umum.'],
+ ['r8','Cek sertifikat akreditasi prodi/PT jika disyaratkan','2026-12-12',''],
+ ['r9','Putuskan 1 instansi dan 1 jabatan final','2026-12-13','Gunakan menu Formasi & strategi.'],
+ ['r10','Periksa ulang seluruh isian, lalu submit','2026-12-15','Data tidak bisa diubah setelah submit.'],
+ ['r11','Unduh Kartu Informasi Akun dan resume pendaftaran','2026-12-15','Simpan di HP dan cetak.'],
+ ['r12','Pantau pengumuman hasil administrasi','2027-01-05','5–8 Januari 2027.']
+];
+const HARI=[['h1','Cetak Kartu Peserta Ujian setelah diumumkan (27 Jan – 1 Feb)'],['h2','Survei lokasi tes dan hitung waktu tempuh'],['h3','Siapkan pakaian sesuai ketentuan peserta'],['h4','H-1: baca ringkasan saja, tidak belajar materi baru'],['h5','H-1: masukkan kartu ujian dan KTP asli ke satu map'],['h6','H-1: tidur paling lambat jam 21.30'],['h7','Hari H: datang 60–90 menit lebih awal (cek ketentuan)'],['h8','Hari H: TKP dulu, lalu TWK, lalu TIU; pantau waktu tiap 25 menit']];
 const B=[
  {o:0,m:90,tier:4,t:'Materi baru',d:f=>'Pelajari '+f[0]+'. Tulis ringkasan satu halaman.'},
  {o:105,m:75,tier:4,t:'Latihan soal berwaktu',d:f=>'25 soal '+f[0]+', target sekitar 1 menit per soal.'},
@@ -374,16 +629,17 @@ const B=[
  {o:765,m:45,tier:8,t:'Ulang buku kesalahan',d:()=>'Kerjakan ulang soal yang jatuh tempo tanpa melihat kunci.'}
 ];
 const PHI=[
- {n:'Fondasi',f:'Try out diagnostik, lalu pelajari semua subtopik sekali. Prioritas TIU numerik dan hafalan TWK.',to:'1x seminggu (Sabtu)'},
- {n:'Penguatan',f:'Latihan soal per topik terlemah dengan batas waktu. Buku kesalahan mulai jadi bahan utama.',to:'2x seminggu (Rabu, Sabtu)'},
+ {n:'Fondasi',f:'Try out diagnostik, lalu pelajari semua subtopik sekali. Prioritas TIU numerik dan hafalan TWK. Selesaikan pendaftaran di sela-sela.',to:'1x seminggu (Sabtu)'},
+ {n:'Penguatan',f:'Latihan soal per topik terlemah dengan batas waktu. Buku kesalahan jadi bahan utama.',to:'2x seminggu (Rabu, Sabtu)'},
  {n:'Simulasi',f:'Simulasi penuh 100 menit, latih urutan pengerjaan dan manajemen waktu.',to:'4x seminggu (Sen, Rab, Jum, Sab)'},
  {n:'Pemantapan',f:'Tanpa materi baru. Ulang ringkasan dan buku kesalahan, jaga tidur, siapkan dokumen.',to:'2 TO ringan (H-6, H-4)'}
 ];
 
 const KEY='cpns-skd-v1';
-const def=()=>({examDate:'2027-02-02',hours:6,start:'07:30',pg:{twk:65,tiu:80,tkp:166},conf:{},last:{},tos:[],errs:[],ticks:{},extra:{},adm:{},startDate:today(),upd:0});
+const def=()=>({examDate:'2027-02-02',hours:6,start:'07:30',pg:{twk:65,tiu:80,tkp:166},conf:{},last:{},tos:[],errs:[],ticks:{},extra:{},adm:{},startDate:today(),upd:0,fm:JSON.parse(JSON.stringify(SEED)),reg:{},pref:{ij:'D-IV Pekerjaan Sosial',ipk:'',prov:'',cum:false,main:null},fav:{},sim:{f:'bkkbn-pkb',k:'',n:'',a:77,p:40}});
 let S=def();
-try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object')S=Object.assign(def(),r)}catch(e){}
+function load(r){const d=def();const o=Object.assign(d,r);o.pref=Object.assign(def().pref,r.pref||{});o.sim=Object.assign(def().sim,r.sim||{});if(!Array.isArray(o.fm))o.fm=def().fm;return o}
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object')S=load(r)}catch(e){}
 
 function phase(d){const n=diff(d,S.examDate);if(n<0)return'Masa tes';if(n===0)return'Hari tes';if(n<=6)return'Pemantapan';if(n<=22)return'Simulasi';if(n<=43)return'Penguatan';return'Fondasi'}
 const TOD={Fondasi:[6],Penguatan:[3,6],Simulasi:[1,3,5,6]};
@@ -396,7 +652,7 @@ function plan(d){
  if(n===1)return[{i:0,o:0,m:60,t:'Persiapan H-1',d:'Baca ringkasan saja. Siapkan kartu ujian dan KTP, cek rute, tidur cepat.'}];
  const tier=sun&&!to?4:+S.hours;
  return B.map((b,i)=>({i,o:b.o,m:b.m,tier:b.tier,t:b.t,d:b.d(f)})).filter(b=>b.tier<=tier).map(b=>{
-  if(to&&b.i===0)return{...b,m:100,t:!S.tos.length&&d===today()?'Try out diagnostik':'Try out SKD penuh',d:'110 soal dalam 100 menit tanpa jeda. Catat skornya di tab Try out, selesai atau tidak.'};
+  if(to&&b.i===0)return{...b,m:100,t:!S.tos.length&&d===today()?'Try out diagnostik':'Try out SKD penuh',d:'110 soal dalam 100 menit tanpa jeda. Catat skornya di menu Try out, selesai atau tidak.'};
   if(to&&b.i===1)return{...b,o:115,t:'Bahas try out',d:'Bahas semua soal yang salah dan ragu, masukkan ke buku kesalahan.'};
   if(p==='Pemantapan'&&b.i===0)return{...b,t:'Ulang ringkasan',d:'Baca ulang ringkasan '+f[0]+'. Tidak ada materi baru.'};
   if(sun&&b.i===6)return{...b,t:'Evaluasi mingguan',d:'Bandingkan skor try out minggu ini dan perbarui level materi.'};
@@ -410,12 +666,28 @@ const pass=t=>['twk','tiu','tkp'].every(s=>(+t[s]||0)>=S.pg[s]);
 const sortedTO=()=>[...S.tos].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
 const due=()=>S.errs.filter(e=>e.st<4&&e.nx<=today()).sort((a,b)=>a.nx<b.nx?-1:1);
 const tName=id=>{const s=id.slice(0,3);return(TOP[s]||[])[+id.slice(3)]||id};
+const avg3=()=>{const l=sortedTO().slice(-3);return l.length?Math.round(l.reduce((s,x)=>s+tot(x),0)/l.length):null};
 
-/* ---------- storage ---------- */
+const norm=s=>String(s||'').toUpperCase().replace(/\(.*?\)/g,'').replace(/\bS1\b/g,'S-1').replace(/\bD4\b|\bDIV\b/g,'D-IV').replace(/[^A-Z0-9-]/g,' ').replace(/\s+/g,' ').trim();
+function match(f){
+ const ij=norm(S.pref.ij);if(!f.acc.length)return['?','Jurusan belum diketahui',10,'p-info'];
+ if(ij&&f.acc.some(a=>norm(a)===ij))return['=','Ijazah cocok persis',40,'p-ok'];
+ if(f.acc.some(a=>/KESEJAHTERAAN SOSIAL|PEKERJAAN SOSIAL/.test(norm(a))))return['~','Rumpun sama, nama berbeda',15,'p-warn'];
+ return['x','Jurusan tidak tercantum',0,'p-bad'];
+}
+const ratio=f=>f.iF&&f.iP!=null?f.iP/f.iF:null;
+function score(f){
+ const m=match(f)[2],st={ok:20,cek:8,no:0}[f.st]??8,r=ratio(f);
+ const kt=r==null?10:r<=2?25:r<=5?20:r<=15?12:r<=30?6:2,lk=S.fav[f.id]?15:0;
+ return{m,st,kt,lk,t:m+st+kt+lk};
+}
+const ranked=()=>S.fm.map(f=>({f,s:score(f)})).sort((a,b)=>b.s.t-a.s.t);
+const mainF=()=>S.fm.find(f=>f.id===S.pref.main)||null;
+
 let ref=null,saveT=0,writing=false,again=false;
 function setSync(t){$('#sync').textContent=t}
 function save(){S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(ref){clearTimeout(saveT);saveT=setTimeout(push,900)}}
-async function push(){if(!ref)return;if(writing){again=true;return}writing=true;try{await ref.set({s:JSON.parse(JSON.stringify(S))});setSync('Tersimpan di akunmu · '+hm(new Date().getHours()*60+new Date().getMinutes()))}catch(e){setSync(e&&e.code==='quota_exceeded'?'Penyimpanan akun penuh, data tetap ada di perangkat ini':'Gagal menyimpan ke akun, data tetap ada di perangkat ini')}writing=false;if(again){again=false;push()}}
+async function push(){if(!ref)return;if(writing){again=true;return}writing=true;try{await ref.set({s:JSON.parse(JSON.stringify(S))});const n=new Date();setSync('Tersimpan di akunmu · '+hm(n.getHours()*60+n.getMinutes()))}catch(e){setSync(e&&e.code==='quota_exceeded'?'Penyimpanan akun penuh, data tetap di perangkat ini':'Gagal menyimpan ke akun, data tetap di perangkat ini')}writing=false;if(again){again=false;push()}}
 (async()=>{
  try{
   if(!window.claude||!window.claude.use){setSync('Menyimpan di perangkat ini saja');return}
@@ -427,78 +699,190 @@ async function push(){if(!ref)return;if(writing){again=true;return}writing=true;
   const tm=setTimeout(()=>setSync('Akun belum terhubung, menyimpan di perangkat ini'),10000);
   const snap=await r.get();clearTimeout(tm);ref=r;
   const d=snap.exists?snap.data():null;
-  if(d&&d.s&&typeof d.s==='object'&&(+d.s.upd||0)>(+S.upd||0)){S=Object.assign(def(),JSON.parse(JSON.stringify(d.s)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+  if(d&&d.s&&typeof d.s==='object'&&(+d.s.upd||0)>(+S.upd||0)){S=load(JSON.parse(JSON.stringify(d.s)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
   else if(S.upd&&(!d||!d.s||(+S.upd||0)>(+d.s.upd||0)))push();
   setSync('Tersimpan di akunmu, bisa dibuka dari perangkat lain');
  }catch(e){setSync('Menyimpan di perangkat ini saja')}
 })();
 
-/* ---------- header strip ---------- */
-function rHead(){
- const t=today(),n=diff(t,S.examDate);
- $('#cd').textContent=Math.max(0,n);
- $('#cdl').textContent=n>0?'hari lagi menuju tes':n===0?'Hari ini tes. Kamu siap.':'Masa tes sedang berjalan';
- $('#exd').textContent=fmt(S.examDate,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
- $('#phn').textContent=phase(t);
- let st=S.startDate<=t?S.startDate:t;if(diff(st,S.examDate)<1)st=addD(S.examDate,-1);
- const N=Math.min(160,diff(st,S.examDate)+1),days=[];
- for(let i=0;i<N;i++)days.push(addD(st,i));
- const cols='repeat('+N+',minmax(0,1fr))';
- $('#cells').style.gridTemplateColumns=cols;$('#phs').style.gridTemplateColumns=cols;
- const groups=[];days.forEach(d=>{const p=phase(d);const g=groups[groups.length-1];if(g&&g.p===p)g.k++;else groups.push({p,k:1,d})});
- $('#phs').innerHTML=groups.map(g=>`<div class="ph ${g.p===phase(t)?'now':''}" style="grid-column:span ${g.k}" title="${esc(g.p)}">${g.k>=4?esc(g.p):''}</div>`).join('');
- $('#cells').innerHTML=days.map(d=>{const ex=d===S.examDate,tg=target(d)||1,fr=Math.min(1,mins(d)/tg);return`<div class="c ${d===t?'today':''} ${ex?'exam':''}" title="${esc(fmt(d,{weekday:'short',day:'numeric',month:'short'}))}${ex?' · hari tes':' · '+jam(mins(d))}"><i style="height:${ex?0:Math.round(fr*100)}%"></i></div>`}).join('');
+const regDone=()=>REG.filter(r=>S.reg[r[0]]).length;
+function rHero(){
+ const t=today(),nr=diff(t,REG_END),ns=diff(t,S.examDate);
+ $('#stReg').textContent=nr>=0?nr:'–';$('#stRegL').textContent=nr>0?'hari lagi pendaftaran ditutup':nr===0?'hari terakhir pendaftaran!':'pendaftaran sudah ditutup';
+ $('#stSkd').textContent=Math.max(0,ns);$('#stTo').textContent=S.tos.length;
+ $('#heroMajor').textContent=S.pref.ij||'Pekerjaan Sosial';
+ const m=mainF();
+ $('#kpuSub').textContent=m?'Pilihan utama':'Pilihan utama belum ditentukan';
+ $('#kpuIns').textContent=m?m.ins:'Pilih di Formasi & strategi';$('#kpuJab').textContent=m?m.jab:'–';
+ $('#kpuIj').textContent=S.pref.ij||'–';$('#kpuSkd').textContent=fmt(S.examDate,{day:'numeric',month:'long',year:'numeric'});
+ const lt=sortedTO().slice(-1)[0];
+ $('#scH').textContent=lt?'Try out '+fmt(lt.d):'Skor vs passing grade';
+ $('#scB').innerHTML=['twk','tiu','tkp'].map(s=>{const v=lt?+lt[s]||0:0;return`<div class="mini"><span>${NAME[s]}</span><i><u class="${v>=S.pg[s]?'ok':''}" style="width:${v/MAX[s]*100}%"></u></i><b>${lt?v:'–'}</b></div>`}).join('')+(lt?'':'<small style="color:#596181">Belum ada try out</small>');
+ const rd=regDone();$('#bdgT').textContent=rd+'/'+REG.length+' langkah pendaftaran';$('#bdgS').textContent=rd===REG.length?'semua beres':'tenggat '+fmt(REG_END,{day:'numeric',month:'long'});
 }
 
-/* ---------- hari ini ---------- */
 function meters(to){
- if(!to)return'<p class="mut">Belum ada try out tercatat. Mulai dengan try out diagnostik hari ini, walau tidak selesai, lalu catat skornya di tab <a href="#tryout">Try out</a>.</p>';
- return`<p class="mut"><small>${esc(fmt(to.d,{day:'numeric',month:'long'}))}${to.src?' · '+esc(to.src):''}</small></p>`+['twk','tiu','tkp'].map(s=>{const v=+to[s]||0,ok=v>=S.pg[s];return`<div class="mt ${ok?'ok':''}"><span>${NAME[s]}</span><div class="bar" title="Garis = passing grade ${S.pg[s]}"><i style="width:${Math.min(100,v/MAX[s]*100)}%"></i><u style="left:${S.pg[s]/MAX[s]*100}%"></u></div><b>${v}</b><small>${ok?'lolos PG':'kurang '+(S.pg[s]-v)}</small></div>`}).join('')+`<p style="margin-top:8px">Total <b>${tot(to)}</b> dari 550 · ${pass(to)?'<b class="g">memenuhi semua passing grade</b>':'<b class="r">belum memenuhi passing grade</b>'}</p>`;
+ if(!to)return'<p class="mut">Belum ada try out tercatat. Mulai dengan try out diagnostik, walau tidak selesai, lalu catat skornya di <a href="#tryout">Try out</a>.</p>';
+ return['twk','tiu','tkp'].map(s=>{const v=+to[s]||0,ok=v>=S.pg[s];return`<div class="mt ${ok?'ok':''}"><span>${NAME[s]}</span><div class="bar" title="Garis = passing grade ${S.pg[s]}"><i style="width:${Math.min(100,v/MAX[s]*100)}%"></i><u style="left:${S.pg[s]/MAX[s]*100}%"></u></div><b>${v}</b><small>${ok?'lolos PG':'kurang '+(S.pg[s]-v)}</small></div>`}).join('')+`<p style="margin-top:8px">Total <b>${tot(to)}</b>/550 · ${pass(to)?'<b class="g">memenuhi passing grade</b>':'<b class="r">belum memenuhi</b>'}</p>`;
 }
-function rToday(){
- const t=today(),p=plan(t),tk=tks(t),st=toM(S.start),sun=pd(t).getDay()===0;
- $('#tdh').textContent=fmt(t,{weekday:'long',day:'numeric',month:'long'});
+function rBeranda(){
+ const t=today();
+ const w=MACRO.map(m=>Math.max(8,diff(m[1],m[2])+1)),tw=w.reduce((a,b)=>a+b,0);
+ $('#ribbon').style.gridTemplateColumns=w.map(x=>'minmax(0,'+x+'fr)').join(' ');
+ let acc=0,you=t<MACRO[0][1]?0:1;
+ MACRO.forEach((m,i)=>{if(t>=m[1]&&t<=m[2])you=(acc+(diff(m[1],t)+.5)/(diff(m[1],m[2])+1)*w[i])/tw;acc+=w[i]});
+ $('#ribbon').innerHTML=MACRO.map(m=>`<div class="${m[2]<t?'done':t>=m[1]&&t<=m[2]?'now':''}" title="${esc(m[0])}: ${esc(fmt(m[1]))} – ${esc(fmt(m[2]))}">${esc(m[0])}</div>`).join('')+`<span class="you" style="left:calc(${(you*100).toFixed(2)}% - 2px)" title="Hari ini"></span>`;
+ $('#ribbonL').innerHTML=MACRO.map(m=>`<span style="--c:${m[2]<t?'color-mix(in srgb,var(--grn) 45%,transparent)':t>=m[1]&&t<=m[2]?'var(--navy2)':'var(--soft)'}">${esc(m[0])}: ${esc(fmt(m[1]))} – ${esc(fmt(m[2]))}</span>`).join('');
+ const cs=TL.filter(x=>x[1]<=t&&x[2]>=t);
+ $('#stageTxt').textContent=cs.length?'Sedang berjalan: '+cs.map(x=>x[0]+' (s.d. '+fmt(x[2])+')').join(', ')+'.':'Tidak ada tahap resmi yang berjalan hari ini.';
+ const up=TL.filter(x=>x[3]&&x[2]>=t).slice(0,3);
+ $('#nextL').innerHTML=up.map(x=>{const st=x[1]<=t;const d=st?x[2]:x[1];const n=diff(t,d);return`<div class="next key"><div class="d"><b>${pd(d).getDate()}</b><span>${esc(fmt(d,{month:'short'}))}</span></div><div><b>${esc(x[0])}</b> <span class="pill ${st?'p-bad':'p-info'}">${st?(n?'berakhir '+n+' hari lagi':'berakhir hari ini'):'mulai '+n+' hari lagi'}</span><p class="mut" style="font-size:14.5px">${esc(x[4]||'')}</p></div></div>`}).join('')||'<p class="mut">Semua tahap sudah lewat.</p>';
+ const rd=regDone(),pc=Math.round(rd/REG.length*100),nr=diff(t,REG_END);
+ $('#regRing').style.setProperty('--v',pc);$('#regPct').textContent=pc+'%';
+ const nxt=REG.find(r=>!S.reg[r[0]]);
+ $('#regTxt').innerHTML=nxt?'Berikutnya: <b>'+esc(nxt[1])+'</b>'+(nxt[2]<t?' <span class="pill p-bad">lewat target</span>':' <span class="pill p-info">target '+esc(fmt(nxt[2]))+'</span>'):'<b class="g">Semua langkah selesai.</b>';
+ ['#regPill','#regPill2'].forEach(id=>{const el=$(id);el.textContent=nr>0?'Tutup '+nr+' hari lagi':nr===0?'Hari terakhir!':'Pendaftaran ditutup';el.className='pill '+(nr<=7?'p-bad':'p-warn')});
+ const od=REG.filter(r=>!S.reg[r[0]]&&r[2]<t).length;$('#regTab').hidden=!od;$('#regTab').textContent=od;
+ const p=plan(t),tk=tks(t),st=toM(S.start),sun=pd(t).getDay()===0;
+ $('#tdh').textContent='Belajar hari ini · '+fmt(t,{weekday:'long',day:'numeric',month:'long'});
  $('#tdm').textContent='Fase '+phase(t)+(isTO(t)?' · hari try out':'')+(sun&&!isTO(t)?' · hari ringan':'');
- $('#sched').innerHTML=p.length?p.map(b=>{const on=tk[b.i]!=null;return`<div class="blk ${on?'done':''}"><time>${hm(st+b.o)}<small>${b.m} menit</small></time><div class="bt"><b>${esc(b.t)}</b><p>${esc(b.d)}</p></div><button class="tick" type="button" data-tick="${b.i}" data-m="${b.m}" aria-pressed="${on}" aria-label="Tandai selesai: ${esc(b.t)}">✓</button></div>`}).join(''):'<p class="empty">Tidak ada sesi belajar hari ini. Fokus pada tesmu dan cek tab Persiapan tes.</p>';
+ $('#sched').innerHTML=p.length?p.map(b=>{const on=tk[b.i]!=null;return`<div class="blk ${on?'done':''}"><time>${hm(st+b.o)}<small>${b.m} menit</small></time><div class="bt"><b>${esc(b.t)}</b><p>${esc(b.d)}</p></div><button class="tick" type="button" data-tick="${b.i}" data-m="${b.m}" aria-pressed="${on}" aria-label="Tandai selesai: ${esc(b.t)}">✓</button></div>`}).join(''):'<p class="empty">Tidak ada sesi belajar hari ini.</p>';
  const m=mins(t),tg=target(t);
- $('#hrs').textContent=jam(m);$('#hrt').textContent=jam(tg);
+ $('#hrs').textContent=jam(m);$('#hrt').textContent=jam(tg);$('#tdHrs').textContent=jam(m)+' / '+jam(tg);
  $('#hrp').style.width=(tg?Math.min(100,m/tg*100):0)+'%';
  if(document.activeElement!==$('#extra'))$('#extra').value=S.extra[t]||'';
- $('#foc').innerHTML=focus().map(x=>`<li><b>${esc(x.name)}</b> <span class="pill">${NAME[x.s]}</span><br><small class="mut">${x.c?'Level '+x.c+' dari 5':'Belum dinilai'}${x.l?' · terakhir dipelajari '+esc(fmt(x.l)):''}</small></li>`).join('');
+ $('#foc').innerHTML=focus().map(x=>`<div class="next" style="border:0;padding:6px 0"><span class="pill">${NAME[x.s]}</span><div><b>${esc(x.name)}</b><br><small class="mut">${x.c?'Level '+x.c+' dari 5':'Belum dinilai'}${x.l?' · terakhir '+esc(fmt(x.l)):''}</small></div></div>`).join('');
  const ts=sortedTO();$('#lastTo').innerHTML=meters(ts[ts.length-1]);
- const du=due();$('#dueN').textContent=du.length;
- $('#dueL').innerHTML=du.length?du.slice(0,4).map(e=>`<li>${esc(tName(e.t))} <span class="pill">${NAME[e.s]}</span></li>`).join(''):'<li class="mut">Tidak ada yang jatuh tempo. Soal salah yang kamu catat akan muncul di sini sesuai jadwal ulang.</li>';
+ const mf=mainF();
+ if(mf){const mt=match(mf),sc=score(mf).t;$('#mainF').innerHTML=`<div class="row" style="gap:14px;align-items:flex-start;flex-wrap:nowrap"><div class="ring" style="--v:${sc}"><b>${sc}</b></div><div style="flex:1"><small class="mut">${esc(mf.ins)}</small><br><b>${esc(mf.jab)}</b><div class="row" style="margin-top:6px"><span class="pill ${mt[3]}">${esc(mt[1])}</span><span class="pill ${STL[mf.st]?STL[mf.st][1]:''}">${STL[mf.st]?STL[mf.st][0]:''}</span></div></div></div>`}
+ else $('#mainF').innerHTML='<p class="mut">Belum ada. Bandingkan kandidat di <a href="#formasi">Formasi &amp; strategi</a>, lalu jadikan satu sebagai pilihan utama.</p>';
+ let s0=S.startDate<=t?S.startDate:t;if(diff(s0,S.examDate)<1)s0=addD(S.examDate,-1);
+ const N=Math.min(160,diff(s0,S.examDate)+1),days=[];for(let i=0;i<N;i++)days.push(addD(s0,i));
+ $('#strip').style.gridTemplateColumns='repeat('+N+',minmax(0,1fr))';
+ $('#strip').innerHTML=days.map(d=>{const ex=d===S.examDate,fr=Math.min(1,mins(d)/(target(d)||1));return`<i class="${d===t?'t':''} ${ex?'x':''}" title="${esc(fmt(d,{weekday:'short',day:'numeric',month:'short'}))}${ex?' · hari tes':' · '+jam(mins(d))}"><u style="height:${ex?0:Math.round(fr*100)}%"></u></i>`}).join('');
 }
 
-/* ---------- jadwal ---------- */
+function rTimeline(){
+ const t=today(),a=TL[0][1],z=TL[TL.length-1][2],span=diff(a,z)+1,x=d=>Math.max(0,Math.min(100,diff(a,d)/span*100));
+ const months=[];let m=new Date(pd(a).getFullYear(),pd(a).getMonth()+1,1);while(ymd(m)<=z){months.push(ymd(m));m=new Date(m.getFullYear(),m.getMonth()+1,1)}
+ const tl=t>=a&&t<=z?`<em style="left:${x(t)}%"></em>`:'';
+ $('#gantt').innerHTML=`<div class="gm"><span></span><div>${months.map(d=>`<span style="left:${x(d)}%">${esc(fmt(d,{month:'short',year:'2-digit'}))}</span>`).join('')}</div></div>`+TL.map(r=>{const cl=(r[3]?'key ':'')+(r[2]<t?'past':r[1]<=t?'now':'');return`<div class="gr ${cl}"><span>${esc(r[0])}</span><div class="gt"><i style="left:${x(r[1])}%;width:${Math.max(.8,(diff(r[1],r[2])+1)/span*100)}%" title="${esc(fmt(r[1]))} – ${esc(fmt(r[2]))}"></i>${tl}</div></div>`}).join('');
+ $('#actL').innerHTML=TL.filter(r=>r[3]).map(r=>{const st=r[2]<t?['Selesai','p-ok']:r[1]<=t?['Berjalan','p-warn']:['Mendatang','p-info'];return`<div class="next ${r[2]>=t?'key':''}"><div class="d"><b>${pd(r[1]).getDate()}</b><span>${esc(fmt(r[1],{month:'short'}))}</span></div><div><b>${esc(r[0])}</b> <span class="pill ${st[1]}">${st[0]}</span><p class="mut" style="font-size:14.5px">${esc(fmt(r[1]))} – ${esc(fmt(r[2],{day:'numeric',month:'short',year:'numeric'}))}. ${esc(r[4])}</p></div></div>`}).join('');
+ $('#tlT tbody').innerHTML=TL.map(r=>{const st=r[2]<t?'<span class="pill p-ok">Selesai</span>':r[1]<=t?'<span class="pill p-warn">Berjalan</span>':'<span class="pill p-info">'+diff(t,r[1])+' hari lagi</span>';return`<tr><td data-l="Kegiatan">${r[3]?'<b>'+esc(r[0])+'</b>':esc(r[0])}</td><td data-l="Tanggal" style="white-space:nowrap">${esc(fmt(r[1]))} – ${esc(fmt(r[2]))}</td><td data-l="Status">${st}</td></tr>`}).join('');
+}
+
+function rFormasi(){
+ $('#facts').innerHTML=[
+  ['154.052','formasi CPNS 2026, seluruhnya instansi pusat','https://nasional.kompas.com/read/2026/11/26/06195411/serba-serbi-cpns-2026-formasi-tanggal-pendaftaran-hingga-skd','Kompas'],
+  ['297.061','pelamar per 1 Des 2026; masih akan naik sampai 21 Des','https://radarsemarang.jawapos.com/nasional/2612030027/cpns-2026-297-ribu-orang-sudah-daftar-kemenlu-baru-110-pelamar-ini-daftar-instansi-sepi-peminat','Radar Semarang'],
+  ['±16','pelamar per kursi di CPNS 2024 (3,96 juta untuk 247.577 formasi)','https://www.cnbcindonesia.com/news/20241225081954-4-598625/rekrutmen-pns-gaya-baru-setahun-3-kali','CNBC Indonesia'],
+  ['3×','kebutuhan jabatan: batas peringkat yang lanjut ke SKB','https://tirto.id/statistik-pelamar-cpns-2024-terbaru-kapan-penutupannya-g3r3','Tirto']
+ ].map(f=>`<div class="fact"><b>${f[0]}</b><span>${f[1]}</span><br><a href="${f[2]}">${f[3]}</a></div>`).join('');
+ if(document.activeElement!==$('#pIj'))$('#pIj').value=S.pref.ij;
+ if(document.activeElement!==$('#pIpk'))$('#pIpk').value=S.pref.ipk;
+ if(document.activeElement!==$('#pProv'))$('#pProv').value=S.pref.prov;
+ $('#pCum').checked=!!S.pref.cum;
+ const persis=S.fm.filter(f=>match(f)[0]==='='&&f.st!=='no');
+ $('#ijWarn').innerHTML=!persis.length?`<p class="note alert"><b>Perhatian nomenklatur.</b> Belum ada formasi aktif yang mencantumkan "${esc(S.pref.ij)}" persis. Kemendukbangga menulis "Ilmu Kesejahteraan Sosial" atau "Kesejahteraan Sosial". Pelamar bisa gugur administrasi jika nama jurusan berbeda, jadi tanyakan ke helpdesk instansi atau cari formasi yang menulis jurusanmu persis sebelum submit.</p>`:`<p class="note"><b>${persis.length} formasi</b> mencantumkan jurusanmu persis: ${persis.map(f=>esc(f.jab)).join(', ')}.</p>`;
+ const rk=ranked();
+ $('#rankL').innerHTML=rk.map((r,i)=>{const s=r.s,f=r.f;return`<div class="rank ${S.pref.main===f.id?'main':''}"><b>${i+1}</b><div class="nm"><b>${esc(f.jab)}</b><small>${esc(f.ins)}${S.pref.main===f.id?' · pilihan utama':''}</small></div><div class="sb" title="Ijazah ${s.m} · data ${s.st} · keketatan ${s.kt} · lokasi ${s.lk}"><i style="width:${s.m}%;background:var(--navy2)"></i><i style="width:${s.st}%;background:var(--teal)"></i><i style="width:${s.kt}%;background:var(--btn)"></i><i style="width:${s.lk}%;background:var(--sun)"></i></div><span class="sc">${s.t}</span></div>`}).join('');
+ $('#fList').innerHTML=rk.map(({f,s})=>{const mt=match(f),r=ratio(f),isM=S.pref.main===f.id,fid=esc(f.id),sl=STL[f.st]||['','p-info'];return`<article class="card fc ${isM?'main':''}">
+  <header><div><small class="mut">${esc(f.ins)}</small><h3>${esc(f.jab)}</h3><div class="row"><span class="pill ${sl[1]}">${sl[0]}</span><span class="pill ${mt[3]}">${esc(mt[1])}</span>${isM?'<span class="pill p-warn">★ Pilihan utama</span>':''}</div></div><div class="ring" style="--v:${s.t};--c:${s.t>=60?'var(--btn)':s.t>=40?'var(--sun)':'var(--red)'}"><b>${s.t}</b></div></header>
+  <dl><dt>Jurusan diterima</dt><dd>${f.acc.length?f.acc.map(esc).join(' · '):'Belum diketahui'}</dd><dt>Lokasi</dt><dd>${esc(f.lok||'–')}</dd><dt>Kuota jabatan</dt><dd>${f.k?nf(f.k)+' kursi':'<span class="mut">isi dari SSCASN</span>'}</dd><dt>Instansi</dt><dd>${f.iF?nf(f.iF)+' formasi':'–'}${f.iP!=null?' · '+nf(f.iP)+' pelamar'+(f.iD?' ('+esc(f.iD)+')':''):''}${r!=null?` <span class="pill ${r<=5?'p-ok':r<=15?'p-warn':'p-bad'}">${nf(r)} per kursi</span>`:''}</dd><dt>Sumber</dt><dd><small>${esc(f.src||'Catatan pribadi')}</small></dd></dl>
+  ${f.note?`<p class="mut" style="font-size:14.5px">${esc(f.note)}</p>`:''}
+  <div class="row acts"><button class="btn sm ${isM?'':'go'}" type="button" data-main="${fid}">${isM?'Batalkan pilihan utama':'★ Jadikan pilihan utama'}</button><button class="btn sm" type="button" data-fav="${fid}" aria-pressed="${!!S.fav[f.id]}">${S.fav[f.id]?'✓ Lokasi diminati':'Lokasi diminati'}</button><button class="btn sm" type="button" data-sim="${fid}">Simulasikan</button></div>
+  <details class="ed"><summary>Ubah data formasi</summary><div class="form" style="margin-top:8px">
+   <label><span>Kuota jabatan</span><input id="e-${fid}-k" type="number" min="0" inputmode="numeric" value="${f.k??''}"></label>
+   <label><span>Formasi instansi</span><input id="e-${fid}-iF" type="number" min="0" inputmode="numeric" value="${f.iF??''}"></label>
+   <label><span>Pelamar instansi</span><input id="e-${fid}-iP" type="number" min="0" inputmode="numeric" value="${f.iP??''}"></label>
+   <label><span>Per tanggal</span><input id="e-${fid}-iD" maxlength="20" value="${esc(f.iD||'')}"></label>
+   <label class="full"><span>Jurusan diterima (pisahkan dengan |)</span><input id="e-${fid}-acc" maxlength="400" value="${esc(f.acc.join(' | '))}"></label>
+   <label><span>Lokasi</span><input id="e-${fid}-lok" maxlength="100" value="${esc(f.lok||'')}"></label>
+   <label><span>Status data</span><select id="e-${fid}-st"><option value="ok"${f.st==='ok'?' selected':''}>Terkonfirmasi</option><option value="cek"${f.st==='cek'?' selected':''}>Perlu dicek</option><option value="no"${f.st==='no'?' selected':''}>Tidak dibuka</option></select></label>
+  </div><div class="row" style="margin-top:10px"><button class="btn sm go" type="button" data-fsave="${fid}">Simpan perubahan</button><button class="btn sm" type="button" data-fdel="${fid}">Hapus formasi</button></div></details>
+ </article>`}).join('');
+ const sel=$('#smF');
+ sel.innerHTML='<option value="">Isi manual</option>'+S.fm.map(f=>`<option value="${esc(f.id)}">${esc(f.jab)} · ${esc(f.ins)}</option>`).join('');sel.value=S.fm.some(f=>f.id===S.sim.f)?S.sim.f:'';
+ rSim();rTips();
+ $('#srcL').innerHTML=`<ul class="mut" style="padding-left:18px;margin:0">
+  <li><b>Terkonfirmasi</b>: jadwal dari Surat Kepala BKN 7758/B-KS.04.01/SD/K/2026; formasi Kemendukbangga dari Lampiran I di folder Drive. Lampiran I tidak memuat jumlah kursi per jabatan.</li>
+  <li><b>Perlu dicek</b>: BGN, Kemenkum, Kemenimipas, dan Kementerian HAM dari berita dan agregator: <a href="https://katadata.co.id/lifestyle/varia/6b0df23689266/rincian-1618-formasi-cpns-bgn-2026-penempatan-dan-jurusan">Katadata (BGN)</a>, <a href="https://regional.kompas.com/read/2026/12/04/131305878/kemenkum-buka-1297-formasi-cpns-2026-puluhan-ribu-pelamar-mendaftar">Kompas (Kemenkum)</a>, <a href="https://regional.kontan.co.id/news/daftar-formasi-cpns-kemenimipas-2026-dan-jurusan-yang-dibutuhkan">Kontan (Kemenimipas)</a>, <a href="https://www.drillo.id/blog/formasi-cpns-2026-pdf">Drillo</a>, <a href="https://app.jadiasn.id/formasi-cpns/kementerian-sosial-f11d7903faf06c5f30140d54cc6b0315e368">JadiASN (Kemensos)</a>.</li>
+  <li><b>Pelamar per instansi</b>: data BKN per 1 Des 2026 dikutip <a href="https://www.cnbcindonesia.com/news/20261201215110-4-790277/5-hari-masa-pendaftaran-cpns-2026-instansi-ini-masih-sepi-pelamar">CNBC Indonesia</a> dan <a href="https://kedinasan.id/blog/instansi-cpns-sepi-peminat">kedinasan.id</a>. Selama pendaftaran, BKN merilis pelamar per instansi, bukan per jabatan.</li>
+  <li>Skor prioritas, perkiraan pelamar jabatan, dan target nilai adalah perhitungan bantu, bukan prediksi resmi.</li></ul>`;
+}
+function simVals(){
+ const f=S.fm.find(x=>x.id===S.sim.f);
+ let k=num(S.sim.k),n=num(S.sim.n);
+ if(k==null)k=f&&f.k?f.k:1;
+ if(n==null){const r=f?ratio(f):null;n=Math.round(k*(r!=null?Math.max(r,1):16))}
+ return{k:Math.max(1,k),n:Math.max(1,n),a:+S.sim.a||77,p:+S.sim.p||40};
+}
+function rSim(){
+ const v=simVals();
+ if(document.activeElement!==$('#smK'))$('#smK').value=v.k;
+ if(document.activeElement!==$('#smN'))$('#smN').value=v.n;
+ $('#smA').value=v.a;$('#smP').value=v.p;$('#smAv').textContent=v.a+'%';$('#smPv').textContent=v.p+'%';
+ const ad=Math.round(v.n*v.a/100),pg=Math.round(ad*v.p/100),skb=Math.min(pg,3*v.k),acc=Math.min(v.k,skb);
+ const st=[['Pelamar',v.n,'','#14256e'],['Lolos administrasi',ad,v.a+'% pelamar','#1d3ca8'],['Lolos passing grade',pg,v.p+'% peserta SKD','#0a7f8f'],['Ikut SKB',skb,'maks. 3× kuota','#12963f'],['Diterima',acc,'kuota jabatan','#b8860b']];
+ $('#funnel').innerHTML=st.map(s=>`<div class="fn"><span>${s[0]}${s[2]?'<small>'+s[2]+'</small>':''}</span><div style="width:${Math.max(6,Math.sqrt(s[1]/v.n)*100)}%;background:${s[3]}">${nf(s[1])}</div></div>`).join('');
+ const share=pg?3*v.k/pg:1,per=v.n/v.k;
+ let tgt,lvl;
+ if(share>=1){tgt=360;lvl='Cukup lolos passing grade'}
+ else if(share>=.5){tgt=380;lvl='Persaingan sedang'}
+ else if(share>=.25){tgt=400;lvl='Persaingan ketat'}
+ else if(share>=.1){tgt=425;lvl='Sangat ketat'}
+ else{tgt=450;lvl='Ekstrem'}
+ const a3=avg3();
+ $('#verdict').innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-end"><div><small style="opacity:.85">Target total SKD yang aman</small><b class="num">≥ ${tgt}</b></div><span class="pill" style="background:var(--sun);color:#14256e">${lvl}</span></div>
+ <p style="margin-top:10px">${nf(per)} pelamar per kursi. ${share>=1?'Semua yang lolos passing grade diperkirakan masuk SKB, jadi fokus utamamu memastikan ketiga subtes lolos ambang batas.':'Kamu perlu masuk '+Math.max(1,Math.round(share*100))+'% teratas dari peserta yang lolos passing grade agar masuk 3× kuota ('+nf(3*v.k)+' orang).'}</p>
+ <p>${a3==null?'Catat try out untuk membandingkan skormu dengan target ini.':'Rata-rata 3 TO terakhirmu <b>'+a3+'</b>, '+(a3>=tgt?'sudah di atas target. Pertahankan.':'kurang <b>'+(tgt-a3)+'</b> poin dari target.')}</p>
+ <p style="font-size:13px;opacity:.8">Target ini patokan kasar menurut tingkat persaingan, bukan prediksi resmi. Nilai akhir menggabungkan SKD dan SKB.</p>`;
+}
+function rTips(){
+ const T=[
+  ['1','var(--navy2)','Kunci nomenklatur ijazah dulu','Nama jurusan di ijazah harus sama dengan yang tercantum di formasi. Ini penyebab gugur administrasi yang paling sering, dan kamu hanya punya satu kesempatan memilih.'],
+  ['%','var(--btn)','Baca keketatan dari rasio, bukan jumlah pelamar','Instansi dengan pelamar sedikit bisa tetap ketat jika formasinya kecil. Bandingkan pelamar per kursi, pantau rilis BKN sampai pertengahan Desember, lalu putuskan.'],
+  ['3×','var(--teal)','Kuota kecil berarti pintu SKB sempit','Jika kuota jabatan 1, hanya 3 peserta terbaik yang lanjut ke SKB. Jabatan dengan banyak lokasi atau kuota besar memberi ruang lebih lebar.'],
+  ['⌖','#b8860b','Lokasi jauh cenderung lebih sepi','Formasi di daerah yang jauh dari kota besar umumnya lebih sedikit pelamarnya. Pilih hanya jika kamu siap ditempatkan di sana dalam jangka panjang.'],
+  ['★','var(--navy)','Manfaatkan formasi khusus jika memenuhi syarat',S.pref.cum?'Kamu menandai lulusan cumlaude: cek apakah instansi pilihan membuka formasi lulusan terbaik. Pesaingnya jauh lebih sedikit, tetapi syarat akreditasi dan IPK biasanya ketat.':'Formasi lulusan terbaik (cumlaude), disabilitas, dan putra-putri Papua punya pesaing jauh lebih sedikit. Tandai di profil jika kamu cumlaude.'],
+  ['!','var(--red)','Submit lebih awal','Server SSCASN biasanya padat di hari-hari terakhir. Targetkan submit 15 Desember dan simpan resume pendaftaran.'],
+  ['SKB','#5b3fd1','Cicil materi SKB sejak sekarang','Nilai akhir menggabungkan SKD dan SKB. Untuk Penyuluh KB: kependudukan, KB, dan ketahanan keluarga; untuk jabatan sosial: praktik pekerjaan sosial dan kebijakan kesejahteraan.']
+ ];
+ if(S.pref.ipk!==''&&+S.pref.ipk<3)T.unshift(['IPK','var(--red)','Cek IPK minimal','IPK yang kamu isi di bawah 3,00. Banyak instansi pusat mensyaratkan IPK minimal; pastikan formasi pilihanmu menerimanya.']);
+ const h=Math.ceil(T.length/2);
+ $('#tips').innerHTML='<div class="g2" style="gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr))">'+[T.slice(0,h),T.slice(h)].map(c=>'<div>'+c.map(t=>`<div class="tip"><i style="background:${t[1]}">${t[0]}</i><div><b>${esc(t[2])}</b><br><span class="mut">${esc(t[3])}</span></div></div>`).join('')+'</div>').join('')+'</div>';
+}
+
+function rReg(){
+ const t=today(),rd=regDone();
+ $('#regCnt').textContent=rd+' dari '+REG.length+' selesai';$('#regBar').style.width=rd/REG.length*100+'%';
+ $('#regL').innerHTML=REG.map(r=>{const on=!!S.reg[r[0]],late=!on&&r[2]<t,dd=diff(t,r[2]);return`<label class="chk ${on?'on':''}"><input type="checkbox" data-reg="${r[0]}" ${on?'checked':''}><span class="tx"><b>${esc(r[1])}</b>${r[3]?'<small>'+esc(r[3])+'</small>':''}</span><span class="due pill ${on?'p-ok':late?'p-bad':dd<=2?'p-warn':'p-info'}">${on?'selesai':late?'lewat '+esc(fmt(r[2])):'target '+esc(fmt(r[2]))}</span></label>`}).join('');
+ $('#harL').innerHTML=HARI.map(h=>{const on=!!S.adm[h[0]];return`<label class="chk ${on?'on':''}"><input type="checkbox" data-adm="${h[0]}" ${on?'checked':''}><span class="tx"><b>${esc(h[1])}</b></span></label>`}).join('');
+}
+
 function rPlan(){
- const E=S.examDate,rng=[[44,null],[23,43],[7,22],[1,6]];
- const t=today();
- $('#phT tbody').innerHTML=PHI.map((p,i)=>{const[a,b]=rng[i];const to=addD(E,-a);let from=b==null?(S.startDate<to?S.startDate:to):addD(E,-b);const now=phase(t)===p.n;return`<tr${now?' style="background:var(--pan)"':''}><td data-l="Fase"><b>${p.n}</b>${now?' <span class="pill">sekarang</span>':''}</td><td data-l="Tanggal" style="white-space:nowrap">${esc(fmt(from))} – ${esc(fmt(to))}</td><td data-l="Fokus">${p.f}</td><td data-l="Try out">${p.to}</td></tr>`}).join('')+`<tr><td data-l="Fase"><b>Hari tes</b></td><td data-l="Tanggal">${esc(fmt(E,{day:'numeric',month:'short',year:'numeric'}))}</td><td data-l="Fokus">Datang lebih awal, kerjakan TKP dulu.</td><td data-l="Try out">–</td></tr>`;
+ const E=S.examDate,rng=[[44,null],[23,43],[7,22],[1,6]],t=today();
+ $('#phT tbody').innerHTML=PHI.map((p,i)=>{const[a,b]=rng[i];const to=addD(E,-a);const from=b==null?(S.startDate<to?S.startDate:to):addD(E,-b);const now=phase(t)===p.n;return`<tr${now?' style="background:var(--soft)"':''}><td data-l="Fase"><b>${p.n}</b>${now?' <span class="pill p-warn">sekarang</span>':''}</td><td data-l="Tanggal" style="white-space:nowrap">${esc(fmt(from))} – ${esc(fmt(to))}</td><td data-l="Fokus">${p.f}</td><td data-l="Try out">${p.to}</td></tr>`}).join('')+`<tr><td data-l="Fase"><b>Hari tes</b></td><td data-l="Tanggal">${esc(fmt(E,{day:'numeric',month:'short',year:'numeric'}))}</td><td data-l="Fokus">Datang lebih awal, kerjakan TKP dulu.</td><td data-l="Try out">–</td></tr>`;
  $('#jt').textContent=S.hours==4?'±4,5 jam':S.hours==8?'±7,75 jam':'6 jam';
  const st=toM(S.start),f=focus().map(x=>x.name);
- $('#tpl').innerHTML=B.map((b,i)=>{const inc=b.tier<=S.hours;return`<div class="blk" style="${inc?'':'opacity:.45'}"><time>${hm(st+b.o)}<small>${b.m} menit</small></time><div class="bt"><b>${esc(b.t)}</b><p>${esc(b.d(f))}${inc?'':' (aktif di target lebih tinggi)'}</p></div><span></span></div>`}).join('');
- const rows=[];for(let i=0;i<14;i++){const d=addD(t,i);if(diff(d,E)<0)break;const p=plan(d);const main=diff(d,E)===0?'Tes SKD':p.length?p[0].t+(p.length>1?', '+p.length+' sesi':''):'–';rows.push(`<tr${i===0?' style="background:var(--pan)"':''}><td data-l="Tanggal" style="white-space:nowrap">${esc(fmt(d,{weekday:'short',day:'numeric',month:'short'}))}</td><td data-l="Fase">${esc(phase(d))}</td><td data-l="Agenda utama">${isTO(d)?'<b>'+esc(main)+'</b>':esc(main)}</td><td class="n" data-l="Target">${p.length?jam(target(d)):'–'}</td></tr>`)}
+ $('#tpl').innerHTML=B.map(b=>{const inc=b.tier<=S.hours;return`<div class="blk" style="${inc?'':'opacity:.45'}"><time>${hm(st+b.o)}<small>${b.m} menit</small></time><div class="bt"><b>${esc(b.t)}</b><p>${esc(b.d(f))}${inc?'':' (aktif di target lebih tinggi)'}</p></div><span></span></div>`}).join('');
+ const rows=[];for(let i=0;i<14;i++){const d=addD(t,i);if(diff(d,E)<0)break;const p=plan(d);const reg=TL.filter(x=>x[3]&&(x[1]===d||x[2]===d)).map(x=>(x[1]===d?'Mulai: ':'Akhir: ')+x[0]);const main=diff(d,E)===0?'Tes SKD':p.length?p[0].t+(p.length>1?', '+p.length+' sesi':''):'–';rows.push(`<tr${i===0?' style="background:var(--soft)"':''}><td data-l="Tanggal" style="white-space:nowrap">${esc(fmt(d,{weekday:'short',day:'numeric',month:'short'}))}</td><td data-l="Fase">${esc(phase(d))}</td><td data-l="Agenda utama">${isTO(d)?'<b>'+esc(main)+'</b>':esc(main)}${reg.length?'<br><span class="pill p-bad">'+esc(reg.join(' · '))+'</span>':''}</td><td class="n" data-l="Target">${p.length?jam(target(d)):'–'}</td></tr>`)}
  $('#nextT tbody').innerHTML=rows.join('');
 }
 
-/* ---------- materi ---------- */
 function rMat(){
  const ts=topics();
- $('#mat').innerHTML=['twk','tiu','tkp'].map(s=>{const a=ts.filter(x=>x.s===s);const avg=a.reduce((n,x)=>n+x.c,0)/a.length;const rated=a.filter(x=>x.c).length;return`<div><div class="subhead"><h3>${NAME[s]}</h3><span class="mut"><small>${rated}/${a.length} dinilai · rata-rata ${avg.toLocaleString('id-ID',{maximumFractionDigits:1})}</small></span></div><div class="prog"><i style="width:${avg/5*100}%"></i></div>${a.map(x=>`<div class="topic"><span class="nm">${esc(x.name)}</span><div class="rate" role="group" aria-label="Level ${esc(x.name)}">${[1,2,3,4,5].map(v=>`<button type="button" data-rate="${x.id}" data-v="${v}" class="${x.c===v?'on':''}" aria-pressed="${x.c===v}">${v}</button>`).join('')}</div><div class="meta">${x.l?'Terakhir dipelajari '+esc(fmt(x.l)):'Belum dipelajari'}<button class="linkb" type="button" data-study="${x.id}">Tandai dipelajari hari ini</button></div></div>`).join('')}</div>`}).join('');
+ $('#mat').innerHTML=['twk','tiu','tkp'].map(s=>{const a=ts.filter(x=>x.s===s);const av=a.reduce((n,x)=>n+x.c,0)/a.length;const rated=a.filter(x=>x.c).length;return`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${NAME[s]}</h3><span class="pill">${rated}/${a.length} dinilai · rata-rata ${av.toLocaleString('id-ID',{maximumFractionDigits:1})}</span></div><div class="prog"><i style="width:${av/5*100}%"></i></div>${a.map(x=>`<div class="topic"><span class="nm">${esc(x.name)}</span><div class="rate" role="group" aria-label="Level ${esc(x.name)}">${[1,2,3,4,5].map(v=>`<button type="button" data-rate="${x.id}" data-v="${v}" class="${x.c===v?'on':''}" aria-pressed="${x.c===v}">${v}</button>`).join('')}</div><div class="meta">${x.l?'Terakhir dipelajari '+esc(fmt(x.l)):'Belum dipelajari'}<button class="linkb" type="button" data-study="${x.id}">Tandai dipelajari hari ini</button></div></div>`).join('')}</div>`}).join('');
 }
 
-/* ---------- try out ---------- */
 const figObs=new ResizeObserver(()=>drawFigs());
 function rTO(){
  const ts=sortedTO(),n=ts.length;
- const best=n?Math.max(...ts.map(tot)):0,l3=ts.slice(-3),avg=l3.length?Math.round(l3.reduce((s,x)=>s+tot(x),0)/l3.length):0,ok=ts.filter(pass).length;
- const k=[[n,'try out tercatat'],[n?best:'–','skor total terbaik'],[n?avg:'–','rata-rata 3 TO terakhir'],[n?ok+'/'+n:'–','lolos semua passing grade']];
- $('#kpi').innerHTML=k.map(([a,b])=>`<div><b>${esc(a)}</b><span>${b}</span></div>`).join('');
- $('#figs').innerHTML=['twk','tiu','tkp'].map(s=>`<div class="pan"><h3>${NAME[s]} <span class="mut" style="font-weight:500">· passing grade ${S.pg[s]}</span></h3><div class="fig"><svg data-fig="${s}" role="img" aria-label="Tren skor ${NAME[s]}"></svg>${n?'':'<p class="empty" style="position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center">Grafik muncul setelah try out pertama dicatat.</p>'}</div></div>`).join('');
- figObs.disconnect();document.querySelectorAll('[data-fig]').forEach(el=>figObs.observe(el));
- drawFigs();
- $('#toT tbody').innerHTML=n?ts.slice().reverse().map(x=>`<tr><td data-l="Tanggal" style="white-space:nowrap">${esc(fmt(x.d,{day:'numeric',month:'short',year:'2-digit'}))}</td><td data-l="Sumber">${esc(x.src||'–')}${x.note?'<br><small class="mut">'+esc(x.note)+'</small>':''}</td>${['twk','tiu','tkp'].map(s=>`<td class="n ${(+x[s]||0)>=S.pg[s]?'g':'r'}" data-l="${NAME[s]}">${esc(+x[s]||0)}</td>`).join('')}<td class="n" data-l="Total"><b>${tot(x)}</b></td><td data-l="Status">${x.fin?'Selesai':'Tidak selesai'}${x.dur?' · '+esc(+x.dur)+' mnt':''}</td><td data-l=""><button class="btn sm" type="button" data-delto="${esc(x.id)}" aria-label="Hapus try out">Hapus</button></td></tr>`).join(''):'<tr><td colspan="8" class="mut">Belum ada. Kerjakan try out diagnostik dan catat skornya di formulir.</td></tr>';
+ const best=n?Math.max(...ts.map(tot)):0,a3=avg3(),ok=ts.filter(pass).length;
+ $('#kpi').innerHTML=[[n,'try out tercatat'],[n?best:'–','skor total terbaik'],[n?a3:'–','rata-rata 3 TO terakhir'],[n?ok+'/'+n:'–','lolos semua passing grade']].map(([a,b])=>`<div><b>${esc(a)}</b><span>${b}</span></div>`).join('');
+ $('#figs').innerHTML=['twk','tiu','tkp'].map(s=>`<div class="card"><h3>${NAME[s]} <span class="mut" style="font-weight:500;font-size:15px">· passing grade ${S.pg[s]}</span></h3><div class="fig"><svg data-fig="${s}" role="img" aria-label="Tren skor ${NAME[s]}"></svg>${n?'':'<p class="empty" style="position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center">Grafik muncul setelah try out pertama dicatat.</p>'}</div></div>`).join('');
+ figObs.disconnect();document.querySelectorAll('[data-fig]').forEach(el=>figObs.observe(el));drawFigs();
+ $('#toT tbody').innerHTML=n?ts.slice().reverse().map(x=>`<tr><td data-l="Tanggal" style="white-space:nowrap">${esc(fmt(x.d,{day:'numeric',month:'short',year:'2-digit'}))}</td><td data-l="Sumber">${esc(x.src||'–')}${x.note?'<br><small class="mut">'+esc(x.note)+'</small>':''}</td>${['twk','tiu','tkp'].map(s=>`<td class="n ${(+x[s]||0)>=S.pg[s]?'g':'r'}" data-l="${NAME[s]}">${esc(+x[s]||0)}</td>`).join('')}<td class="n" data-l="Total"><b>${tot(x)}</b></td><td data-l="Status">${x.fin?'Selesai':'Tidak selesai'}${x.dur?' · '+esc(+x.dur)+' mnt':''}</td><td data-l=""><button class="btn sm" type="button" data-delto="${esc(x.id)}">Hapus</button></td></tr>`).join(''):'<tr><td colspan="8" class="mut">Belum ada. Kerjakan try out diagnostik dan catat skornya.</td></tr>';
  if(!$('#toD').value)$('#toD').value=today();
 }
 function drawFigs(){
@@ -513,7 +897,7 @@ function drawFigs(){
   g+=`<line x1="${L}" x2="${W-R}" y1="${y(pg)}" y2="${y(pg)}" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${L-6}" y="${y(pg)+4}" text-anchor="end" style="fill:var(--red)">${pg}</text>`;
   const pts=ts.map((t,i)=>[x(i),y(Math.min(M,+t[s]||0)),+t[s]||0]);
   if(pts.length>1)g+=`<polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>`;
-  pts.forEach(p=>{g+=`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${p[2]>=pg?'var(--grn)':'var(--red)'}" stroke="var(--pan)" stroke-width="2"/>`});
+  pts.forEach(p=>{g+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${p[2]>=pg?'var(--grn)':'var(--red)'}" stroke="var(--card)" stroke-width="2"/>`});
   const lp=pts[pts.length-1];g+=`<text x="${Math.min(W-4,lp[0]+8)}" y="${lp[1]-8}" text-anchor="${lp[0]+40>W?'end':'start'}" style="fill:var(--ink);font-weight:700">${lp[2]}</text>`;
   g+=`<text x="${x(0)}" y="${H-6}" text-anchor="${ts.length<2?'middle':'start'}">${esc(fmt(ts[0].d))}</text>`;
   if(ts.length>1&&W>300)g+=`<text x="${x(ts.length-1)}" y="${H-6}" text-anchor="end">${esc(fmt(ts[ts.length-1].d))}</text>`;
@@ -521,7 +905,6 @@ function drawFigs(){
  });
 }
 
-/* ---------- kesalahan ---------- */
 let eFilter='due';
 function fillTopics(){const s=$('#eS').value;$('#eT').innerHTML=TOP[s].map((n,k)=>`<option value="${s+k}">${esc(n)}</option>`).join('')}
 function rErr(){
@@ -529,28 +912,21 @@ function rErr(){
  $('#dueTab').hidden=!du.length;$('#dueTab').textContent=du.length;
  document.querySelectorAll('#eSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===eFilter));
  const list=eFilter==='due'?du:eFilter==='all'?S.errs.filter(e=>e.st<4).sort((a,b)=>a.nx<b.nx?-1:1):S.errs.filter(e=>e.st>=4);
- $('#eL').innerHTML=list.length?list.map(e=>`<div class="card"><div class="row"><span class="pill">${NAME[e.s]}</span><b>${esc(tName(e.t))}</b></div><p class="mut"><small>${esc(e.c)} · dicatat ${esc(fmt(e.d))} · ${e.st>=4?'dikuasai':'ulangan ke-'+(e.st+1)+' dari 4'+(e.nx>t?', jadwal '+esc(fmt(e.nx)):'')}</small></p><p class="q">${esc(e.q)}</p>${e.a?`<details><summary>Lihat jawaban dan alasan</summary><div class="a">${esc(e.a)}</div></details>`:''}<div class="row" style="margin-top:10px">${e.st<4?`<button class="btn sm pri" type="button" data-ok="${esc(e.id)}">Sudah bisa</button><button class="btn sm" type="button" data-no="${esc(e.id)}">Masih salah</button>`:''}<button class="btn sm" type="button" data-del="${esc(e.id)}">Hapus</button></div></div>`).join(''):`<p class="empty">${eFilter==='due'?'Tidak ada soal yang jatuh tempo hari ini.':eFilter==='all'?'Belum ada soal salah yang dicatat. Setelah try out, masukkan setiap soal yang salah atau ragu.':'Belum ada soal yang dikuasai. Soal dianggap dikuasai setelah 4 kali ulang benar.'}</p>`;
+ $('#eL').innerHTML=list.length?list.map(e=>`<div class="ecard"><div class="row"><span class="pill">${NAME[e.s]}</span><b>${esc(tName(e.t))}</b></div><p class="mut"><small>${esc(e.c)} · dicatat ${esc(fmt(e.d))} · ${e.st>=4?'dikuasai':'ulangan ke-'+(e.st+1)+' dari 4'+(e.nx>t?', jadwal '+esc(fmt(e.nx)):'')}</small></p><p class="q">${esc(e.q)}</p>${e.a?`<details class="ans"><summary>Lihat jawaban dan alasan</summary><div class="a">${esc(e.a)}</div></details>`:''}<div class="row" style="margin-top:10px">${e.st<4?`<button class="btn sm go" type="button" data-ok="${esc(e.id)}">Sudah bisa</button><button class="btn sm" type="button" data-no="${esc(e.id)}">Masih salah</button>`:''}<button class="btn sm" type="button" data-del="${esc(e.id)}">Hapus</button></div></div>`).join(''):`<p class="mut" style="margin:0">${eFilter==='due'?'Tidak ada soal yang jatuh tempo hari ini.':eFilter==='all'?'Belum ada soal salah yang dicatat. Setelah try out, masukkan setiap soal yang salah atau ragu.':'Belum ada soal yang dikuasai. Soal dianggap dikuasai setelah 4 kali ulang benar.'}</p>`;
  const cnt=CAUSE.map(c=>[c,S.errs.filter(e=>e.c===c).length]),mx=Math.max(1,...cnt.map(c=>c[1]));
- $('#eCs').innerHTML=S.errs.length?cnt.sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<div class="cause"><span>${c}</span><div class="bar"><i style="width:${n/mx*100}%"></i></div><b class="n">${n}</b></div>`).join(''):'<p class="mut">Muncul setelah kamu mencatat soal salah. Penyebab terbanyak menunjukkan apa yang perlu dilatih: materi, kecepatan, atau ketelitian.</p>';
+ $('#eCs').innerHTML=S.errs.length?cnt.sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<div class="cause"><span>${c}</span><div class="bar"><i style="width:${n/mx*100}%"></i></div><b>${n}</b></div>`).join(''):'<p class="mut">Muncul setelah kamu mencatat soal salah: apakah yang perlu dilatih materi, kecepatan, atau ketelitian.</p>';
 }
 
-/* ---------- persiapan ---------- */
-function rAdm(){
- const ck=(l,p)=>l.map((x,i)=>{const k=p+i,on=!!S.adm[k];return`<label class="chk ${on?'on':''}"><input type="checkbox" data-adm="${k}" ${on?'checked':''}><span>${esc(x)}</span></label>`}).join('');
- $('#admL').innerHTML=ck(ADM,'a');$('#harL').innerHTML=ck(HARI,'h');
-}
-
-/* ---------- atur ---------- */
 function rSet(){
  $('#sD').value=S.examDate;$('#sH').value=String(S.hours);
  if(!$('#sT').options.length){let o='';for(let m=300;m<=600;m+=30)o+=`<option value="${pad(Math.floor(m/60))}:${pad(m%60)}">${hm(m)}</option>`;$('#sT').innerHTML=o}
  $('#sT').value=S.start;$('#pTwk').value=S.pg.twk;$('#pTiu').value=S.pg.tiu;$('#pTkp').value=S.pg.tkp;
 }
 
-/* ---------- render + routing ---------- */
-const VIEWS=['hari-ini','jadwal','materi','tryout','kesalahan','persiapan','atur'];
-function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'hari-ini';VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(v==='tryout')requestAnimationFrame(drawFigs)}
-function render(){rHead();rToday();rPlan();rMat();rTO();rErr();rAdm();rSet()}
+const VIEWS=['beranda','timeline','formasi','pendaftaran','jadwal','materi','tryout','kesalahan','atur'];
+const ALIAS={'hari-ini':'beranda','persiapan':'pendaftaran'};
+function route(){let h=location.hash.slice(1);h=ALIAS[h]||h;const v=VIEWS.includes(h)?h:'beranda';VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');if(a.scrollIntoView&&getComputedStyle($('#nav')).display==='flex')a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')});if(v==='tryout')requestAnimationFrame(drawFigs)}
+function render(){rHero();rBeranda();rTimeline();rFormasi();rReg();rPlan();rMat();rTO();rErr();rSet()}
 function commit(){save();render()}
 
 let undo=null,toastT=0;
@@ -559,37 +935,51 @@ $('#toastU').addEventListener('click',()=>{if(undo){undo();undo=null;commit()}$(
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset,t=today();
- if(d.tick!=null){const k=tks(t);const c={...k};if(c[d.tick]!=null)delete c[d.tick];else c[d.tick]=+d.m;S.ticks={...S.ticks,[t]:c};commit()}
+ if(d.tick!=null){const c={...tks(t)};if(c[d.tick]!=null)delete c[d.tick];else c[d.tick]=+d.m;S.ticks={...S.ticks,[t]:c};commit()}
  else if(d.rate){S.conf={...S.conf,[d.rate]:+d.v};S.last={...S.last,[d.rate]:S.last[d.rate]||t};commit()}
  else if(d.study){S.last={...S.last,[d.study]:t};commit();toast('Ditandai dipelajari hari ini')}
- else if(d.delto){const i=S.tos.findIndex(x=>x.id===d.delto);if(i<0)return;const x=S.tos[i];S.tos=S.tos.filter(y=>y!==x);commit();toast('Try out dihapus',()=>{S.tos=[...S.tos,x]})}
+ else if(d.delto){const x=S.tos.find(y=>y.id===d.delto);if(!x)return;S.tos=S.tos.filter(y=>y!==x);commit();toast('Try out dihapus',()=>{S.tos=[...S.tos,x]})}
  else if(d.ok||d.no){const e2=S.errs.find(x=>x.id===(d.ok||d.no));if(!e2)return;const prev={...e2};if(d.ok){e2.st++;e2.nx=e2.st>=4?t:addD(t,IV[e2.st])}else{e2.st=0;e2.nx=addD(t,1)}commit();toast(d.ok?(e2.st>=4?'Soal dikuasai':'Diulang lagi '+fmt(e2.nx)):'Diulang lagi besok',()=>{Object.assign(e2,prev)})}
  else if(d.del){const x=S.errs.find(y=>y.id===d.del);if(!x)return;S.errs=S.errs.filter(y=>y!==x);commit();toast('Soal dihapus',()=>{S.errs=[...S.errs,x]})}
  else if(d.f){eFilter=d.f;rErr()}
+ else if(d.main){const old=S.pref.main;S.pref={...S.pref,main:old===d.main?null:d.main};commit();toast(old===d.main?'Pilihan utama dibatalkan':'Ditetapkan sebagai pilihan utama')}
+ else if(d.fav){S.fav={...S.fav,[d.fav]:!S.fav[d.fav]};commit()}
+ else if(d.sim){S.sim={...S.sim,f:d.sim,k:'',n:''};commit();$('#simBox').scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(d.fsave){const f=S.fm.find(x=>x.id===d.fsave);if(!f)return;const g=k=>document.getElementById('e-'+d.fsave+'-'+k);const prev=JSON.parse(JSON.stringify(f));
+  f.k=num(g('k').value);f.iF=num(g('iF').value);f.iP=num(g('iP').value);f.iD=g('iD').value.trim().slice(0,20);f.acc=g('acc').value.split('|').map(s=>s.trim()).filter(Boolean).slice(0,40);f.lok=g('lok').value.trim().slice(0,100);f.st=g('st').value;
+  commit();toast('Data formasi disimpan',()=>{Object.assign(f,prev)})}
+ else if(d.fdel){const f=S.fm.find(x=>x.id===d.fdel);if(!f)return;S.fm=S.fm.filter(x=>x!==f);const wasMain=S.pref.main===f.id;if(wasMain)S.pref={...S.pref,main:null};commit();toast('Formasi dihapus',()=>{S.fm=[...S.fm,f];if(wasMain)S.pref={...S.pref,main:f.id}})}
 });
-document.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.adm){S.adm={...S.adm,[el.dataset.adm]:el.checked};commit()}});
+document.addEventListener('change',e=>{const el=e.target;if(!el.dataset)return;if(el.dataset.adm){S.adm={...S.adm,[el.dataset.adm]:el.checked};commit()}else if(el.dataset.reg){S.reg={...S.reg,[el.dataset.reg]:el.checked};commit();if(el.checked&&regDone()===REG.length)toast('Semua langkah pendaftaran selesai!')}});
 $('#extra').addEventListener('change',e=>{const v=Math.max(0,Math.min(600,Math.round(+e.target.value||0)));S.extra={...S.extra,[today()]:v};commit()});
-
+['#pIj','#pIpk','#pProv'].forEach(id=>$(id).addEventListener('change',()=>{const ipk=$('#pIpk').value;S.pref={...S.pref,ij:$('#pIj').value.trim().slice(0,80),ipk:ipk===''?'':Math.max(0,Math.min(4,+ipk)),prov:$('#pProv').value.trim().slice(0,40)};commit()}));
+$('#pCum').addEventListener('change',e=>{S.pref={...S.pref,cum:e.target.checked};commit()});
+$('#smF').addEventListener('change',e=>{S.sim={...S.sim,f:e.target.value,k:'',n:''};commit()});
+['#smK','#smN'].forEach(id=>$(id).addEventListener('change',()=>{const k=$('#smK').value,n=$('#smN').value;S.sim={...S.sim,k:k===''?'':Math.max(1,Math.round(+k)),n:n===''?'':Math.max(1,Math.round(+n))};commit()}));
+let rangeT=0;
+['#smA','#smP'].forEach(id=>$(id).addEventListener('input',()=>{S.sim={...S.sim,a:+$('#smA').value,p:+$('#smP').value};rSim();clearTimeout(rangeT);rangeT=setTimeout(save,600)}));
+$('#fAdd').addEventListener('submit',e=>{
+ e.preventDefault();const ins=$('#aIns').value.trim(),jab=$('#aJab').value.trim();
+ if(!ins||!jab){$('#aE').textContent='Isi instansi dan jabatan.';return}$('#aE').textContent='';
+ S.fm=[...S.fm,{id:'u'+uid(),ins:ins.slice(0,80),jab:jab.slice(0,100),acc:$('#aAcc').value.split('|').map(s=>s.trim()).filter(Boolean).slice(0,40),st:'ok',lok:$('#aLok').value.trim().slice(0,100),k:num($('#aK').value),iF:num($('#aIf').value),iP:num($('#aIp').value),iD:'',src:'Kamu tambahkan dari SSCASN',note:''}];
+ ['#aIns','#aJab','#aAcc','#aLok','#aK','#aIf','#aIp'].forEach(i=>$(i).value='');commit();toast('Formasi ditambahkan');
+});
 $('#toF').addEventListener('submit',e=>{
  e.preventDefault();const v={};let bad='';
  [['twk','#toTwk'],['tiu','#toTiu'],['tkp','#toTkp']].forEach(([s,id])=>{const raw=$(id).value.trim();const n=+raw;if(raw===''||!Number.isFinite(n)||n<0||n>MAX[s])bad=bad||`Skor ${NAME[s]} harus 0–${MAX[s]}.`;v[s]=Math.round(n)});
  const d=$('#toD').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(d))bad=bad||'Isi tanggal try out.';
- if(bad){$('#toE').textContent=bad;return}
- $('#toE').textContent='';
+ if(bad){$('#toE').textContent=bad;return}$('#toE').textContent='';
  S.tos=[...S.tos,{id:uid(),d,src:$('#toS').value.trim().slice(0,60),...v,dur:Math.round(+$('#toM').value||0)||null,fin:$('#toFin').value==='1',note:$('#toN').value.trim().slice(0,400)}];
- ['#toS','#toTwk','#toTiu','#toTkp','#toM','#toN'].forEach(i=>$(i).value='');
- commit();toast('Try out tersimpan. Jangan lupa catat soal yang salah.');
+ ['#toS','#toTwk','#toTiu','#toTkp','#toM','#toN'].forEach(i=>$(i).value='');commit();toast('Try out tersimpan. Jangan lupa catat soal yang salah.');
 });
 $('#eS').addEventListener('change',fillTopics);
 $('#eC').innerHTML=CAUSE.map(c=>`<option>${c}</option>`).join('');
 $('#eF').addEventListener('submit',e=>{
  e.preventDefault();const q=$('#eQ').value.trim();
- if(!q){$('#eE').textContent='Tulis soalnya dulu, cukup ringkas.';return}
- $('#eE').textContent='';const t=today();
+ if(!q){$('#eE').textContent='Tulis soalnya dulu, cukup ringkas.';return}$('#eE').textContent='';const t=today();
  S.errs=[...S.errs,{id:uid(),d:t,s:$('#eS').value,t:$('#eT').value,q:q.slice(0,1500),a:$('#eA').value.trim().slice(0,1500),c:$('#eC').value,st:0,nx:addD(t,1)}];
  $('#eQ').value='';$('#eA').value='';commit();toast('Tersimpan. Soal ini muncul lagi besok.');
 });
-
 $('#setF').addEventListener('change',()=>{
  const d=$('#sD').value;if(/^\d{4}-\d{2}-\d{2}$/.test(d))S.examDate=d;
  S.hours=+$('#sH').value||6;S.start=$('#sT').value||'07:30';
@@ -597,22 +987,25 @@ $('#setF').addEventListener('change',()=>{
  commit();$('#setOk').textContent='Pengaturan disimpan. Jadwal sudah diperbarui.';
 });
 
-/* ---------- ics + backup ---------- */
 const ie=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
 const fold=l=>{const o=[];let s=l;while(s.length>72){o.push(s.slice(0,72));s=' '+s.slice(72)}o.push(s);return o.join('\r\n')};
 function ics(){
- const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Persiapan SKD CPNS//ID','CALSCALE:GREGORIAN','X-WR-CALNAME:Persiapan SKD CPNS'];
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Persiapan CPNS 2026//ID','CALSCALE:GREGORIAN','X-WR-CALNAME:Persiapan CPNS 2026'];
  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
  const dt=(d,m)=>d.replace(/-/g,'')+'T'+pad(Math.floor(Math.min(m,1439)/60))+pad(Math.min(m,1439)%60)+'00';
- const ev=(id,d,m,dur,sum,desc,al)=>{L.push('BEGIN:VEVENT','UID:'+id+'-'+d+'@persiapan-skd','DTSTAMP:'+stamp,'DTSTART:'+dt(d,m),'DTEND:'+dt(d,m+dur),'SUMMARY:'+ie(sum),'DESCRIPTION:'+ie(desc));al.forEach(a=>L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ie(sum),'TRIGGER:'+a,'END:VALARM'));L.push('END:VEVENT')};
- const st=toM(S.start),E=S.examDate;
- for(let d=today();diff(d,E)>=1;d=addD(d,1)){
+ const al=(sum,a)=>a.forEach(x=>L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ie(sum),'TRIGGER:'+x,'END:VALARM'));
+ const ev=(id,d,m,dur,sum,desc,a)=>{L.push('BEGIN:VEVENT','UID:'+id+'-'+d+'@persiapan-cpns','DTSTAMP:'+stamp,'DTSTART:'+dt(d,m),'DTEND:'+dt(d,m+dur),'SUMMARY:'+ie(sum),'DESCRIPTION:'+ie(desc));al(sum,a);L.push('END:VEVENT')};
+ const allDay=(id,d1,d2,sum,desc,a)=>{L.push('BEGIN:VEVENT','UID:'+id+'@persiapan-cpns','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d1.replace(/-/g,''),'DTEND;VALUE=DATE:'+addD(d2,1).replace(/-/g,''),'SUMMARY:'+ie(sum),'DESCRIPTION:'+ie(desc));al(sum,a);L.push('END:VEVENT')};
+ const t=today(),st=toM(S.start),E=S.examDate;
+ TL.forEach((r,i)=>{if(r[3]&&r[2]>=t)allDay('tl'+i,r[1],r[2],'CPNS: '+r[0],r[4]||'',r[1]>t?['-P1D','PT8H']:['PT8H'])});
+ if(REG_END>=t)ev('tutup',REG_END,600,30,'PENDAFTARAN CPNS DITUTUP HARI INI','Pastikan sudah submit di SSCASN dan unduh resume pendaftaran.',['-P7D','-P3D','-P1D','-PT2H']);
+ REG.forEach(r=>{if(!S.reg[r[0]]&&r[2]>=t)ev(r[0],r[2],1170,15,'Target berkas: '+r[1],r[3]||'',['-PT0M'])});
+ for(let d=t;diff(d,E)>=1;d=addD(d,1)){
   const p=plan(d);if(!p.length)continue;const f=p[0],to=isTO(d);
-  ev('belajar',d,st+f.o,f.m,(to?'[TRY OUT] ':'')+'CPNS: '+f.t,'Fase '+phase(d)+'\n'+p.map(b=>hm(st+b.o)+' '+b.t+' ('+b.m+' mnt)').join('\n'),to?['-PT30M','-PT12H']:['-PT10M']);
-  const r=p.find(b=>b.i===6);if(r)ev('ulang',d,st+r.o,r.m,'CPNS: '+r.t,r.d,['-PT5M']);
+  ev('belajar',d,st+f.o,f.m,(to?'[TRY OUT] ':'')+'Belajar: '+f.t,'Fase '+phase(d)+'\n'+p.map(b=>hm(st+b.o)+' '+b.t+' ('+b.m+' mnt)').join('\n'),to?['-PT30M','-PT12H']:['-PT10M']);
+  const r=p.find(b=>b.i===6);if(r)ev('ulang',d,st+r.o,r.m,'Belajar: '+r.t,r.d,['-PT5M']);
  }
- const c=addD(E,-14);if(diff(today(),c)>=0)ev('kartu',c,540,30,'CPNS: cek pengumuman dan cetak kartu ujian','Cek jadwal sesi dan lokasi di SSCASN, cetak Kartu Peserta Ujian, survei lokasi.',['-PT0M']);
- L.push('BEGIN:VEVENT','UID:tes-'+E+'@persiapan-skd','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+E.replace(/-/g,''),'DTEND;VALUE=DATE:'+addD(E,1).replace(/-/g,''),'SUMMARY:'+ie('TES SKD CPNS (cek jam di kartu ujian)'),'DESCRIPTION:'+ie('Bawa kartu ujian dan KTP asli. Datang lebih awal. Kerjakan TKP dulu.'),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Tes SKD seminggu lagi','TRIGGER:-P7D','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Tes SKD besok','TRIGGER:-PT12H','END:VALARM','END:VEVENT');
+ allDay('tes-'+E,E,E,'TES SKD CPNS (cek jam di kartu ujian)','Bawa kartu ujian dan KTP asli. Datang lebih awal. Kerjakan TKP dulu.',['-P7D','-PT12H']);
  L.push('END:VCALENDAR');return L.map(fold).join('\r\n');
 }
 async function saveFile(name,data,msgEl){
@@ -622,11 +1015,11 @@ async function saveFile(name,data,msgEl){
  }catch(e){msgEl.textContent=e&&e.code==='declined'?'Unduhan dibatalkan.':'Unduhan gagal. Coba tombol Salin sebagai gantinya.'}
 }
 async function copy(text,msgEl,ok){try{await navigator.clipboard.writeText(text);msgEl.textContent=ok}catch(e){msgEl.textContent='Gagal menyalin di tampilan ini.'}}
-$('#icsB').addEventListener('click',()=>saveFile('pengingat-cpns.ics',ics(),$('#icsE')));
-$('#icsC').addEventListener('click',()=>copy(ics(),$('#icsE'),'Isi file disalin. Tempel ke file teks dan simpan sebagai pengingat-cpns.ics.'));
+$('#icsB').addEventListener('click',()=>saveFile('pengingat-cpns-2026.ics',ics(),$('#icsE')));
+$('#icsC').addEventListener('click',()=>copy(ics(),$('#icsE'),'Isi file disalin. Tempel ke file teks dan simpan sebagai pengingat-cpns-2026.ics.'));
 $('#bkD').addEventListener('click',()=>saveFile('cadangan-cpns-'+today()+'.json',JSON.stringify(S),$('#bkE')));
 $('#bkC').addEventListener('click',()=>copy(JSON.stringify(S),$('#bkE'),'Data disalin.'));
-$('#bkR').addEventListener('click',()=>{try{const r=JSON.parse($('#bkI').value);if(!r||typeof r!=='object'||!r.examDate)throw 0;const old=S;S=Object.assign(def(),r);$('#bkI').value='';commit();$('#bkE').textContent='Data dipulihkan.';toast('Data dipulihkan',()=>{S=old})}catch(e){$('#bkE').textContent='Isi cadangan tidak dikenali.'}});
+$('#bkR').addEventListener('click',()=>{try{const r=JSON.parse($('#bkI').value);if(!r||typeof r!=='object'||!r.examDate)throw 0;const old=S;S=load(r);$('#bkI').value='';commit();$('#bkE').textContent='Data dipulihkan.';toast('Data dipulihkan',()=>{S=old})}catch(e){$('#bkE').textContent='Isi cadangan tidak dikenali.'}});
 let rstArm=0;
 $('#rst').addEventListener('click',e=>{if(Date.now()-rstArm>4000){rstArm=Date.now();e.target.textContent='Klik lagi untuk menghapus semua';return}rstArm=0;e.target.textContent='Mulai dari nol';const old=S;S=def();commit();toast('Semua data dihapus',()=>{S=old})});
 
